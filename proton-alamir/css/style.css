@@ -167,3 +167,11 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
  @page{margin:12mm}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.logo.has{background:#fff;border:2px solid rgba(255,255,255,.55);padding:3px}
+.logo.has img{background:#fff;border-radius:50%}
+.heroLogo{position:absolute;inset-inline-start:18px;top:14px;height:96px;mix-blend-mode:screen;opacity:.92;pointer-events:none}
+@media(max-width:900px){.heroLogo{height:60px;opacity:.55;top:10px}}
+.heroLogo{inset-inline-start:auto;left:22px;top:50%;transform:translateY(-50%);height:104px}
+.hero svg.car{inset-inline-end:auto;left:230px;width:min(34%,320px)}
+@media(max-width:900px){.heroLogo{height:56px;top:12px;transform:none;left:14px}.hero svg.car{left:auto;inset-inline-end:10px;width:60%}}
