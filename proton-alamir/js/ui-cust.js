@@ -28,4 +28,4 @@ ACT.newWoFor=d=>{ACT.newWo();const m=$('.mdl');const s=$('[name=cid]',m);s.value
 ACT.remWA=d=>{const r=by(DB.rem,d.id);if(!need('cust'))return;const k=car(r.carid);sendWA('reminder',r.cid,{customer:cust(r.cid).n,car:k.model,plate:k.plate,workshop:DB.settings.name,service:r.name,when:remWhen(r)},'')};
 ACT.remDone=d=>{const r=by(DB.rem,d.id);if(!need('cust'))return;r.st='done';r.note='تم يدويًا';save();render()};
 ACT.obOk=d=>{const o=by(DB.outbox,d.id);o.st='sent_confirmed';save();render()};
-ACT.obRetry=d=>{const o=by(DB.outbox,d.id);if(!navigator.onLine){toast('لسه مفيش إنترنت','err');return}o.st='opened';save();window.open('https://wa.me/'+o.to+'?text='+encodeURIComponent(o.text),'_blank','noopener');render()};
+ACT.obRetry=d=>{const o=by(DB.outbox,d.id);if(!DB.settings.waOn){toast('إرسال واتساب مقفول — فعّله من الإعدادات','err');return}if(!navigator.onLine){toast('لسه مفيش إنترنت','err');return}o.st='opened';save();window.open('https://wa.me/'+o.to+'?text='+encodeURIComponent(o.text),'_blank','noopener');render()};
