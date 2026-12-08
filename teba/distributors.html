@@ -8,27 +8,27 @@
 <meta name="description" content="عايز تبيع آيس كريم طيبة في محلك أو تبقى موزع؟ سجّل بياناتك وتواصل مع مبيعات طيبة لأسعار الجملة وفرص التوزيع.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body data-page="dist">
 <header class="top" id="top"></header>
 
 <style>
-.d-hero{background:var(--ink);color:#fbead3;border-radius:0 0 48px 48px}
-.d-hero h1{color:#fff}.d-hero .lead{color:#dcc4a6}.d-hero .crumbs{color:#bfa58a}
+.d-hero{background:linear-gradient(160deg,#2b180e,#140b07 70%);border-bottom:1px solid var(--line);border-radius:0 0 48px 48px}
+.d-hero h1 span{color:var(--gold2)}
 .d-hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
 .d-hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.d-hero .btn-line{border-color:#fbead3;color:#fbead3}.d-hero .btn-main{background:var(--mango);color:var(--ink)}
+
 .d-img{position:relative;height:340px}
-.d-img img{position:absolute;bottom:0;border-radius:999px 999px 24px 24px;object-fit:cover;box-shadow:0 26px 40px -20px #000}
+.d-img img{position:absolute;bottom:0;border-radius:999px 999px 24px 24px;object-fit:cover;box-shadow:0 0 0 1px var(--gold),0 26px 40px -20px #000}
 .d-img img:nth-child(1){width:44%;height:100%;inset-inline-end:28%;z-index:2}
 .d-img img:nth-child(2){width:36%;height:78%;inset-inline-end:0}
 .d-img img:nth-child(3){width:36%;height:72%;inset-inline-start:0}
 @media(max-width:860px){.d-hero .wrap{grid-template-columns:1fr}.d-img{height:260px}}
 .why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
 .why div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px}
-.why b{display:block;font:800 40px/1 var(--f-h);color:var(--c);margin-bottom:12px}
+.why b{display:block;font:italic 800 46px/1 var(--f-l);color:transparent;-webkit-text-stroke:1px var(--gold);margin-bottom:12px}.why div{transition:border-color .3s,transform .3s}.why div:hover{border-color:var(--gold);transform:translateY(-4px)}
 .why p{color:var(--soft);margin:0}
 @media(max-width:900px){.why{grid-template-columns:1fr 1fr}}@media(max-width:520px){.why{grid-template-columns:1fr}}
 </style>
@@ -36,7 +36,7 @@
   <div class="wrap">
     <div>
       <div class="crumbs"><a href="index.html">الرئيسية</a> / للتجار والموزعين</div>
-      <h1>خلّي طيبة جزء من نجاح تجارتك</h1>
+      <h1>خلّي طيبة جزء من <span class="gold">نجاح تجارتك</span></h1>
       <p class="lead">اكتشف منتجات طيبة وتواصل مع فريق المبيعات للتعرف على فرص التوزيع والتعاون التجاري. سواء محل، سوبر ماركت، كشك، أو موزع في منطقتك.</p>
       <div class="acts"><a class="btn btn-main" href="#form">سجّل بياناتك</a><a class="btn btn-line" href="products.html">تصفّح الكتالوج</a></div>
     </div>
@@ -62,30 +62,30 @@
 .side{position:sticky;top:110px}
 .side ol{padding:0;list-style:none;counter-reset:s;display:grid;gap:18px;margin:26px 0}
 .side li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
-.side li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--mango);display:grid;place-items:center;font:800 18px var(--f-h)}
+.side li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1a0f08;display:grid;place-items:center;font:800 18px var(--f-h)}
 .side li span{color:var(--soft)}
 .contact-mini{display:grid;gap:10px}
 .contact-mini a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);text-decoration:none;font-weight:600}
-.contact-mini a:hover{border-color:var(--orange)}
-.contact-mini svg{width:22px;color:var(--orange)}
-form.card{background:var(--paper);border-radius:32px;padding:clamp(22px,4vw,40px);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(43,24,16,.4)}
+.contact-mini a:hover{border-color:var(--gold)}
+.contact-mini svg{width:22px;color:var(--gold)}
+form.card{background:linear-gradient(160deg,#26170f,#1c110b);border-radius:32px;padding:clamp(22px,4vw,40px);border:1px solid rgba(217,178,107,.35);box-shadow:0 40px 70px -40px #000}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .f{margin-bottom:18px}
 .f label,.f legend{display:block;font:600 15px var(--f-h);margin-bottom:8px}
-.f input,.f select{width:100%;min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font:16px var(--f-b);color:var(--ink)}
-.f input:focus,.f select:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 4px #fde3bb}
+.f input,.f select{width:100%;min-height:52px;border-radius:16px;border:1px solid rgba(217,178,107,.25);background:rgba(255,255,255,.04);padding:0 16px;font:16px var(--f-b);color:var(--ink)}.f select option{background:#1c110b}
+.f input:focus,.f select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(217,178,107,.2)}
 .f .err{color:var(--berry);font-size:13px;margin-top:6px;display:none}
 .f.bad input,.f.bad select{border-color:var(--berry)}.f.bad .err{display:block}
 fieldset.f{border:0;padding:0;margin:0 0 22px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips label{margin:0;cursor:pointer}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);font:600 14px var(--f-h);transition:.2s}
-.chips input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font:600 14px var(--f-h);transition:.2s;color:var(--soft)}
+.chips input:checked+span{background:var(--gold);color:#1a0f08;border-color:var(--gold)}
 .chips input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
 .done{display:none;text-align:center;padding:20px 0}
 .done.show{display:block;animation:pop .4s}
-.done .ok{width:84px;height:84px;border-radius:50%;background:#dcebc9;display:grid;place-items:center;margin:0 auto 18px;font-size:38px}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--gold);color:#1a0f08;display:grid;place-items:center;margin:0 auto 18px;font-size:38px}
 .done pre{text-align:start;background:var(--bg);border-radius:18px;padding:16px;white-space:pre-wrap;font:14px/1.8 var(--f-b);margin:18px 0}
 @media(max-width:860px){.fwrap{grid-template-columns:1fr}.side{position:static}}
 @media(max-width:520px){.row{grid-template-columns:1fr}}

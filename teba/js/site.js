@@ -22,14 +22,14 @@ if (head) head.innerHTML = `<div class="wrap">
     <a href="index.html" ${page==='home'?'aria-current="page"':''}>الرئيسية</a>
     <div class="dd"><button aria-expanded="false" ${page==='products'?'aria-current="page"':''}>منتجاتنا ${ICON.chev}</button>
       <div class="dd-menu">
-        <a href="products.html"><i style="background:var(--ink)">الكل</i><span>كل المنتجات<small>${P.length} منتج في الكتالوج</small></span></a>
-        ${C.map(c => `<a href="products.html#${c.id}"><i style="background:${CATCOL[c.id]}">${P.filter(p=>p.cat===c.id).length}</i><span>${c.ar}<small class="en">${c.en}</small></span></a>`).join('')}
+        <a href="products.html"><i>الكل</i><span>كل المنتجات<small>${P.length} منتج في الكتالوج</small></span></a>
+        ${C.map(c => `<a href="products.html#${c.id}"><i><img src="img/${P.find(p=>p.cat===c.id).img}.webp" alt=""></i><span>${c.ar}<small class="en">${c.en}</small></span></a>`).join('')}
       </div></div>
     <div class="dd"><button aria-expanded="false" ${page==='factory'?'aria-current="page"':''}>عن طيبة ${ICON.chev}</button>
       <div class="dd-menu">
-        <a href="factory.html#story"><i style="background:var(--mango)">١</i><span>قصتنا<small>مين طيبة وبتعمل إيه</small></span></a>
-        <a href="factory.html#factory"><i style="background:var(--sky)">٢</i><span>المصنع<small>صناعة وخبرة ونظافة</small></span></a>
-        <a href="factory.html#journey"><i style="background:var(--pista)">٣</i><span>رحلة المنتج<small>من خط الإنتاج لإيدك</small></span></a>
+        <a href="factory.html#story"><i>١</i><span>قصتنا<small>مين طيبة وبتعمل إيه</small></span></a>
+        <a href="factory.html#factory"><i>٢</i><span>المصنع<small>صناعة وخبرة ونظافة</small></span></a>
+        <a href="factory.html#journey"><i>٣</i><span>رحلة المنتج<small>من خط الإنتاج لإيدك</small></span></a>
       </div></div>
     <a href="distributors.html" ${page==='dist'?'aria-current="page"':''}>للتجار والموزعين</a>
     <a href="contact.html" ${page==='contact'?'aria-current="page"':''}>تواصل معنا</a>
@@ -49,8 +49,8 @@ addEventListener('scroll', () => head?.classList.toggle('scrolled', scrollY > 10
 /* footer */
 const foot = document.getElementById('foot');
 if (foot) foot.innerHTML = `<div class="wrap">
-  <div><div class="fb"><img src="img/logo.png" alt=""><div><b style="font:800 22px var(--f-h);color:#fff">آيس كريم طيبة</b><br><span class="en" style="font-size:13px">TEBA ICE CREAM</span></div></div>
-    <p style="max-width:36ch;color:#d9c2a5">مصنع آيس كريم مصري في الجيزة. تشكيلة واسعة من الأصابع والكونز والساندوتشات والأكواب، للتجار والموزعين وكل البيوت.</p></div>
+  <div><div class="fb"><img src="img/logo.png" alt=""><div><b style="font:700 24px var(--f-h);color:var(--gold2)">آيس كريم طيبة</b><br><span class="en" style="font-size:13px">TEBA ICE CREAM</span></div></div>
+    <p style="max-width:36ch;color:var(--soft)">مصنع آيس كريم مصري في الجيزة. تشكيلة واسعة من الأصابع والكونز والساندوتشات والأكواب، للتجار والموزعين وكل البيوت.</p></div>
   <div><h4>المنتجات</h4>${C.map(c=>`<a href="products.html#${c.id}">${c.ar}</a>`).join('')}<a href="products.html">الكتالوج كامل</a></div>
   <div><h4>طيبة</h4><a href="factory.html#story">قصتنا</a><a href="factory.html#factory">المصنع</a><a href="factory.html#journey">رحلة المنتج</a><a href="distributors.html">للتجار والموزعين</a></div>
   <div><h4>تواصل</h4><a href="tel:${B.sales}">المبيعات: <span class="en">${B.sales}</span></a><a href="tel:${B.admin}">الإدارة: <span class="en">${B.admin}</span></a><a href="${wa('السلام عليكم، عايز أستفسر عن منتجات طيبة')}" target="_blank" rel="noopener">واتساب المبيعات</a><a href="${B.maps}" target="_blank" rel="noopener">${B.address}</a></div>
@@ -87,6 +87,17 @@ const closeM = () => { modal.classList.remove('open'); document.body.style.overf
 modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.mclose')) closeM(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeM(); });
 document.addEventListener('click', e => { const c = e.target.closest('.pcard,[data-open]'); if (c) { e.preventDefault(); openProduct(c.dataset.id || c.dataset.open); } });
+
+/* card spotlight follows the cursor */
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.pcard'); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });
+/* mobile sticky funnel CTA */
+document.body.insertAdjacentHTML('beforeend', `<div class="mcta"><a class="btn btn-line" href="products.html">الكتالوج</a><a class="btn btn-main" href="distributors.html#form">كن موزعاً</a></div>`);
+const mcta = document.querySelector('.mcta');
+addEventListener('scroll', () => mcta.classList.toggle('show', scrollY > innerHeight * .7), { passive: true });
 
 /* order list: trader collects items then sends one WhatsApp message */
 var LIST = [];
