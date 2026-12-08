@@ -1,35 +1,42 @@
-/* بيانات طيبة — عدّل هنا فقط: معلومات الشركة والمنتجات. الواجهة بتتبني منها تلقائي */
+/* بيانات طيبة: عدّل هنا بس، والموقع كله بيتبني منها */
 window.BRAND = {
   nameAr: 'طيبة', nameEn: 'TEBA',
-  sales: '01117830039', admin: '01223108601', delivery: '01110784296',
+  sales: '01117830039', admin: '01223108601',
   whatsapp: '201117830039',
-  address: 'ميت شماس، أبو النمرس، محافظة الجيزة',
+  address: 'ميت شماس، أبو النمرس، الجيزة',
   plus: 'W7J7+FQ3',
   maps: 'https://www.google.com/maps/search/?api=1&query=W7J7%2BFQ3+Mit+Shammas+Abu+El+Nomros+Giza',
-  hours: 'مفتوح على مدار الساعة (حسب جوجل مابس)'
+  embed: 'https://maps.google.com/maps?q=W7J7%2BFQ3%20Mit%20Shammas%20Abu%20El%20Nomros%20Giza&z=14&output=embed'
 };
 
 window.CATS = [
-  { id: 'sticks', ar: 'أصابع آيس كريم', en: 'Sticks' },
-  { id: 'cones', ar: 'كونز', en: 'Cones' },
-  { id: 'sandwich', ar: 'ساندوتش', en: 'Sandwiches' },
-  { id: 'cups', ar: 'أكواب', en: 'Cups' }
+  { id: 'sticks', ar: 'أصابع', en: 'Sticks', hint: 'لامور، تيك توك، برونتو والمزيد' },
+  { id: 'cones', ar: 'كونز', en: 'Cones', hint: 'باور، كومندا، دامصري' },
+  { id: 'sandwich', ar: 'ساندوتش', en: 'Sandwiches', hint: 'ميكسيكو وبريمو' },
+  { id: 'cups', ar: 'أكواب', en: 'Cups', hint: 'لامور كوب' }
 ];
 
-/* flavor/desc = المكتوب على العبوة أو الظاهر في الصورة فقط. note = نص قابل للتعديل لما تتأكد التفاصيل */
+/* tint = لون الإضاءة ورا العبوة، مأخوذ من ألوان العبوة نفسها */
 window.PRODUCTS = [
-  { id: 'lamor-choco', ar: 'لامور شوكولاتة ومكسرات', en: 'Lamor Chocolate & Nuts', cat: 'sticks', img: 'lamor-choco-big', bg: '#3b2418', fg: '#f6d38a', flavor: 'شوكولاتة ومكسرات', desc: 'آيس كريم مغطى بطبقة شوكولاتة غنية وقطع مكسرات مقرمشة.' },
-  { id: 'lamor-vanilla', ar: 'لامور فانيليا ومكسرات', en: 'Lamor Vanilla & Nuts', cat: 'sticks', img: 'lamor-vanilla', bg: '#bfe3f3', fg: '#1d3a52', flavor: 'فانيليا ومكسرات', desc: 'قلب فانيليا كريمي جوه غلاف شوكولاتة بالمكسرات.' },
-  { id: 'tiktok', ar: 'تيك توك فانيليا', en: 'Tik Tok Vanilla', cat: 'sticks', img: 'tiktok', bg: '#d32f3b', fg: '#fff3e6', flavor: 'فانيليا وكراميل', desc: 'فانيليا بدوامة كراميل، مغموسة في الشوكولاتة مع شرائح لوز (حسب المكتوب على العبوة).' },
-  { id: 'chocobrand', ar: 'شوكو براند', en: 'Choco Brand', cat: 'sticks', img: 'chocobrand', bg: '#efe2c4', fg: '#4a2c17', flavor: 'فانيليا وشوكولاتة وبندق', desc: 'فانيليا مع قطع شوكولاتة وبندق، بغلاف أبيض مقرمش.' },
-  { id: 'twomix', ar: 'توميكس', en: '2MIX', cat: 'sticks', img: 'twomix', bg: '#d8bf98', fg: '#2b1810', flavor: 'شوكولاتة وفانيليا', desc: 'مزيج من الشوكولاتة والفانيليا في صباع واحد.' },
-  { id: 'pronto', ar: 'برونتو', en: 'Pronto', cat: 'sticks', img: 'pronto', bg: '#5a2d8c', fg: '#ffe9a8', flavor: 'شوكولاتة', desc: 'طعم الشوكولاتة اللي ما يتقاومش، مع قرمشة على الوش.' },
-  { id: 'comanda', ar: 'كومندا', en: 'Comanda', cat: 'cones', img: 'comanda', bg: '#d8a748', fg: '#3a210f', flavor: null, desc: 'كون مغطى شوكولاتة ومكسرات.', note: 'تفاصيل النكهة تُضاف من المصنع' },
-  { id: 'power', ar: 'باور', en: 'Power', cat: 'cones', img: 'power', bg: '#b3302a', fg: '#ffe6c9', flavor: 'شوكولاتة ومكسرات', desc: 'كون شوكولاتة بالمكسرات في بسكوتة مقرمشة.' },
-  { id: 'extra', ar: 'إكسترا', en: 'Extra', cat: 'cones', img: 'extra', bg: '#7cc6dd', fg: '#0f2d3c', flavor: null, desc: 'كون كبير بقطع البسكويت على الوش.', note: 'تفاصيل النكهة تُضاف من المصنع' },
-  { id: 'qq', ar: 'كيو كيو', en: 'QQ', cat: 'cones', img: 'qq', bg: '#2c5aa8', fg: '#e8f2ff', flavor: null, desc: 'كون بقطع البسكويت والشوكولاتة.', note: 'تفاصيل النكهة تُضاف من المصنع' },
-  { id: 'damasre', ar: 'دامصري', en: 'Damasre', cat: 'cones', img: 'damasre', bg: '#1f3a8a', fg: '#e8efff', flavor: null, desc: 'كون آيس كريم في عبوة دامصري المعروفة.', note: 'تفاصيل النكهة تُضاف من المصنع' },
-  { id: 'primo', ar: 'بريمو', en: 'Primo', cat: 'sandwich', img: 'primo', bg: '#1e4fa8', fg: '#eaf1ff', flavor: 'بسكويت كريمي', desc: 'ساندوتش آيس كريم بين قطعتين بسكويت.' },
-  { id: 'mixico', ar: 'ميكسيكو', en: 'Mixico', cat: 'sandwich', img: 'mixico', bg: '#233f99', fg: '#ffe2a6', flavor: 'فانيليا', desc: 'ساندوتش آيس كريم فانيليا بالبسكويت.' },
-  { id: 'lamor-cup', ar: 'لامور كوب', en: 'Lamor Cup', cat: 'cups', img: 'lamor-cup', bg: '#f4b9c4', fg: '#5a1424', flavor: null, desc: 'كوب آيس كريم بصوص على الوش.', note: 'الحجم والنكهة يُضافوا من المصنع' }
+  { id: 'lamor-choco', ar: 'لامور شوكولاتة ومكسرات', en: 'Lamor Chocolate & Nuts', cat: 'sticks', tint: '#7a4a2a', flavor: 'شوكولاتة ومكسرات', desc: 'آيس كريم مغطى بطبقة شوكولاتة غنية وقطع مكسرات مقرمشة.' },
+  { id: 'lamor-vanilla', ar: 'لامور فانيليا ومكسرات', en: 'Lamor Vanilla & Nuts', cat: 'sticks', tint: '#8fd0ef', flavor: 'فانيليا ومكسرات', desc: 'قلب فانيليا كريمي جوه غلاف شوكولاتة بالمكسرات.' },
+  { id: 'tiktok', ar: 'تيك توك فانيليا', en: 'Tik Tok Vanilla', cat: 'sticks', tint: '#e0414d', flavor: 'فانيليا وكراميل ولوز', desc: 'فانيليا بدوامة كراميل، مغموسة في الشوكولاتة مع شرائح لوز.' },
+  { id: 'chocobrand', ar: 'شوكو براند', en: 'Choco Brand', cat: 'sticks', tint: '#e8d3a6', flavor: 'فانيليا وشوكولاتة وبندق', desc: 'فانيليا مع قطع شوكولاتة وبندق، بغلاف أبيض مقرمش.' },
+  { id: 'twomix', ar: 'توميكس', en: '2MIX', cat: 'sticks', tint: '#c9a57a', flavor: 'شوكولاتة وفانيليا', desc: 'مزيج الشوكولاتة والفانيليا في صباع واحد.' },
+  { id: 'pronto', ar: 'برونتو', en: 'Pronto', cat: 'sticks', tint: '#7a46c4', flavor: 'شوكولاتة', desc: 'طعم الشوكولاتة اللي ما يتقاومش، مع قرمشة على الوش.' },
+  { id: 'comanda', ar: 'كومندا', en: 'Comanda', cat: 'cones', tint: '#d9a84a', flavor: 'شوكولاتة ومكسرات', desc: 'كون مغطى شوكولاتة ومكسرات بقلب كريمي.' },
+  { id: 'power', ar: 'باور', en: 'Power', cat: 'cones', tint: '#c2372e', flavor: 'شوكولاتة ومكسرات', desc: 'كون شوكولاتة بالمكسرات في بسكوتة مقرمشة.' },
+  { id: 'damasre', ar: 'دامصري', en: 'Damasre', cat: 'cones', tint: '#2a54c4', flavor: 'بقطع البسكويت', desc: 'كون آيس كريم بقطع البسكويت.' },
+  { id: 'mixico', ar: 'ميكسيكو', en: 'Mixico', cat: 'sandwich', tint: '#2a4fb8', flavor: 'فانيليا', desc: 'ساندوتش آيس كريم فانيليا بين قطعتين بسكويت شوكولاتة.' },
+  { id: 'primo', ar: 'بريمو', en: 'Primo', cat: 'sandwich', tint: '#2563d6', flavor: 'بسكويت كريمي', desc: 'ساندوتش آيس كريم بالبسكويت الكريمي.' },
+  { id: 'lamor-cup', ar: 'لامور كوب', en: 'Lamor Cup', cat: 'cups', tint: '#f08aa0', flavor: 'سوفت بالصوص', desc: 'كوب آيس كريم سوفت بصوص أحمر على الوش.' }
+];
+
+window.AREAS = [
+  { id: 'nomros', ar: 'أبو النمرس', x: 100, y: 110, note: 'المصنع الرئيسي في ميت شماس. استلام مباشر من المصنع.' },
+  { id: 'october', ar: 'أكتوبر', x: 40, y: 50, note: 'المصنع الجديد، عشان نغطي غرب الجيزة وأكتوبر أسرع.' },
+  { id: 'badrashin', ar: 'البدرشين', x: 112, y: 215, note: 'تجار جملة ومحلات بيتعاملوا معانا بشكل ثابت.' },
+  { id: 'tamouh', ar: 'طموه', x: 96, y: 160, note: 'تجار جملة ومحلات قريبين من المصنع.' },
+  { id: 'saff', ar: 'الصف', x: 215, y: 250, note: 'تجار جملة ومحلات على الضفة الشرقية للنيل.' },
+  { id: 'upper', ar: 'الصعيد', x: 125, y: 360, note: 'توزيع للصعيد عن طريق تجار الجملة.' }
 ];

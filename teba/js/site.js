@@ -1,132 +1,183 @@
-/* مكونات مشتركة: الهيدر، الفوتر، كارت المنتج، نافذة تفاصيل المنتج، واتساب */
-{
-const B = window.BRAND, P = window.PRODUCTS, C = window.CATS;
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ICON = {
-  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
-  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg>',
-  wa: '<svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.8-.5z"/></svg>',
-  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
-  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>'
+(function(){
+const B=window.BRAND,P=window.PRODUCTS,C=window.CATS,A=window.AREAS;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const img=id=>'img/p/'+id+'.webp';
+const page=document.body.dataset.page||'home';
+const I={
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.5 3.5C18.2 1.2 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3z"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-6.5 8-13a8 8 0 0 0-16 0c0 6.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>',
+ snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+ tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>',
+ factory:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20V9l-6 4V9l-6 4V4H2z"/><path d="M6 16h2m4 0h2m4 0h2"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 12 5 5L20 7"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7h18M3 12h18M3 17h12"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
+ hand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>'
 };
-const CATCOL = { sticks: '#ec6a1f', cones: '#b3302a', sandwich: '#2c5aa8', cups: '#d4364b' };
-const wa = (msg) => `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(msg)}`;
-const page = document.body.dataset.page || '';
+window.ICONS=I;
+const wa=(t)=>'https://wa.me/'+B.whatsapp+'?text='+encodeURIComponent(t);
+window.waLink=wa;
 
-/* header */
-const head = document.getElementById('top');
-if (head) head.innerHTML = `<div class="wrap">
-  <a class="brand" href="index.html" aria-label="طيبة - الرئيسية"><img src="img/logo.png" alt="شعار طيبة"><span><b>طيبة</b><small>TEBA ICE CREAM</small></span></a>
-  <button class="burger" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
-  <nav class="nav" aria-label="القائمة الرئيسية">
-    <a href="index.html" ${page==='home'?'aria-current="page"':''}>الرئيسية</a>
-    <div class="dd"><button aria-expanded="false" ${page==='products'?'aria-current="page"':''}>منتجاتنا ${ICON.chev}</button>
-      <div class="dd-menu">
-        <a href="products.html"><i>الكل</i><span>كل المنتجات<small>${P.length} منتج في الكتالوج</small></span></a>
-        ${C.map(c => `<a href="products.html#${c.id}"><i><img src="img/${P.find(p=>p.cat===c.id).img}.webp" alt=""></i><span>${c.ar}<small class="en">${c.en}</small></span></a>`).join('')}
-      </div></div>
-    <div class="dd"><button aria-expanded="false" ${page==='factory'?'aria-current="page"':''}>عن طيبة ${ICON.chev}</button>
-      <div class="dd-menu">
-        <a href="factory.html#story"><i>١</i><span>قصتنا<small>مين طيبة وبتعمل إيه</small></span></a>
-        <a href="factory.html#factory"><i>٢</i><span>المصنع<small>صناعة وخبرة ونظافة</small></span></a>
-        <a href="factory.html#journey"><i>٣</i><span>رحلة المنتج<small>من خط الإنتاج لإيدك</small></span></a>
-      </div></div>
-    <a href="distributors.html" ${page==='dist'?'aria-current="page"':''}>للتجار والموزعين</a>
-    <a href="contact.html" ${page==='contact'?'aria-current="page"':''}>تواصل معنا</a>
-    <a class="btn btn-main cta" href="distributors.html#form">كن موزعاً لطيبة</a>
-  </nav></div>`;
-const nav = head?.querySelector('.nav'), burger = head?.querySelector('.burger');
-burger?.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-head?.querySelectorAll('.dd>button').forEach(b => b.addEventListener('click', e => {
-  const d = b.parentElement, o = !d.classList.contains('open');
-  head.querySelectorAll('.dd').forEach(x => x.classList.remove('open'));
-  d.classList.toggle('open', o); b.setAttribute('aria-expanded', o); e.stopPropagation();
-}));
-document.addEventListener('click', e => { if (!e.target.closest('.dd')) head?.querySelectorAll('.dd').forEach(x => x.classList.remove('open')); });
-nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-addEventListener('scroll', () => head?.classList.toggle('scrolled', scrollY > 10), { passive: true });
+/* ===== header / footer ===== */
+const nav=[
+ {t:'الرئيسية',h:'index.html',k:'home'},
+ {t:'المنتجات',h:'products.html',k:'products',dd:C.map(c=>({t:c.ar,s:c.hint,h:'products.html#'+c.id,im:img(P.find(p=>p.cat===c.id).id)})).concat([{t:'كل المنتجات',s:'الكتالوج كامل ('+P.length+' منتج)',h:'products.html',ic:'list'}])},
+ {t:'المصنع',h:'factory.html',k:'factory',dd:[
+   {t:'مين إحنا',s:'مصنع طيبة في أبو النمرس',h:'factory.html#about',ic:'factory'},
+   {t:'الجودة والتعقيم',s:'معدات حديثة ونظافة كاملة',h:'factory.html#quality',ic:'shield'},
+   {t:'مصنع أكتوبر الجديد',s:'توسع جديد قريب منك',h:'factory.html#october',ic:'gear'}]},
+ {t:'للتجار',h:'traders.html',k:'traders',dd:[
+   {t:'ليه تشتغل مع طيبة',s:'مميزات التاجر',h:'traders.html#why',ic:'star'},
+   {t:'إزاي تطلب',s:'4 خطوات وتوصلك البضاعة',h:'traders.html#how',ic:'list'},
+   {t:'مناطق التوزيع',s:'من الجيزة للصعيد',h:'traders.html#areas',ic:'truck'},
+   {t:'سجّل كموزّع',s:'ابعت بياناتك على واتساب',h:'traders.html#join',ic:'hand'}]},
+ {t:'تواصل معانا',h:'contact.html',k:'contact'}
+];
+const logoHTML='<a class="logo" href="index.html"><img src="img/logo.png" alt="طيبة TEBA"><span><b>آيس كريم طيبة</b><small>TEBA</small></span></a>';
+const hdr=document.createElement('header');hdr.className='hdr';
+hdr.innerHTML='<div class="wrap bar">'+logoHTML+'<ul class="nav">'+nav.map(n=>'<li><a href="'+n.h+'" class="'+(n.k===page?'on':'')+'">'+n.t+(n.dd?I.down:'')+'</a>'+(n.dd?'<div class="dd">'+n.dd.map(d=>'<a href="'+d.h+'"><i>'+(d.im?'<img src="'+d.im+'" alt="">':I[d.ic])+'</i><div><b>'+d.t+'</b><span>'+d.s+'</span></div></a>').join('')+'</div>':'')+'</li>').join('')+'</ul><div class="hdr-cta"><a class="btn btn-gold" href="products.html">'+I.list+'اطلب بالجملة</a><button class="burger" aria-label="القائمة">'+I.menu+'</button></div></div>';
+document.body.prepend(hdr);
+const mn=document.createElement('nav');mn.className='mnav';
+mn.innerHTML='<button class="x" aria-label="إغلاق">'+I.x+'</button>'+nav.map(n=>n.dd?'<details><summary>'+n.t+I.down.replace('<svg','<svg width="18"')+'</summary><a href="'+n.h+'">الصفحة كاملة</a>'+n.dd.map(d=>'<a href="'+d.h+'">'+d.t+'</a>').join('')+'</details>':'<a href="'+n.h+'">'+n.t+'</a>').join('')+'<a class="btn btn-gold" href="products.html">اطلب بالجملة</a><a class="btn btn-wa" href="'+wa('السلام عليكم، عايز أستفسر عن منتجات آيس كريم طيبة')+'" target="_blank">'+I.wa+'واتساب المبيعات</a>';
+document.body.append(mn);
+$('.burger').onclick=()=>mn.classList.add('open');
+$('.x',mn).onclick=()=>mn.classList.remove('open');
+$$('a',mn).forEach(a=>a.addEventListener('click',()=>mn.classList.remove('open')));
+const onS=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 
-/* footer */
-const foot = document.getElementById('foot');
-if (foot) foot.innerHTML = `<div class="wrap">
-  <div><div class="fb"><img src="img/logo.png" alt=""><div><b style="font:700 24px var(--f-h);color:var(--gold2)">آيس كريم طيبة</b><br><span class="en" style="font-size:13px">TEBA ICE CREAM</span></div></div>
-    <p style="max-width:36ch;color:var(--soft)">مصنع آيس كريم مصري في الجيزة. تشكيلة واسعة من الأصابع والكونز والساندوتشات والأكواب، للتجار والموزعين وكل البيوت.</p></div>
-  <div><h4>المنتجات</h4>${C.map(c=>`<a href="products.html#${c.id}">${c.ar}</a>`).join('')}<a href="products.html">الكتالوج كامل</a></div>
-  <div><h4>طيبة</h4><a href="factory.html#story">قصتنا</a><a href="factory.html#factory">المصنع</a><a href="factory.html#journey">رحلة المنتج</a><a href="distributors.html">للتجار والموزعين</a></div>
-  <div><h4>تواصل</h4><a href="tel:${B.sales}">المبيعات: <span class="en">${B.sales}</span></a><a href="tel:${B.admin}">الإدارة: <span class="en">${B.admin}</span></a><a href="${wa('السلام عليكم، عايز أستفسر عن منتجات طيبة')}" target="_blank" rel="noopener">واتساب المبيعات</a><a href="${B.maps}" target="_blank" rel="noopener">${B.address}</a></div>
-  <div class="copy"><span>© ${new Date().getFullYear()} آيس كريم طيبة. جميع الحقوق محفوظة.</span><span>نموذج تصميم مقترح من فريق واجهة</span></div></div>`;
-document.body.insertAdjacentHTML('beforeend', `<a class="wa-float" href="${wa('السلام عليكم، عايز أستفسر عن منتجات طيبة')}" target="_blank" rel="noopener" aria-label="تواصل واتساب">${ICON.wa}</a>`);
+const ft=document.createElement('footer');ft.className='ftr';
+ft.innerHTML='<div class="wrap"><div class="cols"><div>'+logoHTML+'<p>مصنع آيس كريم في ميت شماس، أبو النمرس، الجيزة. بننتج ونوزّع بالجملة للتجار والمحلات من الجيزة للصعيد.</p></div><div><h4>المنتجات</h4>'+C.map(c=>'<a href="products.html#'+c.id+'">'+c.ar+'</a>').join('')+'<a href="products.html">الكتالوج كامل</a></div><div><h4>الموقع</h4><a href="factory.html">المصنع</a><a href="factory.html#quality">الجودة</a><a href="traders.html">للتجار</a><a href="traders.html#join">سجّل كموزّع</a><a href="contact.html">تواصل معانا</a></div><div><h4>كلّمنا</h4><a href="tel:'+B.sales+'">المبيعات: <span class="ltr">'+B.sales+'</span></a><a href="tel:'+B.admin+'">الإدارة: <span class="ltr">'+B.admin+'</span></a><a href="'+B.maps+'" target="_blank">'+B.address+'</a><a href="'+B.maps+'" target="_blank">Plus Code: '+B.plus+'</a></div></div><div class="copy"><span>© '+new Date().getFullYear()+' آيس كريم طيبة TEBA. كل الحقوق محفوظة.</span><span>تصميم وتنفيذ فريق واجهة</span></div></div>';
+document.body.append(ft);
+const fw=document.createElement('a');fw.className='fwa';fw.href=wa('السلام عليكم، عايز أستفسر عن منتجات آيس كريم طيبة');fw.target='_blank';fw.setAttribute('aria-label','واتساب');fw.innerHTML=I.wa;document.body.append(fw);
+const toast=document.createElement('div');toast.className='toast';document.body.append(toast);
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2200)};
 
-/* product card + modal */
-const catName = id => C.find(c => c.id === id)?.ar || '';
-window.cardHTML = p => `<button class="pcard reveal" data-id="${esc(p.id)}" data-cat="${esc(p.cat)}" style="--c:${esc(p.bg)}" aria-label="تفاصيل ${esc(p.ar)}">
-  <span class="chip">${esc(catName(p.cat))}</span>
-  <span class="ph"><img src="img/${esc(p.img)}.webp" alt="عبوة ${esc(p.ar)}" loading="lazy"></span>
-  <span class="tx"><span><b class="nm">${esc(p.ar)}</b><small class="en">${esc(p.en)}</small></span><span class="go">${ICON.arrow}</span></span></button>`;
-document.body.insertAdjacentHTML('beforeend', `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox"></div></div>`);
-const modal = document.querySelector('.modal'), mbox = modal.querySelector('.mbox');
-let lastFocus = null;
-window.openProduct = id => {
-  const p = P.find(x => x.id === id); if (!p) return;
-  lastFocus = document.activeElement;
-  mbox.innerHTML = `<button class="mclose" aria-label="إغلاق">×</button>
-   <div class="mimg" style="--c:${esc(p.bg)}"><img src="img/${esc(p.img)}.webp" alt="عبوة ${esc(p.ar)}"></div>
-   <div class="mtx"><span class="kicker">${esc(catName(p.cat))}</span><h2 id="mt">${esc(p.ar)}</h2><div class="en" style="color:var(--soft);margin-top:-6px">${esc(p.en)}</div>
-   <p class="lead" style="margin-top:16px">${esc(p.desc)}</p>
-   <dl><dt>الفئة</dt><dd>${esc(catName(p.cat))}</dd>
-     <dt>النكهة</dt><dd>${p.flavor ? esc(p.flavor) : `<span class="ed">${esc(p.note)}</span>`}</dd>
-     <dt>الحجم/الوزن</dt><dd><span class="ed">يُضاف من بيانات المصنع</span></dd>
-     <dt>الطلب</dt><dd>جملة للتجار والموزعين</dd></dl>
-   <div class="mbtns"><a class="btn btn-wa" href="${wa(`السلام عليكم، عايز أطلب ${p.ar} (${p.en}) بالجملة. ممكن الأسعار والكميات؟`)}" target="_blank" rel="noopener">${ICON.wa} اطلب جملة على واتساب</a>
-   <button class="btn btn-line" data-add="${esc(p.id)}">${LIST.includes(p.id)?'✓ في قائمة الطلب':'+ أضف لقائمة الطلب'}</button></div>
-   <p class="demo-note" style="margin-top:14px">جمّع الأصناف اللي محتاجها في قائمة واحدة وابعتها للمبيعات مرة واحدة.</p></div>`;
-  modal.classList.add('open'); document.body.style.overflow = 'hidden';
-  mbox.querySelector('.mclose').focus();
-};
-const closeM = () => { modal.classList.remove('open'); document.body.style.overflow = ''; lastFocus?.focus(); };
-modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.mclose')) closeM(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeM(); });
-document.addEventListener('click', e => { const c = e.target.closest('.pcard,[data-open]'); if (c) { e.preventDefault(); openProduct(c.dataset.id || c.dataset.open); } });
+/* icon slots */
+$$('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',I[e.dataset.i]||''));
+$$('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank'});
 
-/* card spotlight follows the cursor */
-document.addEventListener('pointermove', e => {
-  const c = e.target.closest && e.target.closest('.pcard'); if (!c) return;
-  const r = c.getBoundingClientRect();
-  c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-}, { passive: true });
-/* mobile sticky funnel CTA */
-document.body.insertAdjacentHTML('beforeend', `<div class="mcta"><a class="btn btn-line" href="products.html">الكتالوج</a><a class="btn btn-main" href="distributors.html#form">كن موزعاً</a></div>`);
-const mcta = document.querySelector('.mcta');
-addEventListener('scroll', () => mcta.classList.toggle('show', scrollY > innerHeight * .7), { passive: true });
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+window.observe=()=>$$('.rv:not(.in)').forEach(e=>io.observe(e));observe();
 
-/* order list: trader collects items then sends one WhatsApp message */
-var LIST = [];
-try { LIST = JSON.parse(localStorage.getItem('teba-list') || '[]').filter(id => P.some(p => p.id === id)); } catch (e) {}
-document.body.insertAdjacentHTML('beforeend', `<div class="obar" hidden><span><b class="oc"></b> صنف في قائمة طلبك</span><a class="btn btn-wa osend" target="_blank" rel="noopener" href="#">${ICON.wa} ابعت القائمة للمبيعات</a><button class="oclr" aria-label="مسح القائمة">مسح</button></div>`);
-const obar = document.querySelector('.obar');
-const saveL = () => { try { localStorage.setItem('teba-list', JSON.stringify(LIST)); } catch (e) {} renderL(); };
-const renderL = () => {
-  const lines = LIST.map((id, n) => { const p = P.find(x => x.id === id); return `${n + 1}- ${p.ar} (${p.en})`; }).join('\n');
-  obar.querySelector('.osend').href = wa(`السلام عليكم، عايز أطلب الأصناف دي من طيبة بالجملة:\n${lines}\n\nالاسم:\nالمحل/المنطقة:`);
-  obar.hidden = !LIST.length; obar.querySelector('.oc').textContent = LIST.length; document.dispatchEvent(new Event('listchange')); };
-document.addEventListener('click', e => {
-  const a = e.target.closest('[data-add]'); if (!a) return;
-  const id = a.dataset.add, i = LIST.indexOf(id);
-  i < 0 ? LIST.push(id) : LIST.splice(i, 1); saveL();
-  a.textContent = LIST.includes(id) ? '✓ في قائمة الطلب' : '+ أضف لقائمة الطلب';
-});
-obar.querySelector('.oclr').addEventListener('click', () => { LIST = []; saveL(); });
-window.inList = id => LIST.includes(id);
-renderL();
+/* ===== snow particles ===== */
+const sn=$('#snow');
+if(sn){const x=sn.getContext('2d');let W,H,fl=[];const rs=()=>{W=sn.width=sn.offsetWidth*devicePixelRatio;H=sn.height=sn.offsetHeight*devicePixelRatio;fl=Array.from({length:Math.min(140,W/12|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.6)*devicePixelRatio,s:Math.random()*.6+.25,d:Math.random()*Math.PI*2,o:Math.random()*.6+.25}))};rs();addEventListener('resize',rs);
+let mx=0;addEventListener('mousemove',e=>mx=(e.clientX/innerWidth-.5));
+(function f(){x.clearRect(0,0,W,H);for(const p of fl){p.d+=.01;p.y+=p.s*devicePixelRatio;p.x+=Math.sin(p.d)*.4+mx*1.2;if(p.y>H){p.y=-5;p.x=Math.random()*W}if(p.x>W)p.x=0;if(p.x<0)p.x=W;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(255,255,255,'+p.o+')';x.fill()}requestAnimationFrame(f)})();}
 
-/* fill [data-b] slots with brand info, reveal on scroll */
-document.querySelectorAll('[data-b]').forEach(el => el.textContent = B[el.dataset.b] ?? '');
-document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa || 'السلام عليكم، عايز أستفسر عن منتجات طيبة'); a.target = '_blank'; a.rel = 'noopener'; });
-document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:' + B[a.dataset.tel]);
-document.querySelectorAll('[data-maps]').forEach(a => { a.href = B.maps; a.target = '_blank'; a.rel = 'noopener'; });
-window.revealAll = () => {
-  const io = window._io || (window._io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 }));
-  document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
-};
-window.ICON = ICON; window.waLink = wa; window.esc = esc;
+/* ===== freezer door: wipe the frost ===== */
+const door=$('.door');
+if(door){
+ const picks=[['lamor-choco',9,8,25,-8],['tiktok',37,4,27,4],['pronto',68,10,24,10],['chocobrand',5,49,26,6],['power',36,50,28,-4],['mixico',66,52,28,-10]];
+ picks.forEach(([id,l,t,w,r],i)=>{const a=document.createElement('a');a.href='products.html#'+id;a.className='pk';a.style.cssText='left:'+l+'%;top:'+t+'%;width:'+w+'%;transform:rotate('+r+'deg);animation-delay:-'+i*0.9+'s';a.innerHTML='<img src="'+img(id)+'" alt="'+P.find(p=>p.id===id).ar+'">';door.append(a)});
+ ['46%','90%'].forEach(t=>{const s=document.createElement('i');s.className='shelf';s.style.top=t;door.append(s)});
+ const cv=$('#frost'),g=cv.getContext('2d');let fw,fh,last=null;
+ const paint=()=>{fw=cv.width=cv.offsetWidth;fh=cv.height=cv.offsetHeight;g.globalCompositeOperation='source-over';const gr=g.createLinearGradient(0,0,fw,fh);gr.addColorStop(0,'rgba(225,242,252,.93)');gr.addColorStop(1,'rgba(190,222,242,.9)');g.fillStyle=gr;g.fillRect(0,0,fw,fh);
+  for(let i=0;i<900;i++){g.fillStyle='rgba(255,255,255,'+Math.random()*.5+')';g.fillRect(Math.random()*fw,Math.random()*fh,Math.random()*2.2,Math.random()*2.2)}
+  g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;for(let i=0;i<26;i++){let x0=Math.random()*fw,y0=Math.random()*fh;g.beginPath();g.moveTo(x0,y0);for(let k=0;k<5;k++){x0+=(Math.random()-.5)*60;y0+=(Math.random()-.5)*60;g.lineTo(x0,y0)}g.stroke()}
+  g.font='600 22px "Readex Pro"';g.fillStyle='rgba(10,34,64,.55)';g.textAlign='center';g.fillText('امسح التلج وشوف المنتجات',fw/2,fh/2-6);g.font='15px "IBM Plex Sans Arabic"';g.fillText('حرّك صباعك أو الماوس على الباب',fw/2,fh/2+22)};
+ paint();addEventListener('resize',()=>{paint()});
+ const wipe=(x,y)=>{g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineWidth=70;g.beginPath();if(last){g.moveTo(last[0],last[1])}else g.moveTo(x,y);g.lineTo(x,y);g.stroke();last=[x,y];$('.hint',door).style.opacity=0;clearTimeout(wipe.t);wipe.t=setTimeout(refog,2600)};
+ const pos=e=>{const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return[p.clientX-r.left,p.clientY-r.top]};
+ cv.addEventListener('mousemove',e=>wipe(...pos(e)));cv.addEventListener('mouseleave',()=>last=null);
+ cv.addEventListener('touchmove',e=>{wipe(...pos(e))},{passive:true});cv.addEventListener('touchend',()=>last=null);
+ /* click passes through to the product under the cleared glass */
+ cv.addEventListener('click',e=>{cv.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);cv.style.pointerEvents='';const a=el&&el.closest('.pk');if(a)location.href=a.href});
+ /* frost slowly comes back */
+ function refog(){let n=0;const step=()=>{g.globalCompositeOperation='source-over';g.fillStyle='rgba(215,236,250,.06)';g.fillRect(0,0,fw,fh);if(++n<40)requestAnimationFrame(step);else{paint();$('.hint',door).style.opacity=1}};step()}
+ /* auto demo wipe once */
+ setTimeout(()=>{let t=0;const run=()=>{t+=.04;const x=fw*(.2+.6*(t/3)),y=fh*(.5+.25*Math.sin(t*3));wipe(x,y);if(t<3)requestAnimationFrame(run);else last=null};run()},1400);
 }
+
+/* ===== spotlight stage ===== */
+const spot=$('.spot');
+if(spot){let i=0,tm;const im=$('img',spot),gl=$('.glow',spot),th=$('.thumbs');
+ th.innerHTML=P.map((p,k)=>'<button data-k="'+k+'" aria-label="'+p.ar+'"><img src="'+img(p.id)+'" alt=""></button>').join('');
+ const show=k=>{i=(k+P.length)%P.length;const p=P[i];im.classList.add('out');setTimeout(()=>{im.src=img(p.id);im.alt=p.ar;im.onload=()=>im.classList.remove('out')},300);gl.style.background='radial-gradient(circle,'+p.tint+',transparent 70%)';
+  $('#sp-en').textContent=p.en;$('#sp-ar').textContent=p.ar;$('#sp-fl').textContent=p.flavor;$('#sp-d').textContent=p.desc;$('#sp-cat').textContent=C.find(c=>c.id===p.cat).ar;
+  $('#sp-wa').href=wa('السلام عليكم، عايز أطلب '+p.ar+' بالجملة. ممكن الأسعار والكمية المتاحة؟');$('#sp-more').href='products.html#'+p.id;
+  $$('button',th).forEach(b=>b.classList.toggle('on',+b.dataset.k===i));clearTimeout(tm);tm=setTimeout(()=>show(i+1),4500)};
+ th.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};
+ $('#sp-next').onclick=()=>show(i+1);$('#sp-prev').onclick=()=>show(i-1);show(0);}
+
+/* ===== category tiles ===== */
+const ct=$('#cats');
+if(ct){ct.innerHTML=C.map((c,k)=>{const ps=P.filter(p=>p.cat===c.id);const pick=ps.length>=3?[ps[1],ps[0],ps[2]]:ps;return '<a class="cat rv" style="transition-delay:'+k*.08+'s" href="products.html#'+c.id+'"><span class="n">'+ps.length+' منتج</span><h3>'+c.ar+'</h3><small>'+c.hint+'</small><div class="imgs">'+pick.map(p=>'<img src="'+img(p.id)+'" alt="'+p.ar+'">').join('')+'</div><span class="go">'+I.arrow+'</span></a>'}).join('');observe()}
+
+/* ===== distribution map ===== */
+const mp=$('#map');
+if(mp){
+ const nile='M150 0 C 140 60, 170 100, 158 160 S 185 250, 172 310 S 190 380, 182 420';
+ mp.innerHTML='<svg viewBox="0 0 300 420" style="direction:ltr" role="img" aria-label="خريطة التوزيع"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BD3F0"/><stop offset="1" stop-color="#5FB8E6"/></linearGradient><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#0A2240" opacity=".08"/></pattern></defs><rect width="300" height="420" fill="url(#dots)"/><path class="nile" d="'+nile+'"/><path class="nile2" d="'+nile+'"/>'+
+ A.filter(a=>a.id!=='nomros').map(a=>'<path class="truck-path" d="M100 110 Q '+((118+a.x)/2+30)+' '+((92+a.y)/2-20)+' '+a.x+' '+a.y+'"/>').join('')+
+ A.map(a=>'<g class="pin'+(a.id==='nomros'||a.id==='october'?' fac':'')+'" data-a="'+a.id+'" tabindex="0"><circle class="p" cx="'+a.x+'" cy="'+a.y+'" r="9"/><circle class="c" cx="'+a.x+'" cy="'+a.y+'" r="8"/><text x="'+(a.x+((a.x>150||a.x<60)?14:-14))+'" y="'+(a.y+5)+'" text-anchor="'+((a.x>150||a.x<60)?'start':'end')+'">'+a.ar+'</text></g>').join('')+
+ '<text x="150" y="410" text-anchor="middle" font-size="11" fill="#5B7089" font-family="IBM Plex Sans Arabic">النيل · رسم توضيحي</text></svg>';
+ const li=$('#arealist');li.innerHTML=A.map(a=>'<button data-a="'+a.id+'"><b>'+a.ar+'</b><span>'+a.note+'</span></button>').join('');
+ const sel=id=>{$$('[data-a]').forEach(e=>e.classList.toggle('on',e.dataset.a===id))};
+ mp.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g){sel(g.dataset.a);const b=$('button[data-a="'+g.dataset.a+'"]',li);b&&b.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+ li.onclick=e=>{const b=e.target.closest('button');if(b)sel(b.dataset.a)};sel('nomros');
+}
+
+/* ===== band packs ===== */
+const bp=$('.band .packs');
+if(bp){[['lamor-vanilla',8,30,-10],['comanda',38,0,4],['twomix',66,34,12]].forEach(([id,l,t,r],k)=>bp.insertAdjacentHTML('beforeend','<img src="'+img(id)+'" alt="" style="left:'+l+'%;top:'+t+'px;rotate:'+r+'deg;animation-delay:-'+k*1.5+'s">'))}
+
+/* ===== catalog + order list ===== */
+const grid=$('#grid');
+if(grid){
+ let cart={};try{cart=JSON.parse(localStorage.getItem('teba-order')||'{}')}catch(e){}
+ const save=()=>{try{localStorage.setItem('teba-order',JSON.stringify(cart))}catch(e){}};
+ let cur='all',q='';
+ $('#chips').innerHTML='<button data-c="all" class="on">الكل<span>'+P.length+'</span></button>'+C.map(c=>'<button data-c="'+c.id+'">'+c.ar+'<span>'+P.filter(p=>p.cat===c.id).length+'</span></button>').join('');
+ grid.innerHTML=P.map(p=>'<article class="card rv" data-id="'+p.id+'" data-c="'+p.cat+'" id="'+p.id+'"><div class="ph" style="--t:'+p.tint+'"><span class="k">'+C.find(c=>c.id===p.cat).ar+'</span><img src="'+img(p.id)+'" alt="'+p.ar+'" loading="lazy"></div><div class="bd"><span class="en">'+p.en+'</span><h3>'+p.ar+'</h3><span class="fl">'+p.flavor+'</span><div class="qty"><div class="st"><button data-d="-1" aria-label="أقل">−</button><input type="number" min="1" value="5" aria-label="عدد الكراتين"><button data-d="1" aria-label="أكتر">+</button></div><span>كرتونة</span><button class="add" aria-label="أضف للطلب">'+I.plus+'</button></div></div></article>').join('');
+ observe();
+ const filt=()=>{let n=0;$$('.card',grid).forEach(c=>{const p=P.find(x=>x.id===c.dataset.id);const ok=(cur==='all'||p.cat===cur)&&(!q||(p.ar+p.en+p.flavor).toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok){n++;c.classList.add('in')}});$('.empty').style.display=n?'none':'block';$$('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.c===cur))};
+ $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;filt();history.replaceState(null,'',cur==='all'?'#':'#'+cur)}};
+ $('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();filt()};
+ const h=location.hash.slice(1);if(C.some(c=>c.id===h)){cur=h;filt()}else if(P.some(p=>p.id===h)){setTimeout(()=>openM(h),400)}
+ const fab=$('.ofab'),dr=$('.drawer'),vl=$('.veil');
+ const render=()=>{const ids=Object.keys(cart);$('.ofab .ct').textContent=ids.reduce((s,k)=>s+cart[k],0);
+  $('.drawer .list').innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id===k);return '<div class="oi"><img src="'+img(k)+'" alt=""><div><b>'+p.ar+'</b><small>'+cart[k]+' كرتونة</small></div><button data-rm="'+k+'">شيل</button></div>'}).join(''):'<div class="none">لسه ما ضفتش منتجات.<br>اختار الكمية من الكتالوج ودوس +</div>'};
+ render();
+ grid.addEventListener('click',e=>{const card=e.target.closest('.card');if(!card)return;const inp=$('input',card);
+  const d=e.target.closest('[data-d]');if(d){inp.value=Math.max(1,(+inp.value||1)+ +d.dataset.d);return}
+  const ad=e.target.closest('.add');if(ad){cart[card.dataset.id]=(cart[card.dataset.id]||0)+Math.max(1,+inp.value||1);save();render();ad.classList.add('ok');ad.innerHTML=I.check;setTimeout(()=>{ad.classList.remove('ok');ad.innerHTML=I.plus},1200);fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump');say('اتضاف '+P.find(p=>p.id===card.dataset.id).ar+' لطلبك');return}
+  if(e.target.closest('.ph'))openM(card.dataset.id)});
+ const op=v=>{dr.classList.toggle('open',v);vl.classList.toggle('on',v)};
+ fab.onclick=()=>op(true);vl.onclick=()=>{op(false);closeM()};$('.drawer .xbtn').onclick=()=>op(false);
+ $('.drawer .list').onclick=e=>{const r=e.target.closest('[data-rm]');if(r){delete cart[r.dataset.rm];save();render()}};
+ $('#clear').onclick=()=>{cart={};save();render()};
+ $('#send').onclick=()=>{const ids=Object.keys(cart);if(!ids.length){say('ضيف منتجات الأول');return}const nm=$('#o-name').value.trim(),ar=$('#o-area').value.trim();
+  const t='السلام عليكم، طلب جملة من كتالوج آيس كريم طيبة:\n\n'+ids.map((k,n)=>(n+1)+'. '+P.find(p=>p.id===k).ar+' × '+cart[k]+' كرتونة').join('\n')+'\n\n'+(nm?'الاسم/المحل: '+nm+'\n':'')+(ar?'المنطقة: '+ar+'\n':'')+'برجاء تأكيد الأسعار وميعاد التوريد.';
+  open(wa(t),'_blank')};
+ /* modal */
+ const m=$('.modal');
+ function openM(id){const p=P.find(x=>x.id===id);if(!p)return;$('.pic',m).style.setProperty('--t',p.tint);$('.pic img',m).src=img(id);$('.pic img',m).alt=p.ar;$('#m-en').textContent=p.en;$('#m-ar').textContent=p.ar;$('#m-d').textContent=p.desc;$('#m-fl').textContent=p.flavor;$('#m-cat').textContent=C.find(c=>c.id===p.cat).ar;
+  $('#m-wa').href=wa('السلام عليكم، عايز أطلب '+p.ar+' بالجملة. ممكن الأسعار والكمية المتاحة؟');$('#m-add').onclick=()=>{cart[id]=(cart[id]||0)+5;save();render();say('اتضاف 5 كراتين '+p.ar);closeM()};m.classList.add('on');vl.classList.add('on')}
+ function closeM(){m.classList.remove('on');if(!dr.classList.contains('open'))vl.classList.remove('on')}
+ $('.xbtn',m).onclick=closeM;m.onclick=e=>{if(e.target===m)closeM()};addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();op(false)}});
+ /* print catalog */
+ const pr=$('.print-only');if(pr)pr.innerHTML='<h1 style="font-family:Readex Pro">كتالوج آيس كريم طيبة TEBA</h1><p>المبيعات وواتساب: '+B.sales+' · الإدارة: '+B.admin+'</p><div class="pcat">'+P.map(p=>'<div><img src="'+img(p.id)+'"><b>'+p.ar+'</b><br><small>'+p.en+' · '+p.flavor+'</small></div>').join('')+'</div>';
+ $$('[data-print]').forEach(b=>b.onclick=()=>print());
+}
+
+/* ===== distributor form ===== */
+const jf=$('#joinForm');
+if(jf){jf.onsubmit=e=>{e.preventDefault();const f=new FormData(jf);const t='السلام عليكم، عايز أشتغل موزّع/تاجر لآيس كريم طيبة:\n\nالاسم: '+f.get('n')+'\nالنشاط: '+f.get('t')+'\nالمنطقة: '+f.get('a')+'\nالموبايل: '+f.get('p')+(f.get('m')?'\nملاحظات: '+f.get('m'):'');open(wa(t),'_blank')}}
+const cf=$('#contactForm');
+if(cf){cf.onsubmit=e=>{e.preventDefault();const f=new FormData(cf);open(wa('السلام عليكم، أنا '+f.get('n')+' ('+f.get('p')+')\n'+f.get('m')),'_blank')}}
+$$('[data-print-go]').forEach(a=>a.onclick=e=>{e.preventDefault();location.href='products.html#print'});
+if(location.hash==='#print'&&grid)setTimeout(()=>print(),900);
+})();
