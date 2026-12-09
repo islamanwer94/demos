@@ -406,3 +406,20 @@ h1,h2,h3,h4{font-family:var(--h);line-height:1.25;font-weight:700}
   .hero .eyebrow{order:1;align-self:flex-start}.hero h1{order:2;margin-bottom:6px}.show{order:3}.hero p.lead{order:4}.hero-ctas{order:5}.hero-facts{order:6}
   .slide-cap{bottom:auto;top:92px;left:14px}
 }
+.phero .slides{z-index:0}
+.phero .slide-cap{top:auto!important;bottom:20px!important;left:16px}
+@media (max-width:620px){
+  .fwa{width:50px;height:50px;right:14px;bottom:14px}.fwa svg{width:26px}
+  .ofab{bottom:14px;left:14px;padding:10px 16px 10px 12px}
+  .show-track a[data-p="1"]{transform:translateX(-96%) scale(.55)}
+  .show-track a[data-p="-1"]{transform:translateX(-4%) scale(.55)}
+  .cat .imgs img{height:150px;max-width:46%;object-fit:contain}
+  #sp-prev,#sp-next{display:none}
+  .spot-ctl .btn{flex:1;justify-content:center}
+  .ccard b{font-size:1.25rem}
+  .hero h1{font-size:2.2rem}
+  .phero{padding:140px 0 90px}
+  .phero h1{font-size:2rem}
+  .sec-head h2{font-size:1.75rem}
+  .thumbs button{width:58px;height:70px}
+}
