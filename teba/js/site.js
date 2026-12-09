@@ -1,7 +1,7 @@
 (function(){
 const B=window.BRAND,P=window.PRODUCTS,C=window.CATS,A=window.AREAS;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const img=id=>'img/p/'+id+'.webp';
+const img=id=>'img/p/'+id+'.webp',thm=id=>'img/t/'+id+'.webp';
 const page=document.body.dataset.page||'home';
 const I={
  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>',
@@ -32,7 +32,7 @@ window.waLink=wa;
 /* ===== header / footer ===== */
 const nav=[
  {t:'الرئيسية',h:'index.html',k:'home'},
- {t:'المنتجات',h:'products.html',k:'products',dd:C.map(c=>({t:c.ar,s:c.hint,h:'products.html#'+c.id,im:img(P.find(p=>p.cat===c.id).id)})).concat([{t:'كل المنتجات',s:'الكتالوج كامل ('+P.length+' منتج)',h:'products.html',ic:'list'}])},
+ {t:'المنتجات',h:'products.html',k:'products',dd:C.map(c=>({t:c.ar,s:c.hint,h:'products.html#'+c.id,im:thm(P.find(p=>p.cat===c.id).id)})).concat([{t:'كل المنتجات',s:'الكتالوج كامل ('+P.length+' منتج)',h:'products.html',ic:'list'}])},
  {t:'المصنع',h:'factory.html',k:'factory',dd:[
    {t:'مين إحنا',s:'مصنع طيبة في أبو النمرس',h:'factory.html#about',ic:'factory'},
    {t:'الجودة والتعقيم',s:'معدات حديثة ونظافة كاملة',h:'factory.html#quality',ic:'shield'},
@@ -44,7 +44,7 @@ const nav=[
    {t:'سجّل كموزّع',s:'ابعت بياناتك على واتساب',h:'traders.html#join',ic:'hand'}]},
  {t:'تواصل معانا',h:'contact.html',k:'contact'}
 ];
-const logoHTML='<a class="logo" href="index.html"><img src="img/logo-full.png" alt="طيبة TEBA"><span><b>آيس كريم طيبة</b><small>TEBA</small></span></a>';
+const logoHTML='<a class="logo" href="index.html"><img src="img/logo-full.webp" alt="طيبة TEBA"><span><b>آيس كريم طيبة</b><small>TEBA</small></span></a>';
 const hdr=document.createElement('header');hdr.className='hdr';
 hdr.innerHTML='<div class="wrap bar">'+logoHTML+'<ul class="nav">'+nav.map(n=>'<li><a href="'+n.h+'" class="'+(n.k===page?'on':'')+'">'+n.t+(n.dd?I.down:'')+'</a>'+(n.dd?'<div class="dd">'+n.dd.map(d=>'<a href="'+d.h+'"><i>'+(d.im?'<img src="'+d.im+'" alt="">':I[d.ic])+'</i><div><b>'+d.t+'</b><span>'+d.s+'</span></div></a>').join('')+'</div>':'')+'</li>').join('')+'</ul><div class="hdr-cta"><a class="btn btn-gold" href="products.html">'+I.list+'اطلب بالجملة</a><button class="burger" aria-label="القائمة">'+I.menu+'</button></div></div>';
 document.body.prepend(hdr);
@@ -73,37 +73,42 @@ window.observe=()=>$$('.rv:not(.in)').forEach(e=>io.observe(e));observe();
 
 /* ===== snow particles ===== */
 const sn=$('#snow');
-if(sn){const x=sn.getContext('2d');let W,H,fl=[];const rs=()=>{W=sn.width=sn.offsetWidth*devicePixelRatio;H=sn.height=sn.offsetHeight*devicePixelRatio;fl=Array.from({length:Math.min(140,W/12|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.6)*devicePixelRatio,s:Math.random()*.6+.25,d:Math.random()*Math.PI*2,o:Math.random()*.6+.25,b:Math.random()<.4}))};rs();addEventListener('resize',rs);
-let mx=0;addEventListener('mousemove',e=>mx=(e.clientX/innerWidth-.5));
-(function f(){x.clearRect(0,0,W,H);for(const p of fl){p.d+=.01;p.y+=p.s*devicePixelRatio;p.x+=Math.sin(p.d)*.4+mx*1.2;if(p.y>H){p.y=-5;p.x=Math.random()*W}if(p.x>W)p.x=0;if(p.x<0)p.x=W;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.b?'rgba(95,184,230,'+(p.o*.7)+')':'rgba(255,255,255,'+Math.min(1,p.o+.3)+')';x.fill()}requestAnimationFrame(f)})();}
+if(sn&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const x=sn.getContext('2d');let W,H,fl=[],run=true,raf;
+ const rs=()=>{W=sn.width=sn.offsetWidth;H=sn.height=sn.offsetHeight;const n=innerWidth<700?40:80;fl=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,s:Math.random()*.5+.3,d:Math.random()*6.3,o:Math.random()*.5+.4,b:Math.random()<.4}))};rs();addEventListener('resize',rs);
+ const f=()=>{x.clearRect(0,0,W,H);for(const p of fl){p.d+=.01;p.y+=p.s;p.x+=Math.sin(p.d)*.35;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fillStyle=p.b?'rgba(95,184,230,.55)':'rgba(255,255,255,.95)';x.fill()}if(run)raf=requestAnimationFrame(f)};
+ new IntersectionObserver(e=>{run=e[0].isIntersecting&&!document.hidden;cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(f)}).observe(sn);
+ document.addEventListener('visibilitychange',()=>{run=!document.hidden;cancelAnimationFrame(raf);if(run)raf=requestAnimationFrame(f)});}
 
 /* ===== hero: factory photo slides (illustrative stock) ===== */
 const sl=$('.slides');
-if(sl){const ph=['https://images.pexels.com/photos/2889347/pexels-photo-2889347.jpeg?auto=compress&cs=tinysrgb&w=1600',
- 'https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?auto=format&fit=crop&w=1600&q=70',
- 'https://images.pexels.com/photos/5953684/pexels-photo-5953684.jpeg?auto=compress&cs=tinysrgb&w=1600',
- 'https://images.unsplash.com/photo-1551884171-004163219904?auto=format&fit=crop&w=1600&q=70',
- 'https://images.unsplash.com/photo-1774887810190-5de1cc9cb06e?auto=format&fit=crop&w=1600&q=70'];
- sl.innerHTML=ph.map(u=>'<i style="background-image:url(\''+u+'\')"></i>').join('');
- const L=$$('i',sl);let k=0;L[0].classList.add('on');setInterval(()=>{L[k].classList.remove('on');k=(k+1)%L.length;L[k].classList.add('on')},6000);}
+if(sl){const w=innerWidth<700?800:1400;const ph=['https://images.pexels.com/photos/2889347/pexels-photo-2889347.jpeg?auto=compress&cs=tinysrgb&w='+w,
+ 'https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?auto=format&fit=crop&q=60&w='+w,
+ 'https://images.pexels.com/photos/5953684/pexels-photo-5953684.jpeg?auto=compress&cs=tinysrgb&w='+w,
+ 'https://images.unsplash.com/photo-1551884171-004163219904?auto=format&fit=crop&q=60&w='+w,
+ 'https://images.unsplash.com/photo-1774887810190-5de1cc9cb06e?auto=format&fit=crop&q=60&w='+w];
+ sl.innerHTML=ph.map(()=>'<i></i>').join('');const L=$$('i',sl);let k=0;
+ const load=(i,cb)=>{const im=new Image();im.onload=()=>{L[i].style.backgroundImage='url("'+ph[i]+'")';cb&&cb()};im.src=ph[i]};
+ /* first photo only after the page itself has loaded, then each next one just before it shows */
+ addEventListener('load',()=>setTimeout(()=>load(0,()=>{L[0].classList.add('on');load(1);setInterval(()=>{const n=(k+1)%L.length;const go=()=>{L[k].classList.remove('on');k=n;L[k].classList.add('on');load((k+1)%L.length)};L[n].style.backgroundImage?go():load(n,go)},6000)}),300));}
 
 /* ===== hero: product showcase (fixed order, auto-advance) ===== */
 const sh=$('.show');
 if(sh){const tr=$('.show-track',sh),dots=$('.show-dots',sh),nm=$('.show-name',sh),N=P.length;let c=0,tm;
- tr.innerHTML=P.map(p=>'<a href="products.html#'+p.id+'"><img src="'+img(p.id)+'" alt="'+p.ar+'"></a>').join('');
+ tr.innerHTML=P.map(p=>'<a href="products.html#'+p.id+'"><img data-src="'+img(p.id)+'" alt="'+p.ar+'"></a>').join('');
  dots.innerHTML=P.map((p,i)=>'<button aria-label="'+p.ar+'" data-i="'+i+'"></button>').join('');
  const A=$$('a',tr),D=$$('button',dots);
- const go=n=>{c=(n+N)%N;A.forEach((a,i)=>{let d=i-c;if(d>N/2)d-=N;if(d<-N/2)d+=N;if(Math.abs(d)<=2){a.dataset.p=d;a.classList.remove('hide')}else{a.dataset.p='x';a.classList.add('hide')}});
+ const go=n=>{c=(n+N)%N;A.forEach((a,i)=>{let d=i-c;if(d>N/2)d-=N;if(d<-N/2)d+=N;if(Math.abs(d)<=2){a.dataset.p=d;a.classList.remove('hide');const m=a.firstChild;if(!m.src)m.src=m.dataset.src}else{a.dataset.p='x';a.classList.add('hide')}});
   D.forEach((b,i)=>b.classList.toggle('on',i===c));$('small',nm).textContent=P[c].en;$('b',nm).textContent=P[c].ar;nm.href='products.html#'+P[c].id;clearTimeout(tm);tm=setTimeout(()=>go(c+1),3200)};
  dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
  tr.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.dataset.p!=='0'){e.preventDefault();go(A.indexOf(a))}});
- let sx=null;tr.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});tr.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(c+(dx<0?-1:1));sx=null});
+ let sx=null,moved=false;sh.addEventListener('pointerdown',e=>{sx=e.clientX;moved=false});sh.addEventListener('pointermove',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>12)moved=true});sh.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>35)go(c+(dx<0?-1:1))});sh.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ $('.show-prev',sh).onclick=()=>go(c-1);$('.show-next',sh).onclick=()=>go(c+1);
  go(0);}
 
 /* ===== spotlight stage ===== */
 const spot=$('.spot');
 if(spot){let i=0,tm;const im=$('img',spot),gl=$('.glow',spot),th=$('.thumbs');
- th.innerHTML=P.map((p,k)=>'<button data-k="'+k+'" aria-label="'+p.ar+'"><img src="'+img(p.id)+'" alt=""></button>').join('');
+ th.innerHTML=P.map((p,k)=>'<button data-k="'+k+'" aria-label="'+p.ar+'"><img src="'+thm(p.id)+'" alt="" loading="lazy"></button>').join('');
  const show=k=>{i=(k+P.length)%P.length;const p=P[i];im.classList.add('out');setTimeout(()=>{im.src=img(p.id);im.alt=p.ar;im.onload=()=>im.classList.remove('out')},300);gl.style.background='radial-gradient(circle,'+p.tint+',transparent 70%)';
   $('#sp-en').textContent=p.en;$('#sp-ar').textContent=p.ar;$('#sp-fl').textContent=p.flavor;$('#sp-d').textContent=p.desc;$('#sp-cat').textContent=C.find(c=>c.id===p.cat).ar;
   $('#sp-wa').href=wa('السلام عليكم، عايز أطلب '+p.ar+' بالجملة. ممكن الأسعار والكمية المتاحة؟');$('#sp-more').href='products.html#'+p.id;
@@ -148,7 +153,7 @@ if(grid){
  const h=location.hash.slice(1);if(C.some(c=>c.id===h)){cur=h;filt()}else if(P.some(p=>p.id===h)){setTimeout(()=>openM(h),400)}
  const fab=$('.ofab'),dr=$('.drawer'),vl=$('.veil');
  const render=()=>{const ids=Object.keys(cart);$('.ofab .ct').textContent=ids.reduce((s,k)=>s+cart[k],0);
-  $('.drawer .list').innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id===k);return '<div class="oi"><img src="'+img(k)+'" alt=""><div><b>'+p.ar+'</b><small>'+cart[k]+' كرتونة</small></div><button data-rm="'+k+'">شيل</button></div>'}).join(''):'<div class="none">لسه ما ضفتش منتجات.<br>اختار الكمية من الكتالوج ودوس +</div>'};
+  $('.drawer .list').innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id===k);return '<div class="oi"><img src="'+thm(k)+'" alt=""><div><b>'+p.ar+'</b><small>'+cart[k]+' كرتونة</small></div><button data-rm="'+k+'">شيل</button></div>'}).join(''):'<div class="none">لسه ما ضفتش منتجات.<br>اختار الكمية من الكتالوج ودوس +</div>'};
  render();
  grid.addEventListener('click',e=>{const card=e.target.closest('.card');if(!card)return;const inp=$('input',card);
   const d=e.target.closest('[data-d]');if(d){inp.value=Math.max(1,(+inp.value||1)+ +d.dataset.d);return}
@@ -169,7 +174,7 @@ if(grid){
  $('.xbtn',m).onclick=closeM;m.onclick=e=>{if(e.target===m)closeM()};addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();op(false)}});
  /* print catalog */
  const pr=$('.print-only');if(pr)pr.innerHTML='<h1 style="font-family:Readex Pro">كتالوج آيس كريم طيبة TEBA</h1><p>المبيعات وواتساب: '+B.sales+' · الإدارة: '+B.admin+'</p><div class="pcat">'+P.map(p=>'<div><img src="'+img(p.id)+'"><b>'+p.ar+'</b><br><small>'+p.en+' · '+p.flavor+'</small></div>').join('')+'</div>';
- $$('[data-print]').forEach(b=>b.onclick=()=>print());
+ $$('[data-print]').forEach(b=>b.onclick=()=>say('الكتالوج PDF هيتضاف بعد اعتماد قائمة المنتجات الفعلية من المصنع'));
 }
 
 /* ===== distributor form ===== */
@@ -178,5 +183,5 @@ if(jf){jf.onsubmit=e=>{e.preventDefault();const f=new FormData(jf);const t='ال
 const cf=$('#contactForm');
 if(cf){cf.onsubmit=e=>{e.preventDefault();const f=new FormData(cf);open(wa('السلام عليكم، أنا '+f.get('n')+' ('+f.get('p')+')\n'+f.get('m')),'_blank')}}
 $$('[data-print-go]').forEach(a=>a.onclick=e=>{e.preventDefault();location.href='products.html#print'});
-if(location.hash==='#print'&&grid)setTimeout(()=>print(),900);
+
 })();
