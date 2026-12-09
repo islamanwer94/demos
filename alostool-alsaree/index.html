@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الأسطول السريع لنقل الأثاث | نقل عفش بالرياض</title>
+<meta name="description" content="الأسطول السريع لنقل الأثاث بالرياض: نقل، فك وتركيب، تغليف، ونقل بين المدن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17171C;        /* graphite */
+  --ink2:#222229;
+  --road:#2B2B33;
+  --orange:#FF6A13;     /* speed orange */
+  --orange-d:#D9520A;
+  --sun:#FFC23D;        /* signal yellow */
+  --sand:#F7F3EC;
+  --paper:#FFFDF9;
+  --tx:#1D1D22;
+  --mut:#6B6B73;
+  --line:#E7E0D4;
+  --ok:#1FA971;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--tx);background:var(--paper);line-height:1.75;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:"Alexandria",sans-serif;line-height:1.3}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;transition:.25s;white-space:nowrap}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 10px 30px -10px rgba(255,106,19,.7)}
+.btn-o:hover{background:var(--orange-d);transform:translateY(-2px)}
+.btn-g{border:1.5px solid rgba(255,255,255,.28);color:#fff}
+.btn-g:hover{border-color:var(--sun);color:var(--sun)}
+.btn-k{background:var(--ink);color:#fff}
+.btn-k:hover{background:#000}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--orange);letter-spacing:.3px}
+.tag::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--sun),var(--orange))}
+.sec{padding:100px 0}
+.sec-h{max-width:640px;margin-bottom:46px}
+.sec-h h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:10px 0 12px}
+.sec-h p{color:var(--mut)}
+svg{display:block}
+
+/* demo ribbon */
+.ribbon{background:var(--sun);color:var(--ink);font-size:.82rem;text-align:center;padding:6px 12px;font-weight:600}
+.ribbon a{text-decoration:underline}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(23,23,28,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;color:#fff}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-family:Alexandria;font-weight:900;font-size:1.12rem;line-height:1.1}
+.logo small{display:block;font-size:.7rem;color:#bdbdc6;font-weight:500}
+.menu{display:flex;gap:6px;align-items:center}
+.menu>li{list-style:none;position:relative}
+.menu>li>a,.menu>li>button{display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;font-weight:500;font-size:.95rem;color:#e8e8ee;transition:.2s}
+.menu>li>a:hover,.menu>li>button:hover{color:var(--sun);background:rgba(255,255,255,.05)}
+.dd{position:absolute;top:calc(100% + 8px);right:0;width:300px;background:#fff;color:var(--tx);border-radius:16px;padding:10px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(8px);transition:.22s}
+.menu>li:hover .dd,.menu>li.open .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;transition:.2s}
+.dd a:hover{background:var(--sand)}
+.dd i{width:38px;height:38px;border-radius:10px;background:#FFF1E7;display:grid;place-items:center;flex:none}
+.dd b{display:block;font-size:.93rem}
+.dd span{font-size:.78rem;color:var(--mut)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08)}
+.burger span{display:block;width:20px;height:2px;background:#fff;margin:4px auto;border-radius:2px}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% -10%,#3a2a22 0%,transparent 60%),var(--ink);color:#fff;overflow:hidden;min-height:clamp(640px,92vh,860px);display:flex;flex-direction:column}
+.hero-in{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:70px;flex:1}
+.hero h1{font-size:clamp(2.2rem,5.2vw,4rem);font-weight:900;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--orange);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:10px;background:var(--sun);opacity:.22;border-radius:4px;z-index:-1}
+.hero p.lead{color:#cfcfd8;font-size:1.12rem;margin:18px 0 30px;max-width:520px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.chips a{font-size:.84rem;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;gap:8px;align-items:center;transition:.2s}
+.chips a:hover{border-color:var(--orange);background:rgba(255,106,19,.12)}
+.chips a b{color:var(--sun)}
+/* speed card */
+.speed{position:relative;aspect-ratio:1/1;max-width:500px;justify-self:center;width:100%}
+.dial{position:absolute;inset:6%;border-radius:50%;background:conic-gradient(from 200deg,var(--orange) 0 0,transparent 0);}
+.speed svg{width:100%;height:100%}
+.needle{transform-origin:250px 250px;animation:needle 4.5s ease-in-out infinite}
+@keyframes needle{0%,100%{transform:rotate(-100deg)}45%,60%{transform:rotate(70deg)}}
+.float-card{position:absolute;background:#fff;color:var(--tx);border-radius:16px;padding:12px 16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);display:flex;gap:10px;align-items:center;font-size:.85rem;animation:bob 5s ease-in-out infinite}
+.float-card div{white-space:nowrap}
+.float-card b{display:block;font-family:Alexandria;font-size:1.05rem}
+.fc1{top:8%;left:-2%}
+.fc2{bottom:12%;right:-4%;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+/* road */
+.road{position:relative;height:150px;z-index:2;margin-top:20px}
+.skyline{position:absolute;bottom:58px;inset-inline:0;height:110px;opacity:.5}
+.sky-move{display:flex;width:200%;height:100%;animation:sky 60s linear infinite}
+.sky-move svg{width:50%;height:100%}
+@keyframes sky{from{transform:translateX(50%)}to{transform:none}}
+.asphalt{position:absolute;bottom:0;inset-inline:0;height:62px;background:var(--road);border-top:3px solid #3a3a44}
+.lanes{position:absolute;top:28px;inset-inline:0;height:4px;background:repeating-linear-gradient(90deg,var(--sun) 0 46px,transparent 46px 96px);animation:lanes .7s linear infinite;opacity:.9}
+@keyframes lanes{to{background-position:-96px 0}}
+.truck{position:absolute;bottom:30px;right:12%;width:240px;animation:truckbob .5s ease-in-out infinite alternate}
+@keyframes truckbob{to{transform:translateY(-2px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.wind{position:absolute;bottom:58px;right:calc(12% + 245px);width:180px;height:60px}
+.wind i{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));animation:wind 1s linear infinite}
+@keyframes wind{from{transform:translateX(0);opacity:1}to{transform:translateX(-160px);opacity:0}}
+
+/* stats */
+.stats{background:var(--orange);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 20px;text-align:center;border-inline-start:1px solid rgba(255,255,255,.22);cursor:pointer;transition:.2s}
+.stat:first-child{border:0}
+.stat:hover{background:rgba(0,0,0,.08)}
+.stat b{font-family:Alexandria;font-size:2.2rem;font-weight:900;display:block;line-height:1.1}
+.stat span{font-size:.9rem;opacity:.92}
+
+/* services: bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(210px,auto);gap:18px}
+.svc{position:relative;border-radius:22px;padding:28px;background:var(--sand);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:.3s;cursor:pointer}
+.svc:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(0,0,0,.35);border-color:var(--orange)}
+.svc h3{font-size:1.3rem;margin:14px 0 6px}
+.svc p{color:var(--mut);font-size:.95rem}
+.svc .go{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--orange);margin-top:16px;font-size:.92rem}
+.svc .go svg{transition:.25s}
+.svc:hover .go svg{transform:translateX(-5px)}
+.svc .ico{width:58px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -12px rgba(0,0,0,.3)}
+.svc.big{grid-column:span 4;grid-row:span 2;background:var(--ink);color:#fff;border:0}
+.svc.big p{color:#c9c9d2}
+.svc.big .ico{background:var(--orange)}
+.svc.big h3{font-size:2rem}
+.svc.s2{grid-column:span 2}
+.svc.s3{grid-column:span 2}
+.svc.s4{grid-column:span 3}
+.svc.s5{grid-column:span 3;background:#FFF1E4}
+.big-art{position:absolute;left:-30px;bottom:-10px;width:62%;opacity:.95;pointer-events:none}
+.big-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+.big-list span{font-size:.82rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+
+/* guarantee band */
+.band{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;height:200%;background:repeating-linear-gradient(-60deg,rgba(255,106,19,.07) 0 40px,transparent 40px 80px)}
+.band .wrap{position:relative;display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:center;padding:90px 0}
+.band h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-top:10px}
+.band h2 span{color:var(--sun)}
+.promises{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pr{padding:22px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:.25s;cursor:pointer}
+.pr:hover{background:rgba(255,106,19,.1);border-color:rgba(255,106,19,.5)}
+.pr b{display:flex;align-items:center;gap:10px;font-family:Alexandria;font-size:1.05rem;margin-bottom:6px}
+.pr p{color:#bdbdc6;font-size:.9rem}
+.pr .n{width:34px;height:34px;border-radius:10px;background:var(--orange);display:grid;place-items:center;font-size:.85rem}
+
+/* calc: load the truck */
+.calc{background:var(--sand)}
+.calc-box{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:#fff;border-radius:28px;border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 80px -50px rgba(0,0,0,.35)}
+.calc-form{padding:38px}
+.q{margin-bottom:24px}
+.q>label{display:block;font-weight:700;margin-bottom:10px;font-size:.95rem}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{padding:11px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:.9rem;transition:.2s;display:flex;align-items:center;gap:8px}
+.opt:hover{border-color:var(--orange)}
+.opt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt.on.chk::before{content:"✓";color:var(--sun)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);font:inherit;background:#fff}
+.field:focus{outline:none;border-color:var(--orange)}
+.calc-out{background:var(--ink);color:#fff;padding:38px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.calc-out h3{font-size:1.25rem}
+.calc-out .hint{color:#a9a9b3;font-size:.88rem}
+.load-truck{margin:26px 0 10px}
+.cargo-fill{transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.meter{display:flex;justify-content:space-between;font-size:.82rem;color:#a9a9b3}
+.meter b{color:var(--sun)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.res div{background:rgba(255,255,255,.06);border-radius:14px;padding:14px 10px;text-align:center}
+.res b{display:block;font-family:Alexandria;font-size:1.05rem;color:#fff}
+.res span{font-size:.78rem;color:#a9a9b3}
+.calc-out .btn{justify-content:center;width:100%}
+.note{font-size:.78rem;color:#9a9aa4;margin-top:12px;text-align:center}
+
+/* steps road */
+.steps-road{position:relative;margin-top:20px}
+.track{position:absolute;top:44px;inset-inline:6%;height:8px;border-radius:8px;background:repeating-linear-gradient(90deg,#d9d1c4 0 18px,transparent 18px 30px)}
+.track-fill{position:absolute;top:44px;right:6%;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--sun),var(--orange));width:0;transition:width .2s linear}
+.mini-truck{position:absolute;top:14px;right:6%;width:70px;transition:right .2s linear;z-index:2;transform:scaleX(-1)}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.stop{text-align:center;padding-top:80px;cursor:pointer}
+.stop .dot{position:absolute;top:36px;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid #d9d1c4;transform:translateX(50%);right:50%;transition:.3s}
+.stop{position:relative}
+.stop.on .dot{border-color:var(--orange);background:var(--sun)}
+.stop h3{font-size:1.1rem;margin-bottom:6px}
+.stop p{color:var(--mut);font-size:.9rem;max-width:240px;margin-inline:auto}
+.stop .k{font-family:Alexandria;font-weight:900;color:var(--orange);font-size:.85rem}
+
+/* areas */
+.areas{background:var(--paper)}
+.area-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:16px;border:1.5px solid var(--line);font-weight:700;transition:.2s;text-align:start}
+.tab small{color:var(--mut);font-weight:500}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab.on small{color:var(--sun)}
+.districts{background:var(--sand);border-radius:24px;padding:30px;min-height:100%;border:1px solid var(--line)}
+.districts h3{margin-bottom:6px}
+.districts p{color:var(--mut);font-size:.9rem;margin-bottom:20px}
+.dlist{display:flex;flex-wrap:wrap;gap:10px}
+.dlist button{padding:10px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:.9rem;transition:.2s;animation:pop .35s both}
+.dlist button:hover{border-color:var(--orange);color:var(--orange)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.outside{margin-top:22px;padding-top:20px;border-top:1px dashed #d6cdbf;font-size:.9rem;color:var(--mut)}
+.outside a{color:var(--orange);font-weight:700}
+
+/* reviews */
+.reviews{background:var(--ink);color:#fff}
+.reviews .sec-h p{color:#b9b9c3}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rv{background:var(--ink2);border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:26px;transition:.25s}
+.rv:hover{border-color:rgba(255,194,61,.5)}
+.stars{color:var(--sun);letter-spacing:3px;margin-bottom:12px}
+.rv p{color:#dcdce3;font-size:.95rem}
+.rv .who{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:.85rem;color:#a9a9b3}
+.rv .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--sun));display:grid;place-items:center;color:var(--ink);font-weight:800}
+.sample{display:inline-block;font-size:.75rem;padding:4px 10px;border-radius:999px;background:rgba(255,194,61,.14);color:var(--sun);margin-top:14px}
+
+/* faq */
+.faq-list{max-width:820px}
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-weight:700;font-size:1.05rem;text-align:start;gap:20px}
+.fq button i{width:34px;height:34px;flex:none;border-radius:50%;background:var(--sand);display:grid;place-items:center;transition:.3s;font-style:normal;font-size:1.2rem}
+.fq.open button i{transform:rotate(45deg);background:var(--orange);color:#fff}
+.fq .ans{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--mut)}
+.fq.open .ans{max-height:240px}
+.fq .ans p{padding-bottom:22px}
+
+/* final cta */
+.final{padding:0 0 100px}
+.final-box{position:relative;border-radius:32px;background:linear-gradient(120deg,var(--orange),#FF8A2B 60%,var(--sun));color:#fff;padding:60px;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.final-box h2{font-size:clamp(1.7rem,3.4vw,2.6rem);color:var(--ink)}
+.final-box p{color:#2a1a10;margin:10px 0 24px;font-weight:500}
+.final-box .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.final-box .btn-w{background:#fff;color:var(--ink)}
+.final-box .btn-w:hover{transform:translateY(-2px)}
+.big-phone{font-family:Alexandria;font-weight:900;font-size:clamp(1.6rem,3vw,2.3rem);color:var(--ink);direction:ltr;text-align:center}
+.big-phone small{display:block;font-family:"IBM Plex Sans Arabic";font-size:.85rem;font-weight:600;direction:rtl}
+
+footer{background:#111115;color:#b4b4be;padding:60px 0 100px;font-size:.92rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-family:Alexandria;margin-bottom:14px;font-size:1rem}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:var(--sun)}
+.copy{border-top:1px solid #26262d;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem}
+
+/* floating */
+.wa-float{position:fixed;left:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6)}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+.mbar{display:none}
+
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .menu{display:none;position:absolute;top:74px;inset-inline:0;background:var(--ink);flex-direction:column;align-items:stretch;padding:12px;gap:2px}
+  .menu.show{display:flex}
+  .dd{position:static;width:100%;opacity:1;visibility:visible;transform:none;display:none;margin-top:4px}
+  .menu>li.open .dd{display:block}
+  .burger{display:block}
+  .nav .btn-o{display:none}
+  .hero-in{grid-template-columns:1fr;padding-top:40px;text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .hero-ctas,.chips{justify-content:center}
+  .speed{max-width:300px}
+  .truck{width:170px;right:6%}
+  .wind{right:calc(6% + 175px)}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border:0}
+  .bento{grid-template-columns:1fr}
+  .svc.big,.svc.s2,.svc.s3,.svc.s4,.svc.s5{grid-column:auto;grid-row:auto}
+  .big-art{position:relative;left:auto;bottom:auto;width:100%;margin-top:14px}
+  .band .wrap{grid-template-columns:1fr}
+  .promises{grid-template-columns:1fr}
+  .calc-box{grid-template-columns:1fr}
+  .calc-form,.calc-out{padding:26px}
+  .stops{grid-template-columns:1fr 1fr;row-gap:10px}
+  .track,.track-fill,.mini-truck{display:none}
+  .stop{padding-top:20px}
+  .stop .dot{display:none}
+  .area-wrap{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .tab{flex:none}
+  .rv-grid{grid-template-columns:1fr}
+  .final-box{grid-template-columns:1fr;padding:36px 26px;text-align:center}
+  .final-box .ctas{justify-content:center}
+  .foot{grid-template-columns:1fr 1fr}
+  .sec{padding:70px 0}
+  .wa-float{bottom:84px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;bottom:0;inset-inline:0;z-index:59;padding:10px;background:rgba(23,23,28,.95);backdrop-filter:blur(10px)}
+  .mbar a{display:flex;justify-content:center;align-items:center;gap:8px;padding:12px;border-radius:14px;font-weight:700;color:#fff}
+  .mbar a:first-child{background:var(--orange)}
+  .mbar a:last-child{background:#25D366}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">نموذج مبدئي من فريق واجهة للأسطول السريع — البيانات والصور هتتبدل ببياناتك الحقيقية</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="الأسطول السريع">
+      <svg width="46" height="46" viewBox="0 0 46 46"><rect width="46" height="46" rx="13" fill="#FF6A13"/><path d="M9 15h7l-6 8h-7z M18 15h7l-6 8h-7z" fill="#FFC23D" transform="translate(4 4)"/><path d="M22 18h10l4 5v6h-14z" fill="#fff"/><circle cx="26" cy="31" r="3" fill="#17171C"/><circle cx="33" cy="31" r="3" fill="#17171C"/><path d="M8 27h12M11 31h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <span><b>الأسطول السريع</b><small>لنقل الأثاث بالرياض</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#top">الرئيسية</a></li>
+      <li class="has-dd"><button type="button" id="ddBtn">خدماتنا <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        <div class="dd">
+          <a href="#services" data-svc="نقل أثاث"><i>🚚</i><span><b>نقل الأثاث داخل الرياض</b><span>شقق، فلل، مكاتب</span></span></a>
+          <a href="#services" data-svc="فك وتركيب"><i>🔧</i><span><b>فك وتركيب</b><span>غرف نوم، مطابخ، دواليب</span></span></a>
+          <a href="#services" data-svc="تغليف"><i>📦</i><span><b>تغليف احترافي</b><span>كراتين، فوم، ستريتش</span></span></a>
+          <a href="#services" data-svc="نقل بين المدن"><i>🛣️</i><span><b>نقل بين المدن</b><span>من الرياض لكل المملكة</span></span></a>
+          <a href="#services" data-svc="تخزين"><i>🏬</i><span><b>تخزين مؤقت</b><span>مستودع آمن ونظيف</span></span></a>
+        </div>
+      </li>
+      <li><a href="#calc">احسب نقلتك</a></li>
+      <li><a href="#how">خطوات النقل</a></li>
+      <li><a href="#areas">الأحياء</a></li>
+      <li><a href="#faq">الأسئلة</a></li>
+    </ul>
+    <a href="#calc" class="btn btn-o">اطلب نقلة</a>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="tag">نقل عفش بالرياض</span>
+      <h1>نقلتك توصل <em>بسرعة</em><br>وأثاثك يوصل سليم</h1>
+      <p class="lead">فريق مدرّب وشاحنات مجهّزة، نفك ونغلّف وننقل ونركّب في نفس اليوم. تكلمنا الصبح، وتنام الليلة في بيتك الجديد.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-o wa" href="#" data-msg="السلام عليكم، أبغى أحجز نقلة عفش بالرياض">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c.1.2.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.8-.1 1.3z"/></svg>
+          احجز على واتساب</a>
+        <a class="btn btn-g" href="#calc">احسب حجم نقلتك</a>
+      </div>
+      <div class="chips">
+        <a href="#how"><b>●</b> نفس اليوم</a>
+        <a href="#services" data-svc="فك وتركيب"><b>●</b> فك وتركيب</a>
+        <a href="#faq"><b>●</b> ضمان على الأثاث</a>
+      </div>
+    </div>
+    <div class="speed" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <defs>
+          <linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#FFC23D"/><stop offset="1" stop-color="#FF6A13"/></linearGradient>
+        </defs>
+        <circle cx="250" cy="250" r="210" fill="#1f1f26" stroke="#2e2e37" stroke-width="2"/>
+        <circle cx="250" cy="250" r="170" fill="none" stroke="#2e2e37" stroke-width="22" stroke-dasharray="4 10"/>
+        <path d="M100 340 A170 170 0 1 1 400 340" fill="none" stroke="url(#arc)" stroke-width="22" stroke-linecap="round" stroke-dasharray="700" stroke-dashoffset="700"><animate attributeName="stroke-dashoffset" values="700;120;120;700" keyTimes="0;.45;.6;1" dur="4.5s" repeatCount="indefinite"/></path>
+        <g class="needle"><path d="M246 250 L250 110 L254 250 Z" fill="#fff"/></g>
+        <circle cx="250" cy="250" r="20" fill="#FF6A13"/><circle cx="250" cy="250" r="8" fill="#17171C"/>
+        <text x="250" y="330" text-anchor="middle" fill="#fff" font-family="Alexandria" font-weight="900" font-size="44">24/7</text>
+        <text x="250" y="362" text-anchor="middle" fill="#a9a9b3" font-family="IBM Plex Sans Arabic" font-size="17">جاهزين لنقلتك</text>
+      </svg>
+      <div class="float-card fc1"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#FFF1E7"/><path d="M10 17l5 5 9-10" stroke="#FF6A13" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>بدون خدش</b>تغليف كل قطعة</div></div>
+      <div class="float-card fc2"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#FFF7E0"/><circle cx="17" cy="17" r="8" fill="none" stroke="#D9A21B" stroke-width="3"/><path d="M17 12v5l3 2" stroke="#D9A21B" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><b>في الموعد</b>نوصل قبل وقتنا</div></div>
+    </div>
+  </div>
+
+  <div class="road" aria-hidden="true">
+    <div class="skyline"><div class="sky-move">
+      <svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path fill="#34343e" d="M0 110V70h40V50h30v20h50V40h20v30h60V60h40v-25h18v25h40v-15h50v45h40V20l14-20 14 20v90h20V30h60l20-30 20 30h10v80h40V55h40v15h60V45h40v25h40V60h50v10h40V40h20v30h40V50h40v20h50v40z"/><path fill="#2a2a33" d="M560 110V35h10l22-30 22 30h10v75z"/></svg>
+      <svg viewBox="0 0 1200 110" preserveAspectRatio="none"><path fill="#34343e" d="M0 110V70h40V50h30v20h50V40h20v30h60V60h40v-25h18v25h40v-15h50v45h40V20l14-20 14 20v90h20V30h60l20-30 20 30h10v80h40V55h40v15h60V45h40v25h40V60h50v10h40V40h20v30h40V50h40v20h50v40z"/><path fill="#2a2a33" d="M560 110V35h10l22-30 22 30h10v75z"/></svg>
+    </div></div>
+    <div class="asphalt"><div class="lanes"></div></div>
+    <div class="wind"><i style="top:8px;width:120px"></i><i style="top:26px;width:160px;animation-delay:-.4s"></i><i style="top:44px;width:90px;animation-delay:-.7s"></i></div>
+    <svg class="truck" viewBox="0 0 240 110">
+      <rect x="0" y="10" width="150" height="72" rx="6" fill="#FF6A13"/>
+      <rect x="0" y="10" width="150" height="10" rx="4" fill="#FF8A3D"/>
+      <text x="75" y="56" text-anchor="middle" fill="#fff" font-family="Alexandria" font-weight="900" font-size="17">الأسطول السريع</text>
+      <path d="M8 66h40M14 73h30" stroke="#FFC23D" stroke-width="3" stroke-linecap="round"/>
+      <path d="M154 30h46l30 30v22h-76z" fill="#F7F3EC"/>
+      <path d="M162 36h34l22 22h-56z" fill="#2B3440"/>
+      <rect x="225" y="66" width="10" height="6" rx="2" fill="#FFC23D"/>
+      <rect x="150" y="78" width="88" height="8" rx="3" fill="#17171C"/>
+      <g class="wheel"><circle cx="40" cy="88" r="15" fill="#17171C"/><circle cx="40" cy="88" r="6" fill="#bbb"/><rect x="38" y="76" width="4" height="24" fill="#444"/></g>
+      <g class="wheel"><circle cx="190" cy="88" r="15" fill="#17171C"/><circle cx="190" cy="88" r="6" fill="#bbb"/><rect x="188" y="76" width="4" height="24" fill="#444"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <a class="stat" href="#reviews"><b data-count="1200">0</b><span>نقلة تمت بالرياض</span></a>
+    <a class="stat" href="#calc"><b data-count="12">0</b><span>شاحنة بأحجام مختلفة</span></a>
+    <a class="stat" href="#areas"><b data-count="60">0</b><span>حي نغطيه بالرياض</span></a>
+    <a class="stat" href="#faq"><b data-count="100" data-suf="%">0</b><span>ضمان على الأثاث</span></a>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="tag">خدماتنا</span>
+      <h2>من أول كرتونة لحد آخر مسمار</h2>
+      <p>اختار الخدمة اللي محتاجها، وإحنا نجهزلك النقلة كاملة. اضغط على أي خدمة وابدأ احسب حجم نقلتك.</p>
+    </div>
+    <div class="bento">
+      <article class="svc big reveal" data-svc="نقل أثاث">
+        <div style="position:relative;z-index:2">
+          <div class="ico"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M2 8h15v13H2zM17 12h6l5 5v4H17z"/><circle cx="8" cy="23" r="2.5" fill="#FF6A13"/><circle cx="22" cy="23" r="2.5" fill="#FF6A13"/></svg></div>
+          <h3>نقل الأثاث داخل الرياض</h3>
+          <p style="max-width:420px">شقق، فلل، مكاتب ومحلات. شاحنات مقفولة ونظيفة، وفريق يعرف يشيل القطعة التقيلة من غير ما يلمس الحيطة.</p>
+          <div class="big-list"><span>شقق</span><span>فلل</span><span>مكاتب</span><span>محلات</span><span>أدوار عليا بدون أسانسير</span></div>
+          <span class="go">ابدأ احسب نقلتك <svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span>
+        </div>
+        <svg class="big-art" viewBox="0 0 300 180" aria-hidden="true">
+          <rect x="20" y="60" width="90" height="80" rx="6" fill="#2B2B33"/><rect x="30" y="70" width="70" height="25" rx="4" fill="#3a3a44"/><rect x="30" y="102" width="70" height="25" rx="4" fill="#3a3a44"/>
+          <rect x="120" y="90" width="70" height="50" rx="4" fill="#C9965E"/><path d="M120 108h70" stroke="#a87a45" stroke-width="3"/><rect x="146" y="90" width="18" height="18" fill="#e6c08f"/>
+          <rect x="200" y="40" width="80" height="100" rx="8" fill="#FF6A13" opacity=".9"/><circle cx="240" cy="78" r="16" fill="#FFC23D"/><rect x="214" y="104" width="52" height="8" rx="4" fill="#fff" opacity=".6"/>
+          <rect x="0" y="140" width="300" height="6" rx="3" fill="#3a3a44"/>
+        </svg>
+      </article>
+      <article class="svc s2 reveal" data-svc="فك وتركيب">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#FF6A13" stroke-width="2.3" stroke-linecap="round"><path d="M17 4a5 5 0 0 0-5 7l-8 8 3 3 8-8a5 5 0 0 0 7-5l-3 3-3-1-1-3z"/></svg></div>
+        <div><h3>فك وتركيب</h3><p>غرف نوم، دواليب، مطابخ، ستائر ومكيفات بأيدي فنيين.</p><span class="go">اطلبها <svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span></div>
+      </article>
+      <article class="svc s3 reveal" data-svc="تغليف">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#FF6A13" stroke-width="2.3" stroke-linejoin="round"><path d="M4 9l10-5 10 5v10l-10 5-10-5z"/><path d="M4 9l10 5 10-5M14 14v10"/></svg></div>
+        <div><h3>تغليف احترافي</h3><p>كراتين مقوّاة، فوم للزجاج، وستريتش للكنب والمراتب.</p><span class="go">اطلبها <svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span></div>
+      </article>
+      <article class="svc s4 reveal" data-svc="نقل بين المدن">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#FF6A13" stroke-width="2.3" stroke-linecap="round"><path d="M10 25L13 3M18 25L15 3"/><path d="M14 8v2M14 14v2M14 20v2" stroke="#FFC23D"/></svg></div>
+        <div><h3>نقل بين المدن</h3><p>من الرياض لجدة، الدمام، مكة، المدينة وكل مدن المملكة، مع تتبع للنقلة طول الطريق.</p><span class="go">اسأل عن مدينتك <svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span></div>
+      </article>
+      <article class="svc s5 reveal" data-svc="تخزين">
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#FF6A13" stroke-width="2.3" stroke-linejoin="round"><path d="M3 11L14 4l11 7v13H3z"/><path d="M8 24v-8h12v8M8 20h12"/></svg></div>
+        <div><h3>تخزين مؤقت</h3><p>بيتك الجديد لسه مجهزش؟ نخزن أثاثك في مستودع نظيف ومؤمّن لحد ما تحتاجه.</p><span class="go">احجز مساحة <svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="tag">ليه الأسطول السريع؟</span>
+      <h2>أثاثك أمانة،<br><span>ووقتك محسوب.</span></h2>
+      <p style="color:#bdbdc6;margin:14px 0 26px">4 وعود بنلتزم بيها في كل نقلة، مهما كانت صغيرة.</p>
+      <a href="#calc" class="btn btn-o">ابدأ نقلتك الآن</a>
+    </div>
+    <div class="promises">
+      <a class="pr reveal" href="#calc"><b><span class="n">01</span>سعر واضح قبل ما نبدأ</b><p>بتعرف التكلفة كاملة قبل النقل، ومفيش أي مبلغ زيادة بعد كده.</p></a>
+      <a class="pr reveal" href="#faq"><b><span class="n">02</span>ضمان على كل قطعة</b><p>لو أي قطعة اتأذت بسببنا، بنصلحها أو بنعوّضك عنها.</p></a>
+      <a class="pr reveal" href="#how"><b><span class="n">03</span>عمالة مدرّبة</b><p>فريق ثابت، ملتزم بالزي، ومعاه كل العدة اللي النقلة محتاجاها.</p></a>
+      <a class="pr reveal" href="#services"><b><span class="n">04</span>شاحنات مقفولة ونظيفة</b><p>أحجام مختلفة على قد نقلتك، ومجهزة بأحزمة ربط وفرش من جوه.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec calc" id="calc">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="tag">احسب نقلتك</span>
+      <h2>عبّي الشاحنة وشوف نقلتك محتاجة إيه</h2>
+      <p>اختار حجم بيتك والخدمات، ونقولك الشاحنة المناسبة وعدد العمال والوقت. وبضغطة واحدة تبعت التفاصيل على واتساب وتاخد السعر.</p>
+    </div>
+    <div class="calc-box reveal">
+      <div class="calc-form">
+        <div class="q"><label>حجم النقلة</label>
+          <div class="opts" data-group="size">
+            <button class="opt" data-v="غرفة واحدة" data-load="20">غرفة واحدة</button>
+            <button class="opt on" data-v="شقة غرفتين" data-load="45">شقة غرفتين</button>
+            <button class="opt" data-v="شقة 3 غرف" data-load="65">شقة 3 غرف</button>
+            <button class="opt" data-v="فيلا / دوبلكس" data-load="95">فيلا / دوبلكس</button>
+            <button class="opt" data-v="مكتب" data-load="55">مكتب</button>
+          </div>
+        </div>
+        <div class="q"><label>الخدمات اللي محتاجها</label>
+          <div class="opts" data-group="extras" data-multi>
+            <button class="opt chk on" data-v="نقل أثاث">نقل أثاث</button>
+            <button class="opt chk" data-v="فك وتركيب" data-load="5">فك وتركيب</button>
+            <button class="opt chk" data-v="تغليف" data-load="5">تغليف</button>
+            <button class="opt chk" data-v="نقل بين المدن">نقل بين المدن</button>
+            <button class="opt chk" data-v="تخزين">تخزين</button>
+          </div>
+        </div>
+        <div class="q"><label>الدور وفيه أسانسير؟</label>
+          <div class="opts" data-group="floor">
+            <button class="opt on" data-v="أرضي">أرضي</button>
+            <button class="opt" data-v="دور علوي بأسانسير">علوي بأسانسير</button>
+            <button class="opt" data-v="دور علوي بدون أسانسير" data-load="0" data-crew="1">علوي بدون أسانسير</button>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="q"><label for="from">من حي</label><input class="field" id="from" placeholder="مثلاً: النرجس"></div>
+          <div class="q"><label for="to">إلى حي / مدينة</label><input class="field" id="to" placeholder="مثلاً: الملقا"></div>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div>
+          <h3>نقلتك المقترحة</h3>
+          <p class="hint">بتتحدث مع كل اختيار</p>
+          <svg class="load-truck" viewBox="0 0 320 130" aria-hidden="true">
+            <rect x="4" y="14" width="200" height="88" rx="8" fill="#2B2B33" stroke="#3d3d48" stroke-width="2"/>
+            <clipPath id="cargo"><rect x="10" y="20" width="188" height="76" rx="5"/></clipPath>
+            <g clip-path="url(#cargo)">
+              <rect class="cargo-fill" id="cargoFill" x="10" y="20" width="0" height="76" fill="url(#boxes)"/>
+            </g>
+            <defs>
+              <pattern id="boxes" width="38" height="38" patternUnits="userSpaceOnUse"><rect width="36" height="36" x="1" y="1" rx="3" fill="#C9965E"/><path d="M1 19h36M19 1v10" stroke="#a87a45" stroke-width="3"/></pattern>
+            </defs>
+            <path d="M208 40h54l40 38v24h-94z" fill="#FF6A13"/>
+            <path d="M218 48h40l30 28h-70z" fill="#17171C" opacity=".7"/>
+            <rect x="200" y="100" width="112" height="8" rx="3" fill="#111"/>
+            <circle cx="52" cy="112" r="15" fill="#111" stroke="#444" stroke-width="4"/>
+            <circle cx="258" cy="112" r="15" fill="#111" stroke="#444" stroke-width="4"/>
+          </svg>
+          <div class="meter"><span>حمولة الشاحنة</span><b id="pct">0%</b></div>
+          <div class="res">
+            <div><b id="rTruck">—</b><span>الشاحنة</span></div>
+            <div><b id="rCrew">—</b><span>العمال</span></div>
+            <div><b id="rTime">—</b><span>الوقت المتوقع</span></div>
+          </div>
+        </div>
+        <div>
+          <a class="btn btn-o" id="sendCalc" href="#">ابعت التفاصيل وخد السعر على واتساب</a>
+          <p class="note">السعر النهائي بيتحدد بعد ما نشوف التفاصيل، ومن غير أي التزام عليك</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="tag">خطوات النقل</span>
+      <h2>4 محطات وتكون في بيتك الجديد</h2>
+    </div>
+    <div class="steps-road" id="road">
+      <div class="track"></div><div class="track-fill" id="tfill"></div>
+      <svg class="mini-truck" id="mtruck" viewBox="0 0 70 40"><rect x="0" y="4" width="42" height="24" rx="3" fill="#FF6A13"/><path d="M43 11h14l10 9v8H43z" fill="#17171C"/><circle cx="12" cy="31" r="6" fill="#17171C"/><circle cx="55" cy="31" r="6" fill="#17171C"/></svg>
+      <div class="stops">
+        <div class="stop" data-i="0"><span class="dot"></span><span class="k">المحطة 1</span><h3>تكلمنا</h3><p>واتساب أو اتصال، وتقولنا تفاصيل نقلتك والموعد اللي يناسبك.</p></div>
+        <div class="stop" data-i="1"><span class="dot"></span><span class="k">المحطة 2</span><h3>سعر واضح</h3><p>نبعتلك السعر كامل، ولو النقلة كبيرة بنعاين المكان من غير أي رسوم.</p></div>
+        <div class="stop" data-i="2"><span class="dot"></span><span class="k">المحطة 3</span><h3>فك وتغليف ونقل</h3><p>الفريق يوصل في ميعاده، يغلّف كل قطعة ويحمّلها بنظام.</p></div>
+        <div class="stop" data-i="3"><span class="dot"></span><span class="k">المحطة 4</span><h3>تركيب وتسليم</h3><p>نركّب ونرتب كل حاجة مكانها، وتستلم وأنت مطمّن.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec areas" id="areas">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="tag">أحياء الرياض</span>
+      <h2>نغطي الرياض من شمالها لجنوبها</h2>
+      <p>اختار الجهة واضغط على حيّك، ونكمّل معاك على طول.</p>
+    </div>
+    <div class="area-wrap">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-z="north">شمال الرياض <small>12 حي</small></button>
+        <button class="tab" data-z="east">شرق الرياض <small>10 أحياء</small></button>
+        <button class="tab" data-z="west">غرب الرياض <small>9 أحياء</small></button>
+        <button class="tab" data-z="south">جنوب الرياض <small>8 أحياء</small></button>
+        <button class="tab" data-z="center">وسط الرياض <small>8 أحياء</small></button>
+      </div>
+      <div class="districts reveal">
+        <h3 id="zTitle">شمال الرياض</h3>
+        <p>اضغط على الحي ونحطه في حاسبة النقلة.</p>
+        <div class="dlist" id="dlist"></div>
+        <div class="outside">نقلتك خارج الرياض؟ <a href="#" class="wa" data-msg="السلام عليكم، عندي نقلة من الرياض لمدينة ثانية">كلمنا على النقل بين المدن</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="tag">آراء العملاء</span>
+      <h2>اللي جربونا بيرجعولنا تاني</h2>
+      <p>هنا هتظهر تقييمات عملائك الحقيقية من جوجل وواتساب.</p>
+    </div>
+    <div class="rv-grid">
+      <div class="rv reveal"><div class="stars">★★★★★</div><p>مكان تقييم عميل عن الالتزام بالموعد وسرعة الفريق في النقل.</p><div class="who"><span class="av">ع</span>اسم العميل — الحي</div><span class="sample">نموذج توضيحي</span></div>
+      <div class="rv reveal"><div class="stars">★★★★★</div><p>مكان تقييم عميل عن التغليف وإن الأثاث وصل سليم.</p><div class="who"><span class="av">م</span>اسم العميل — الحي</div><span class="sample">نموذج توضيحي</span></div>
+      <div class="rv reveal"><div class="stars">★★★★★</div><p>مكان تقييم عميل عن الفك والتركيب ووضوح السعر من البداية.</p><div class="who"><span class="av">س</span>اسم العميل — الحي</div><span class="sample">نموذج توضيحي</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="tag">الأسئلة الشائعة</span>
+      <h2>أسئلة بتتسأل قبل كل نقلة</h2>
+    </div>
+    <div class="faq-list">
+      <div class="fq"><button>السعر بيتحدد إزاي؟<i>+</i></button><div class="ans"><p>حسب حجم الأثاث، الدور ووجود أسانسير، المسافة، والخدمات الإضافية زي الفك والتغليف. بتعرف السعر كامل قبل ما نبدأ.</p></div></div>
+      <div class="fq"><button>لو قطعة اتكسرت أو اتخدشت؟<i>+</i></button><div class="ans"><p>كل قطعة بتتغلف قبل النقل، ولو حصل أي ضرر بسببنا بنصلحه أو بنعوّضك عنه.</p></div></div>
+      <div class="fq"><button>ممكن أحجز نقلة لنفس اليوم؟<i>+</i></button><div class="ans"><p>أيوه، حسب توفر الفريق. كلمنا بدري على واتساب ونأكدلك الموعد على طول.</p></div></div>
+      <div class="fq"><button>هل بتنقلوا المكيفات والمطابخ؟<i>+</i></button><div class="ans"><p>أيوه، فك وتركيب المكيفات والمطابخ والدواليب بفنيين متخصصين.</p></div></div>
+      <div class="fq"><button>بتنقلوا خارج الرياض؟<i>+</i></button><div class="ans"><p>أيوه، من الرياض لكل مدن المملكة، وبنتابع معاك النقلة لحد ما توصل.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-box reveal">
+      <div>
+        <h2>جاهز تنقل؟ الشاحنة جاهزة.</h2>
+        <p>ابعتلنا تفاصيل نقلتك، ونرد عليك بالسعر والموعد في دقايق.</p>
+        <div class="ctas">
+          <a href="#" class="btn btn-k wa" data-msg="السلام عليكم، أبغى أحجز نقلة عفش">احجز على واتساب</a>
+          <a href="tel:+966500000000" class="btn btn-w">اتصل بنا</a>
+        </div>
+      </div>
+      <a class="big-phone" href="tel:+966500000000"><small>اتصل مباشرة</small>050 000 0000</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#top" class="logo" style="color:#fff"><span><b>الأسطول السريع</b><small>لنقل الأثاث بالرياض</small></span></a><p style="margin-top:14px">نقل عفش، فك وتركيب، تغليف، ونقل بين المدن. شغالين كل أيام الأسبوع.</p></div>
+      <div><h4>الخدمات</h4><ul><li><a href="#services" data-svc="نقل أثاث">نقل الأثاث</a></li><li><a href="#services" data-svc="فك وتركيب">فك وتركيب</a></li><li><a href="#services" data-svc="تغليف">تغليف</a></li><li><a href="#services" data-svc="نقل بين المدن">نقل بين المدن</a></li><li><a href="#services" data-svc="تخزين">تخزين</a></li></ul></div>
+      <div><h4>روابط</h4><ul><li><a href="#calc">احسب نقلتك</a></li><li><a href="#how">خطوات النقل</a></li><li><a href="#areas">الأحياء</a></li><li><a href="#faq">الأسئلة</a></li></ul></div>
+      <div><h4>تواصل</h4><ul><li><a href="tel:+966500000000">050 000 0000</a></li><li><a href="#" class="wa" data-msg="السلام عليكم">واتساب</a></li><li><a href="#areas">الرياض، المملكة العربية السعودية</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© الأسطول السريع لنقل الأثاث</span><span>تصميم فريق واجهة</span></div>
+  </div>
+</footer>
+
+<a class="wa-float wa" href="#" data-msg="السلام عليكم، أبغى أستفسر عن نقل عفش" aria-label="واتساب"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c.1.2.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
+<div class="mbar"><a href="tel:+966500000000">اتصل الآن</a><a href="#" class="wa" data-msg="السلام عليكم، أبغى أحجز نقلة عفش">واتساب</a></div>
+
+<script>
+const WA='966500000000'; // رقم العميل
+const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+document.querySelectorAll('.wa').forEach(a=>{a.href=wa(a.dataset.msg||'السلام عليكم');a.target='_blank';a.rel='noopener'});
+
+// mobile menu + dropdown
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('show');
+document.getElementById('ddBtn').onclick=e=>{e.stopPropagation();e.currentTarget.parentElement.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!e.target.closest('.has-dd'))document.querySelector('.has-dd').classList.remove('open')});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('show');document.querySelector('.has-dd').classList.remove('open')}));
+
+// calculator
+const state={size:'شقة غرفتين',sizeLoad:45,floor:'أرضي',extras:new Set(['نقل أثاث'])};
+function pick(group,btn){
+  const box=document.querySelector(`[data-group="${group}"]`);
+  if(box.hasAttribute('data-multi')){btn.classList.toggle('on');state.extras[btn.classList.contains('on')?'add':'delete'](btn.dataset.v)}
+  else{box.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));btn.classList.add('on');
+    if(group==='size'){state.size=btn.dataset.v;state.sizeLoad=+btn.dataset.load}
+    if(group==='floor'){state.floor=btn.dataset.v}}
+  calc();
+}
+document.querySelectorAll('[data-group]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(g.dataset.group,b)}));
+function calc(){
+  let load=state.sizeLoad+(state.extras.has('تغليف')?5:0)+(state.extras.has('تخزين')?3:0);
+  load=Math.min(load,100);
+  document.getElementById('cargoFill').setAttribute('width',188*load/100);
+  document.getElementById('pct').textContent=load+'%';
+  const truck=load<=30?'دينا صغيرة':load<=60?'دينا كبيرة':load<=80?'لوري':'لوري + دينا';
+  let crew=load<=30?2:load<=60?3:load<=80?4:6;
+  if(state.floor.includes('بدون'))crew+=1;
+  if(state.extras.has('فك وتركيب'))crew+=1;
+  let hrs=load<=30?'2–3 س':load<=60?'4–5 س':load<=80?'5–7 س':'يوم كامل';
+  if(state.extras.has('نقل بين المدن'))hrs='يوم – يومين';
+  document.getElementById('rTruck').textContent=truck;
+  document.getElementById('rCrew').textContent=crew+' عمال';
+  document.getElementById('rTime').textContent=hrs;
+}
+calc();
+document.getElementById('sendCalc').addEventListener('click',e=>{
+  e.preventDefault();
+  const f=document.getElementById('from').value||'—',t=document.getElementById('to').value||'—';
+  const m=`السلام عليكم، أبغى سعر نقلة:\nالحجم: ${state.size}\nالخدمات: ${[...state.extras].join('، ')||'نقل أثاث'}\nالدور: ${state.floor}\nمن: ${f}\nإلى: ${t}`;
+  window.open(wa(m),'_blank');
+});
+// service cards / links preselect service
+document.querySelectorAll('[data-svc]').forEach(el=>el.addEventListener('click',e=>{
+  const v=el.dataset.svc;
+  const b=[...document.querySelectorAll('[data-group="extras"] .opt')].find(o=>o.dataset.v===v);
+  if(b&&!b.classList.contains('on')){b.classList.add('on');state.extras.add(v);calc()}
+  if(el.tagName==='ARTICLE'||el.closest('.chips')||el.closest('.dd')||el.closest('footer')){e.preventDefault();document.getElementById('calc').scrollIntoView()}
+}));
+
+// areas
+const Z={north:['النرجس','الملقا','الياسمين','حطين','العارض','القيروان','الصحافة','النخيل','الغدير','الربيع','العقيق','الوادي'],
+east:['الروضة','الريان','النسيم','الخليج','الحمراء','القدس','الرمال','اليرموك','الشهداء','غرناطة'],
+west:['ظهرة لبن','العريجاء','السويدي','عرقة','نمار','طويق','الحزم','المهدية','لبن'],
+south:['العزيزية','الدار البيضاء','المنصورية','الشفا','بدر','الحائر','عكاظ','المصانع'],
+center:['العليا','الملز','السليمانية','المربع','الوزارات','الفوطة','المعذر','الديرة']};
+const names={north:'شمال الرياض',east:'شرق الرياض',west:'غرب الرياض',south:'جنوب الرياض',center:'وسط الرياض'};
+function showZ(z){
+  document.getElementById('zTitle').textContent=names[z];
+  const d=document.getElementById('dlist');d.innerHTML='';
+  Z[z].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.style.animationDelay=i*30+'ms';
+    b.onclick=()=>{document.getElementById('from').value=n;document.getElementById('calc').scrollIntoView();setTimeout(()=>document.getElementById('to').focus({preventScroll:true}),600)};d.appendChild(b)});
+}
+document.getElementById('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');showZ(t.dataset.z)});
+showZ('north');
+
+// faq
+document.querySelectorAll('.fq button').forEach(b=>b.onclick=()=>{const p=b.parentElement,o=p.classList.contains('open');document.querySelectorAll('.fq').forEach(x=>x.classList.remove('open'));if(!o)p.classList.add('open')});
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,to=+el.dataset.count,suf=el.dataset.suf||'+';let s=null;
+  const step=t=>{s=s||t;const p=Math.min((t-s)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en')+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);co.unobserve(el)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+// steps road: truck follows scroll
+const road=document.getElementById('road'),fill=document.getElementById('tfill'),mt=document.getElementById('mtruck'),stops=[...document.querySelectorAll('.stop')];
+function onScroll(){
+  const r=road.getBoundingClientRect(),vh=innerHeight;
+  let p=(vh*.85-r.top)/(r.height+vh*.35);p=Math.max(0,Math.min(1,p));
+  fill.style.width=(p*88)+'%';mt.style.right=`calc(6% + ${p*88}% - ${p*70}px)`;
+  stops.forEach((s,i)=>s.classList.toggle('on',p>=i/3-.02));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+stops.forEach(s=>s.addEventListener('click',()=>{const i=+s.dataset.i;if(i===0)window.open(wa('السلام عليكم، أبغى أحجز نقلة عفش'),'_blank');else document.getElementById(i===1?'calc':'services').scrollIntoView()}));
+</script>
+</body>
+</html>
