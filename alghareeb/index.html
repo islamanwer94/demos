@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>شركة الغريب للخدمات المنزلية | الدمام والخبر</title>
+<meta name="description" content="تنظيف منازل، غسيل كنب ومجالس وسجاد، تنظيف وصيانة أفران الغاز، غسيل خزانات ومكيفات، مكافحة حشرات في الدمام والخبر.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E2A22;--ink2:#3F5B52;--fresh:#16C47F;--fresh-d:#0E9F66;--mint:#E3F7EE;--bg:#F5FBF8;
+  --lemon:#FFD23F;--lemon-d:#F2B705;--white:#fff;--line:#D6EDE3;--r:22px;
+  --sh:0 18px 50px -20px rgba(14,42,34,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;overflow-x:hidden}
+h1,h2,h3,.brand,.btn{font-family:"Readex Pro",sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{scroll-margin-top:84px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;cursor:pointer;border:0;transition:.25s}
+.btn-main{background:var(--fresh);color:#fff;box-shadow:0 12px 26px -10px rgba(22,196,127,.7)}
+.btn-main:hover{background:var(--fresh-d);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--fresh);color:var(--fresh-d)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--fresh-d);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
+.sec-head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.3;margin:14px 0 10px}
+.sec-head p{color:var(--ink2)}
+.hl{background:linear-gradient(transparent 62%,var(--lemon) 62%);padding:0 4px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 6px 24px -14px rgba(14,42,34,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.brand small{display:block;font-size:12px;font-weight:400;color:var(--ink2);font-family:"IBM Plex Sans Arabic"}
+.menu{display:flex;gap:6px;align-items:center;list-style:none}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:12px;font-weight:500;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.menu>li>a:hover,.menu>li>button:hover{background:var(--mint)}
+.drop{position:absolute;top:calc(100% + 8px);right:0;width:560px;background:#fff;border-radius:20px;box-shadow:var(--sh);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:4px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
+.has-drop:hover .drop,.has-drop.open .drop{opacity:1;visibility:visible;transform:none}
+.drop a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px}
+.drop a:hover{background:var(--bg)}
+.drop .ic{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none}
+.drop b{display:block;font-size:15px}.drop span{font-size:12.5px;color:var(--ink2)}
+.drop .all{grid-column:1/-1;justify-content:center;background:var(--ink);color:#fff;font-weight:600;margin-top:6px}
+.drop .all:hover{background:var(--fresh-d)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden;background:radial-gradient(1200px 600px at 85% 10%,#D8F5E8 0,transparent 60%),radial-gradient(900px 500px at 0% 100%,#FFF5CC 0,transparent 55%),var(--bg)}
+#bubbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,66px);line-height:1.18;margin:18px 0}
+.hero h1 .shine{position:relative;color:var(--fresh-d);display:inline-block}
+.hero h1 .shine::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.9) 50%,transparent 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:540px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}
+.trust{display:flex;gap:28px;flex-wrap:wrap}
+.trust a{display:block}
+.trust b{display:block;font-family:"Readex Pro";font-size:28px;color:var(--ink)}
+.trust span{font-size:14px;color:var(--ink2)}
+.hero-art{position:relative;justify-self:center;width:min(420px,100%)}
+.blob{border-radius:46% 54% 42% 58%/52% 44% 56% 48%;overflow:hidden;aspect-ratio:600/820;box-shadow:var(--sh);animation:morph 9s ease-in-out infinite;border:8px solid #fff}
+.blob img{width:100%;height:100%;object-fit:cover}
+@keyframes morph{50%{border-radius:56% 44% 58% 42%/44% 56% 44% 56%}}
+.chip{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--sh);display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;animation:float 5s ease-in-out infinite;cursor:pointer}
+.chip i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal}
+.chip.c1{top:8%;left:-14%}.chip.c2{bottom:20%;right:-12%;animation-delay:-2s}.chip.c3{bottom:-2%;left:4%;animation-delay:-3.5s}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* services */
+.services{padding:100px 0}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{position:relative;background:#fff;border-radius:var(--r);padding:26px 22px;border:1.5px solid var(--line);cursor:pointer;transition:.3s;overflow:hidden;text-align:right;font:inherit;color:inherit}
+.svc::before{content:"";position:absolute;inset:auto -40% -60% auto;width:180px;height:180px;border-radius:50%;background:var(--mint);transition:.4s;z-index:0}
+.svc:hover{transform:translateY(-6px);border-color:var(--fresh);box-shadow:var(--sh)}
+.svc:hover::before{transform:scale(2.6)}
+.svc>*{position:relative;z-index:1}
+.svc .ic{width:56px;height:56px;border-radius:16px;background:var(--ink);display:grid;place-items:center;margin-bottom:16px}
+.svc h3{font-size:18px;margin-bottom:6px}
+.svc p{font-size:14px;color:var(--ink2)}
+.svc .go{display:inline-flex;margin-top:14px;font-weight:600;font-size:14px;color:var(--fresh-d);gap:6px}
+
+/* before after */
+.ba{padding:100px 0;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.ba .sec-head p{color:#B9D3C9}
+.ba .tag{background:rgba(22,196,127,.15);color:var(--fresh)}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.cmp{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;user-select:none;touch-action:none;cursor:ew-resize;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.cmp .layer{position:absolute;inset:0;background:url(kit.webp) center/cover}
+.cmp .dirty{filter:sepia(.75) saturate(.55) brightness(.72) contrast(.9)}
+.cmp .dirty::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(90,60,20,.45) 0 9%,transparent 14%),radial-gradient(circle at 62% 70%,rgba(70,50,20,.5) 0 7%,transparent 12%),radial-gradient(circle at 75% 25%,rgba(80,60,30,.35) 0 10%,transparent 16%),radial-gradient(circle at 20% 80%,rgba(60,40,10,.4) 0 6%,transparent 11%)}
+.cmp .clean{clip-path:inset(0 50% 0 0)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-50%)}
+.cmp .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--lemon);color:var(--ink);display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.cmp .lbl{position:absolute;top:16px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:13px}
+.cmp .l1{right:16px;background:rgba(0,0,0,.55)}.cmp .l2{left:16px;background:var(--fresh)}
+.ba-tabs{display:flex;flex-direction:column;gap:12px}
+.ba-tab{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:.25s;text-align:right;font:inherit;color:inherit}
+.ba-tab:hover,.ba-tab.on{background:rgba(22,196,127,.12);border-color:var(--fresh)}
+.ba-tab .n{font-family:"Readex Pro";font-size:22px;color:var(--lemon);min-width:34px}
+.ba-tab h3{font-size:17px}.ba-tab p{font-size:14px;color:#B9D3C9}
+
+/* booking builder */
+.book{padding:100px 0}
+.book-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:start}
+.panel{background:#fff;border-radius:28px;padding:32px;border:1.5px solid var(--line)}
+.step-t{display:flex;align-items:center;gap:10px;font-family:"Readex Pro";font-weight:600;margin:6px 0 14px}
+.step-t em{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.opt{padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font:inherit;font-size:14.5px;font-weight:500;color:var(--ink);transition:.2s}
+.opt:hover{border-color:var(--fresh)}
+.opt.on{background:var(--fresh);border-color:var(--fresh);color:#fff}
+.ticket{position:sticky;top:100px;background:var(--ink);color:#fff;border-radius:28px;padding:28px;overflow:hidden}
+.ticket::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(var(--fresh),transparent 70%);opacity:.35;top:-80px;left:-80px}
+.ticket h3{font-size:20px;margin-bottom:4px;position:relative}
+.ticket .sub{color:#B9D3C9;font-size:14px;position:relative}
+.t-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:14.5px;position:relative}
+.t-row span:first-child{color:#B9D3C9}
+.t-row span:last-child{font-weight:600;text-align:left}
+.ticket .btn{width:100%;justify-content:center;margin-top:20px;background:var(--lemon);color:var(--ink)}
+.ticket .btn:hover{background:var(--lemon-d)}
+.ticket .note{font-size:12.5px;color:#9FBDB2;margin-top:10px;text-align:center;position:relative}
+
+/* process */
+.process{padding:100px 0;background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:38px;right:12%;left:12%;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
+.st{position:relative;text-align:center;padding:0 10px;cursor:pointer}
+.st .dot{width:78px;height:78px;margin:0 auto 18px;border-radius:24px;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;transition:.3s;transform:rotate(45deg)}
+.st .dot>*{transform:rotate(-45deg)}
+.st:hover .dot{background:var(--fresh);border-color:var(--fresh)}
+.st:hover .dot svg{stroke:#fff}
+.st h3{font-size:17px;margin-bottom:6px}.st p{font-size:14px;color:var(--ink2)}
+
+/* why */
+.why{padding:100px 0}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.w{background:#fff;border-radius:var(--r);padding:28px;border:1.5px solid var(--line);display:block;transition:.3s}
+.w:hover{border-color:var(--lemon-d);transform:translateY(-4px)}
+.w .big{font-family:"Readex Pro";font-size:40px;font-weight:700;color:var(--fresh-d);line-height:1}
+.w h3{font-size:18px;margin:12px 0 6px}.w p{font-size:14.5px;color:var(--ink2)}
+.w.wide{grid-column:span 2;background:linear-gradient(120deg,var(--lemon),#FFE680);border:0}
+.w.wide .big{color:var(--ink)}
+.w.wide p{color:#5a4a10}
+
+/* areas */
+.areas{padding:90px 0;background:var(--mint)}
+.area-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.pins{display:flex;flex-wrap:wrap;gap:10px}
+.pin{display:inline-flex;align-items:center;gap:8px;background:#fff;padding:10px 16px;border-radius:999px;font-weight:500;font-size:14.5px;cursor:pointer;border:1.5px solid transparent;transition:.2s;font-family:inherit;color:inherit}
+.pin:hover,.pin.on{border-color:var(--fresh);color:var(--fresh-d)}
+.radar{position:relative;width:100%;aspect-ratio:1;max-width:380px;margin:auto;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,transparent 18.5%),repeating-radial-gradient(circle,transparent 0 46px,rgba(22,196,127,.25) 46px 48px);display:grid;place-items:center}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(22,196,127,.35),transparent 25%);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.radar b{position:relative;z-index:1;font-family:"Readex Pro";text-align:center;font-size:15px;line-height:1.4}
+.radar .p{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--fresh);box-shadow:0 0 0 6px rgba(22,196,127,.2);z-index:1}
+
+/* faq */
+.faq{padding:100px 0}
+.faq-list{max-width:820px;margin:auto}
+.q{background:#fff;border-radius:18px;margin-bottom:12px;border:1.5px solid var(--line);overflow:hidden}
+.q button{width:100%;text-align:right;padding:20px 24px;font:600 16.5px "Readex Pro";background:none;border:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink)}
+.q button i{font-style:normal;width:32px;height:32px;border-radius:10px;background:var(--mint);display:grid;place-items:center;transition:.3s;flex:none}
+.q.open button i{transform:rotate(45deg);background:var(--lemon)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .35s;padding:0 24px;color:var(--ink2)}
+.q.open .a{max-height:200px;padding-bottom:20px}
+
+/* cta + footer */
+.cta{padding:0 0 100px}
+.cta-box{position:relative;border-radius:34px;padding:60px 50px;background:var(--fresh);color:#fff;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta-box h2{font-size:clamp(26px,3.4vw,40px);line-height:1.3}
+.cta-box .btn-ghost{border:0}
+.cta-box .wave{position:absolute;inset:auto 0 -2px 0;height:60px;opacity:.25}
+footer{background:var(--ink);color:#B9D3C9;padding:56px 0 26px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-family:"Readex Pro";margin-bottom:12px}
+footer a{display:block;padding:4px 0}
+footer a:hover{color:var(--fresh)}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:20px;font-size:13px;text-align:center}
+.wa-float{position:fixed;bottom:22px;left:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7)}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+
+.rev{opacity:0;transform:translateY(26px);transition:.7s}
+.rev.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .menu{position:fixed;top:78px;right:0;left:0;background:#fff;flex-direction:column;align-items:stretch;padding:14px;gap:2px;display:none;box-shadow:var(--sh);max-height:calc(100vh - 78px);overflow:auto}
+  .menu.show{display:flex}
+  .drop{position:static;width:auto;grid-template-columns:1fr;box-shadow:none;display:none;opacity:1;visibility:visible;transform:none;padding:4px}
+  .has-drop.open .drop{display:grid}
+  .burger{display:block}
+  .nav .btn-main.hide-m{display:none}
+  .hero-grid,.ba-grid,.book-grid,.area-box{grid-template-columns:1fr}
+  .hero-art{width:min(320px,80%)}
+  .chip.c1{left:-8%}.chip.c2{right:-8%}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}.steps::before{display:none}
+  .why-grid{grid-template-columns:1fr}.w.wide{grid-column:auto}
+  .f-grid{grid-template-columns:1fr}
+  .ticket{position:static}
+  .cta-box{padding:40px 26px}
+}
+@media(max-width:520px){.svc-grid{grid-template-columns:1fr}.panel{padding:22px}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" rx="14" fill="#0E2A22"/><path d="M10 22 22 12l12 10" fill="none" stroke="#16C47F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 20v11h16V20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M31 9l1.2 2.8L35 13l-2.8 1.2L31 17l-1.2-2.8L27 13l2.8-1.2z" fill="#FFD23F"/></svg>
+      <span>الغريب<small>للخدمات المنزلية · الدمام</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#top">الرئيسية</a></li>
+      <li class="has-drop" id="dd">
+        <button type="button" id="ddBtn">خدماتنا <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="drop" id="dropList"></div>
+      </li>
+      <li><a href="#results">قبل وبعد</a></li>
+      <li><a href="#how">طريقة الحجز</a></li>
+      <li><a href="#areas">مناطق الخدمة</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+    </ul>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a href="#book" class="btn btn-main hide-m">احجز زيارة</a>
+      <button class="burger" id="burger" aria-label="القائمة"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E2A22" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="bubbles"></canvas>
+  <div class="wrap hero-grid">
+    <div class="rev">
+      <span class="tag">✦ فريق مدرّب · مواد آمنة · مواعيد دقيقة</span>
+      <h1>بيتك <span class="shine">يلمع</span><br>وانت مرتاح</h1>
+      <p class="lead">تنظيف منازل وكنب ومجالس، غسيل خزانات ومكيفات، تنظيف وصيانة أفران الغاز ومكافحة الحشرات.. كل خدمات بيتك عند فريق واحد في الدمام والخبر.</p>
+      <div class="hero-cta">
+        <a href="#book" class="btn btn-main">جهّز طلبك في دقيقة ←</a>
+        <a href="tel:+966532687731" class="btn btn-ghost">📞 اتصل الحين</a>
+      </div>
+      <div class="trust">
+        <a href="#services"><b>+8</b><span>خدمات منزلية</span></a>
+        <a href="#areas"><b>الدمام والخبر</b><span>ونغطي الظهران والقطيف</span></a>
+        <a href="#why"><b>ضمان</b><span>نرجع لك لو ما رضيت</span></a>
+      </div>
+    </div>
+    <div class="hero-art rev">
+      <div class="blob"><img src="kit.webp" alt="أدوات تنظيف شركة الغريب"></div>
+      <a href="#why" class="chip c1"><i style="background:var(--mint)">🧴</i>مواد آمنة للأطفال</a>
+      <a href="#how" class="chip c2"><i style="background:#FFF4C7">⏱</i>نوصلك بنفس اليوم</a>
+      <a href="#results" class="chip c3"><i style="background:var(--mint)">✨</i>شوف الفرق</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="tag">خدماتنا</span>
+      <h2>كل اللي يحتاجه <span class="hl">بيتك</span> في مكان واحد</h2>
+      <p>اختار الخدمة ونجهز لك الطلب مباشرة على واتساب</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="ba" id="results">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="tag">قبل وبعد</span>
+      <h2>اسحب وشوف الفرق بنفسك</h2>
+      <p>حرّك المؤشر يمين ويسار</p>
+    </div>
+    <div class="ba-grid">
+      <div class="cmp rev" id="cmp">
+        <div class="layer dirty"></div>
+        <div class="layer clean" id="cleanL"></div>
+        <div class="handle" id="handle"></div>
+        <span class="lbl l1">قبل</span><span class="lbl l2">بعد</span>
+      </div>
+      <div class="ba-tabs rev">
+        <button class="ba-tab on" data-pos="50"><span class="n">01</span><div><h3>فحص ومعاينة</h3><p>نحدد نوع البقع والأوساخ ونختار المادة المناسبة لكل سطح.</p></div></button>
+        <button class="ba-tab" data-pos="78"><span class="n">02</span><div><h3>تنظيف عميق بالبخار</h3><p>أجهزة حديثة تشيل الأتربة والبكتيريا من العمق بدون ما تضر القماش.</p></div></button>
+        <button class="ba-tab" data-pos="100"><span class="n">03</span><div><h3>تعقيم وتلميع</h3><p>لمسة أخيرة بمعطّرات آمنة.. وتستلم المكان جاهز.</p></div></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="tag">جهّز طلبك</span>
+      <h2>اختار.. وإحنا نرتب <span class="hl">الباقي</span></h2>
+      <p>ثلاث اختيارات وطلبك يوصلنا جاهز على واتساب</p>
+    </div>
+    <div class="book-grid">
+      <div class="panel rev">
+        <div class="step-t"><em>1</em>وش الخدمات اللي تحتاجها؟</div>
+        <div class="opts" id="optSvc"></div>
+        <div class="step-t"><em>2</em>نوع المكان</div>
+        <div class="opts" id="optPlace"></div>
+        <div class="step-t"><em>3</em>المنطقة</div>
+        <div class="opts" id="optArea"></div>
+        <div class="step-t"><em>4</em>الوقت المناسب</div>
+        <div class="opts" id="optTime" style="margin-bottom:0"></div>
+      </div>
+      <aside class="ticket rev">
+        <h3>ملخص طلبك</h3>
+        <p class="sub">يتحدّث تلقائيًا مع اختياراتك</p>
+        <div class="t-row"><span>الخدمات</span><span id="tSvc">—</span></div>
+        <div class="t-row"><span>المكان</span><span id="tPlace">—</span></div>
+        <div class="t-row"><span>المنطقة</span><span id="tArea">—</span></div>
+        <div class="t-row"><span>الوقت</span><span id="tTime">—</span></div>
+        <a class="btn" id="sendWa" href="#" target="_blank" rel="noopener">إرسال الطلب على واتساب</a>
+        <p class="note">نرد عليك خلال دقائق بالسعر والموعد</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="how">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="tag">طريقة الحجز</span>
+      <h2>أربع خطوات.. وبيتك جاهز</h2>
+    </div>
+    <div class="steps">
+      <a href="#book" class="st rev"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E2A22" stroke-width="2"><path d="M21 12a9 9 0 1 1-4-7.5L21 3v5h-5"/></svg></div><h3>اختار خدمتك</h3><p>من الموقع أو كلمنا واتساب</p></a>
+      <a href="#book" class="st rev"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E2A22" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>نحدد الموعد</h3><p>اليوم والساعة اللي تناسبك</p></a>
+      <a href="#results" class="st rev"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E2A22" stroke-width="2"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div><h3>ننفذ الشغل</h3><p>فريق مدرّب بأدوات ومواد كاملة</p></a>
+      <a href="#why" class="st rev"><div class="dot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E2A22" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></div><h3>تستلم وتدفع</h3><p>بعد ما تتأكد إن كل شي تمام</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="tag">ليش الغريب؟</span>
+      <h2>ثقة تبدأ من <span class="hl">أول زيارة</span></h2>
+    </div>
+    <div class="why-grid">
+      <a href="#book" class="w wide rev"><div class="big">ضمان الرضا</div><h3>ما عجبك الشغل؟ نرجع نعيده بدون أي تكلفة</h3><p>لأننا واثقين من شغلنا، نعطيك ضمان واضح على كل خدمة.</p></a>
+      <a href="#how" class="w rev"><div class="big">⏱</div><h3>التزام بالمواعيد</h3><p>نوصلك في الوقت المتفق عليه.. وإذا صار تأخير نبلغك قبلها.</p></a>
+      <a href="#faq" class="w rev"><div class="big">🧴</div><h3>مواد آمنة</h3><p>منظفات معتمدة وآمنة على الأطفال وكبار السن.</p></a>
+      <a href="#services" class="w rev"><div class="big">🛠</div><h3>أجهزة حديثة</h3><p>بخار وشفط وتعقيم بأجهزة احترافية لكل نوع شغل.</p></a>
+      <a href="#book" class="w rev"><div class="big">💬</div><h3>سعر واضح من البداية</h3><p>تعرف التكلفة قبل ما نبدأ.. بدون مفاجآت.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="areas" id="areas">
+  <div class="wrap area-box">
+    <div class="radar rev" id="radar"><b>الدمام<br><small style="font-weight:400;color:var(--ink2)">والمنطقة الشرقية</small></b></div>
+    <div class="rev">
+      <span class="tag" style="background:#fff">مناطق الخدمة</span>
+      <h2 style="font-size:clamp(26px,3.2vw,38px);margin:14px 0 10px">نوصلك وين ما كنت</h2>
+      <p style="color:var(--ink2);margin-bottom:22px">اختار منطقتك ونبدأ طلبك منها مباشرة</p>
+      <div class="pins" id="pins"></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head rev"><span class="tag">أسئلة شائعة</span><h2>عندك سؤال؟</h2></div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box rev">
+      <div><h2>جاهز تشوف بيتك يلمع؟</h2><p style="opacity:.9">كلمنا الحين ونرتب لك أقرب موعد</p></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://wa.me/966532687731" target="_blank" rel="noopener" class="btn btn-ghost">واتساب</a>
+        <a href="tel:+966532687731" class="btn" style="background:var(--ink);color:#fff">0532687731</a>
+      </div>
+      <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30Q150 0 300 30T600 30T900 30T1200 30V60H0z" fill="#fff"/></svg>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-grid">
+    <div><h4>شركة الغريب للخدمات المنزلية</h4><p>جودة.. إتقان.. راحة تامة. خدمات منزلية متكاملة في الدمام والخبر والمنطقة الشرقية.</p></div>
+    <div><h4>الخدمات</h4><div id="fSvc"></div></div>
+    <div><h4>تواصل</h4><a href="tel:+966532687731">📞 +966 53 268 7731</a><a href="https://wa.me/966532687731" target="_blank" rel="noopener">💬 واتساب</a><a href="#areas">📍 الدمام، المنطقة الشرقية</a><a href="#book">🗓 احجز زيارة</a></div>
+  </div>
+  <div class="wrap copy">© 2026 شركة الغريب للخدمات المنزلية · تصميم واجهة</div>
+</footer>
+
+<a href="https://wa.me/966532687731" target="_blank" rel="noopener" class="wa-float" aria-label="واتساب"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<script>
+const PHONE='966532687731';
+const ico=(d,c='#16C47F')=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const S=[
+ {k:'homes',t:'تنظيف المنازل',d:'تنظيف شامل للفلل والشقق والأدوار، قبل السكن وبعده.',i:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'},
+ {k:'sofa',t:'غسيل الكنب والمجالس',d:'غسيل بالبخار للكنب والمجالس العربي والسجاد والموكيت.',i:'<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/>'},
+ {k:'oven',t:'صيانة وتنظيف الأفران',d:'تنظيف وصيانة أفران الغاز وإزالة الدهون المتراكمة.',i:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><rect x="7" y="12" width="10" height="6" rx="1"/><circle cx="7" cy="6" r=".6"/><circle cx="11" cy="6" r=".6"/>'},
+ {k:'tanks',t:'غسيل الخزانات',d:'غسيل وتعقيم الخزانات الأرضية والعلوية وعزلها.',i:'<path d="M6 5h12v15a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M6 10h12M6 15h12M9 2h6v3H9z"/>'},
+ {k:'ac',t:'تنظيف المكيفات',d:'غسيل وتنظيف المكيفات السبليت والشباك لهواء أنظف.',i:'<rect x="2" y="5" width="20" height="8" rx="2"/><path d="M6 10h12M7 17c0 1 1 1 1 2M12 16v4M17 17c0 1-1 1-1 2"/>'},
+ {k:'pest',t:'مكافحة الحشرات',d:'رش ومكافحة الصراصير والنمل والبق بمواد آمنة ومضمونة.',i:'<circle cx="12" cy="13" r="5"/><path d="M12 8V5M9 5l-2-2M15 5l2-2M7 12H3M21 12h-4M7 16l-3 2M17 16l3 2M4 4l16 16"/>'},
+ {k:'maint',t:'صيانة الوحدات',d:'سباكة وكهرباء وصيانة عامة للوحدات السكنية.',i:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'},
+ {k:'public',t:'نظافة الأماكن العامة',d:'عقود نظافة للمكاتب والمساجد والعمائر والمحلات.',i:'<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M4 21h16"/>'}
+];
+const PLACES=['شقة','فيلا','دور','مكتب / محل'], AREAS=['الدمام','الخبر','الظهران','القطيف','سيهات','رأس تنورة'], TIMES=['اليوم','بكرة','نهاية الأسبوع','أحدد لاحقًا'];
+const sel={svc:new Set(),place:null,area:null,time:null};
+
+/* render services, dropdown, footer */
+svcGrid.innerHTML=S.map(s=>`<button class="svc rev" data-k="${s.k}"><div class="ic">${ico(s.i)}</div><h3>${s.t}</h3><p>${s.d}</p><span class="go">اطلبها الحين ←</span></button>`).join('');
+dropList.innerHTML=S.map(s=>`<a href="#book" data-k="${s.k}"><span class="ic">${ico(s.i,'#0E9F66')}</span><div><b>${s.t}</b><span>${s.d.split('،')[0].split(' ').slice(0,5).join(' ')}</span></div></a>`).join('')+`<a href="#services" class="all">شوف كل الخدمات</a>`;
+fSvc.innerHTML=S.slice(0,6).map(s=>`<a href="#book" data-k="${s.k}">${s.t}</a>`).join('');
+
+/* booking options */
+const mk=(el,arr,key,multi)=>{el.innerHTML=arr.map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const v=b.dataset.v;
+  if(multi){sel.svc.has(v)?sel.svc.delete(v):sel.svc.add(v)}else{sel[key]=sel[key]===v?null:v}
+  sync()}};
+mk(optSvc,S.map(s=>s.t),'svc',true);mk(optPlace,PLACES,'place');mk(optArea,AREAS,'area');mk(optTime,TIMES,'time');
+pins.innerHTML=AREAS.map(a=>`<button class="pin" data-v="${a}">📍 ${a}</button>`).join('');
+pins.onclick=e=>{const b=e.target.closest('.pin');if(!b)return;sel.area=b.dataset.v;sync();document.getElementById('book').scrollIntoView()};
+function sync(){
+ document.querySelectorAll('#optSvc .opt').forEach(b=>b.classList.toggle('on',sel.svc.has(b.dataset.v)));
+ [['optPlace','place'],['optArea','area'],['optTime','time']].forEach(([id,k])=>document.querySelectorAll('#'+id+' .opt').forEach(b=>b.classList.toggle('on',sel[k]===b.dataset.v)));
+ document.querySelectorAll('.pin').forEach(b=>b.classList.toggle('on',sel.area===b.dataset.v));
+ tSvc.textContent=sel.svc.size?[...sel.svc].join('، '):'—';tPlace.textContent=sel.place||'—';tArea.textContent=sel.area||'—';tTime.textContent=sel.time||'—';
+ const msg=`السلام عليكم، أبغى أحجز من شركة الغريب:\n• الخدمة: ${sel.svc.size?[...sel.svc].join('، '):'أبغى استفسار'}\n• المكان: ${sel.place||'-'}\n• المنطقة: ${sel.area||'-'}\n• الوقت: ${sel.time||'-'}`;
+ sendWa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+}
+sync();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(!a)return;const s=S.find(x=>x.k===a.dataset.k);if(!s)return;
+ sel.svc.add(s.t);sync();if(a.tagName==='BUTTON')document.getElementById('book').scrollIntoView();
+ menu.classList.remove('show');dd.classList.remove('open')});
+
+/* FAQ */
+const F=[['كم سعر الخدمة؟','السعر يختلف حسب نوع الخدمة ومساحة المكان. جهّز طلبك من فوق ونرسل لك السعر النهائي خلال دقائق.'],['هل المواد آمنة على الأطفال؟','نعم، نستخدم منظفات ومبيدات معتمدة وآمنة، ونعطيك تعليمات واضحة بعد مكافحة الحشرات.'],['هل تجيبون الأدوات والمواد معكم؟','الفريق يجي بكل الأجهزة والمواد اللازمة، ما تحتاج تجهز أي شي.'],['متى أقدر أحجز؟','نشتغل كل أيام الأسبوع، وفي أغلب الأحيان نقدر نوصلك بنفس اليوم.'],['وش الضمان؟','لو ما كنت راضي عن النتيجة، نرجع نعيد الشغل بدون تكلفة إضافية.']];
+faqList.innerHTML=F.map(([q,a])=>`<div class="q rev"><button>${q}<i>+</i></button><div class="a">${a}</div></div>`).join('');
+faqList.onclick=e=>{const b=e.target.closest('button');if(b)b.parentElement.classList.toggle('open')};
+
+/* header + menu */
+addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>30));
+burger.onclick=()=>menu.classList.toggle('show');
+ddBtn.onclick=()=>dd.classList.toggle('open');
+menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.classList.remove('show')});
+
+/* before/after */
+const setPos=p=>{p=Math.max(0,Math.min(100,p));cleanL.style.clipPath=`inset(0 ${100-p}% 0 0)`;handle.style.left=p+'%'};
+let drag=false;const mv=e=>{if(!drag)return;const r=cmp.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100)};
+cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointerId);mv(e)});
+cmp.addEventListener('pointermove',mv);cmp.addEventListener('pointerup',()=>drag=false);
+document.querySelectorAll('.ba-tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.ba-tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+ const to=+t.dataset.pos;let from=parseFloat(handle.style.left)||50,st=null;const an=ts=>{st=st||ts;const k=Math.min(1,(ts-st)/600);setPos(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(an)};requestAnimationFrame(an)});
+
+/* radar pins */
+[[22,30],[70,24],[78,62],[30,72],[55,82],[12,52]].forEach(([x,y],i)=>{const p=document.createElement('span');p.className='p';p.style.left=x+'%';p.style.top=y+'%';p.title=AREAS[i];radar.appendChild(p)});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+/* hero soap bubbles */
+(()=>{const c=bubbles,x=c.getContext('2d');let W,H,B=[];
+ const rs=()=>{W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio};rs();addEventListener('resize',rs);
+ const n=innerWidth<700?14:26;
+ for(let i=0;i<n;i++)B.push({x:Math.random(),y:Math.random(),r:8+Math.random()*34,s:.0004+Math.random()*.0009,w:Math.random()*6.28,h:Math.random()*360});
+ const draw=()=>{x.clearRect(0,0,W,H);const d=devicePixelRatio;
+  B.forEach(b=>{b.y-=b.s;b.w+=.01;if(b.y<-.1){b.y=1.1;b.x=Math.random()}
+   const px=(b.x+Math.sin(b.w)*.02)*W,py=b.y*H,r=b.r*d;
+   const g=x.createRadialGradient(px-r*.35,py-r*.35,r*.1,px,py,r);
+   g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.7,'rgba(22,196,127,.05)');g.addColorStop(1,`hsla(${(b.h+b.w*40)%360},80%,70%,.35)`);
+   x.beginPath();x.arc(px,py,r,0,7);x.fillStyle=g;x.fill();
+   x.lineWidth=1.2*d;x.strokeStyle=`hsla(${(b.h+b.w*40)%360},70%,60%,.35)`;x.stroke();
+   x.beginPath();x.arc(px-r*.38,py-r*.38,r*.16,0,7);x.fillStyle='rgba(255,255,255,.8)';x.fill()});
+  requestAnimationFrame(draw)};draw()})();
+</script>
+</body>
+</html>
