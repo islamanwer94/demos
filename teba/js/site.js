@@ -32,13 +32,13 @@ window.waLink=wa;
 /* ===== header / footer ===== */
 const nav=[
  {t:'الرئيسية',h:'index.html',k:'home'},
- {t:'المنتجات',h:'products.html',k:'products',dd:C.map(c=>({t:c.ar,s:c.hint,h:'products.html#'+c.id,im:thm(P.find(p=>p.cat===c.id).id)})).concat([{t:'كل المنتجات',s:'الكتالوج كامل ('+P.length+' منتج)',h:'products.html',ic:'list'}])},
+ {t:'المنتجات',h:'products.html',k:'products',dd:C.map(c=>({t:c.ar,s:c.hint,h:'products.html#'+c.id,im:thm(P.find(p=>p.cat===c.id).id)})).concat([{t:'إيه مودك النهارده؟',s:'اختار طعمك ونرشّحلك',h:'index.html#mood',ic:'star'},{t:'فين تلاقي طيبة',s:'المناطق والمحلات',h:'index.html#where',ic:'pin'}])},
  {t:'المصنع',h:'factory.html',k:'factory',dd:[
    {t:'مين إحنا',s:'مصنع طيبة في أبو النمرس',h:'factory.html#about',ic:'factory'},
    {t:'الجودة والتعقيم',s:'معدات حديثة ونظافة كاملة',h:'factory.html#quality',ic:'shield'},
    {t:'مصنع أكتوبر الجديد',s:'توسع جديد قريب منك',h:'factory.html#october',ic:'gear'}]},
  {t:'للتجار',h:'traders.html',k:'traders',dd:[
-   {t:'ليه تشتغل مع طيبة',s:'مميزات التاجر',h:'traders.html#why',ic:'star'},
+   {t:'كتالوج الجملة',s:'اطلب بالكرتونة على واتساب',h:'products.html?mode=trader',ic:'list'},{t:'ليه تشتغل مع طيبة',s:'مميزات التاجر',h:'traders.html#why',ic:'star'},
    {t:'إزاي تطلب',s:'4 خطوات وتوصلك البضاعة',h:'traders.html#how',ic:'list'},
    {t:'مناطق التوزيع',s:'من الجيزة للصعيد',h:'traders.html#areas',ic:'truck'},
    {t:'سجّل كموزّع',s:'ابعت بياناتك على واتساب',h:'traders.html#join',ic:'hand'}]},
@@ -46,10 +46,10 @@ const nav=[
 ];
 const logoHTML='<a class="logo" href="index.html"><img src="img/logo-full.webp" alt="طيبة TEBA"><span><b>آيس كريم طيبة</b><small>TEBA</small></span></a>';
 const hdr=document.createElement('header');hdr.className='hdr';
-hdr.innerHTML='<div class="wrap bar">'+logoHTML+'<ul class="nav">'+nav.map(n=>'<li><a href="'+n.h+'" class="'+(n.k===page?'on':'')+'">'+n.t+(n.dd?I.down:'')+'</a>'+(n.dd?'<div class="dd">'+n.dd.map(d=>'<a href="'+d.h+'"><i>'+(d.im?'<img src="'+d.im+'" alt="">':I[d.ic])+'</i><div><b>'+d.t+'</b><span>'+d.s+'</span></div></a>').join('')+'</div>':'')+'</li>').join('')+'</ul><div class="hdr-cta"><a class="btn btn-gold" href="products.html">'+I.list+'اطلب بالجملة</a><button class="burger" aria-label="القائمة">'+I.menu+'</button></div></div>';
+hdr.innerHTML='<div class="wrap bar">'+logoHTML+'<ul class="nav">'+nav.map(n=>'<li><a href="'+n.h+'" class="'+(n.k===page?'on':'')+'">'+n.t+(n.dd?I.down:'')+'</a>'+(n.dd?'<div class="dd">'+n.dd.map(d=>'<a href="'+d.h+'"><i>'+(d.im?'<img src="'+d.im+'" alt="">':I[d.ic])+'</i><div><b>'+d.t+'</b><span>'+d.s+'</span></div></a>').join('')+'</div>':'')+'</li>').join('')+'</ul><div class="hdr-cta"><a class="btn btn-gold" href="products.html?mode=trader">'+I.list+'اطلب بالجملة</a><button class="burger" aria-label="القائمة">'+I.menu+'</button></div></div>';
 document.body.prepend(hdr);
 const mn=document.createElement('nav');mn.className='mnav';
-mn.innerHTML='<button class="x" aria-label="إغلاق">'+I.x+'</button>'+nav.map(n=>n.dd?'<details><summary>'+n.t+I.down.replace('<svg','<svg width="18"')+'</summary><a href="'+n.h+'">الصفحة كاملة</a>'+n.dd.map(d=>'<a href="'+d.h+'">'+d.t+'</a>').join('')+'</details>':'<a href="'+n.h+'">'+n.t+'</a>').join('')+'<a class="btn btn-gold" href="products.html">اطلب بالجملة</a><a class="btn btn-wa" href="'+wa('السلام عليكم، عايز أستفسر عن منتجات آيس كريم طيبة')+'" target="_blank">'+I.wa+'واتساب المبيعات</a>';
+mn.innerHTML='<button class="x" aria-label="إغلاق">'+I.x+'</button>'+nav.map(n=>n.dd?'<details><summary>'+n.t+I.down.replace('<svg','<svg width="18"')+'</summary><a href="'+n.h+'">الصفحة كاملة</a>'+n.dd.map(d=>'<a href="'+d.h+'">'+d.t+'</a>').join('')+'</details>':'<a href="'+n.h+'">'+n.t+'</a>').join('')+'<a class="btn btn-gold" href="products.html?mode=trader">اطلب بالجملة</a><a class="btn btn-wa" href="'+wa('السلام عليكم، عايز أستفسر عن منتجات آيس كريم طيبة')+'" target="_blank">'+I.wa+'واتساب المبيعات</a>';
 document.body.append(mn);
 $('.burger').onclick=()=>mn.classList.add('open');
 $('.x',mn).onclick=()=>mn.classList.remove('open');
@@ -138,14 +138,25 @@ if(mp){
 const bp=$('.band .packs');
 if(bp){[['lamor-vanilla',8,30,-10],['comanda',38,0,4],['twomix',66,34,12]].forEach(([id,l,t,r],k)=>bp.insertAdjacentHTML('beforeend','<img src="'+img(id)+'" alt="" style="left:'+l+'%;top:'+t+'px;rotate:'+r+'deg;animation-delay:-'+k*1.5+'s">'))}
 
+/* ===== mood finder ===== */
+const mo=$('#moods');
+if(mo&&window.MOODS){const res=$('#moodRes');
+ mo.innerHTML=MOODS.map(m=>'<button data-m="'+m.id+'" style="--c:'+m.c+'"><i></i>'+m.ar+'</button>').join('');
+ const pick=id=>{$$('button',mo).forEach(b=>b.classList.toggle('on',b.dataset.m===id));const L=P.filter(p=>p.tags.includes(id));
+  res.innerHTML=L.map((p,i)=>'<a href="products.html#'+p.id+'" style="animation-delay:'+i*.06+'s"><img src="'+img(p.id)+'" alt="'+p.ar+'" loading="lazy"><b>'+p.ar+'</b><small>'+p.flavor+'</small></a>').join('')};
+ mo.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.m)};pick('choco');}
+
 /* ===== catalog + order list ===== */
 const grid=$('#grid');
 if(grid){
  let cart={};try{cart=JSON.parse(localStorage.getItem('teba-order')||'{}')}catch(e){}
  const save=()=>{try{localStorage.setItem('teba-order',JSON.stringify(cart))}catch(e){}};
  let cur='all',q='';
+ const qs=new URLSearchParams(location.search);let mode=qs.get('mode')||(()=>{try{return localStorage.getItem('teba-mode')}catch(e){}})()||'fan';
+ const setMode=m=>{mode=m;document.body.classList.toggle('trader',m==='trader');try{localStorage.setItem('teba-mode',m)}catch(e){}$$('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m))};
+ $$('.mode button').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);say(b.dataset.mode==='trader'?'وضع التاجر: حدد الكراتين وابعت طلبك واتساب':'بتتفرج على المنتجات')});setMode(mode);
  $('#chips').innerHTML='<button data-c="all" class="on">الكل<span>'+P.length+'</span></button>'+C.map(c=>'<button data-c="'+c.id+'">'+c.ar+'<span>'+P.filter(p=>p.cat===c.id).length+'</span></button>').join('');
- grid.innerHTML=P.map(p=>'<article class="card rv" data-id="'+p.id+'" data-c="'+p.cat+'" id="'+p.id+'"><div class="ph" style="--t:'+p.tint+'"><span class="k">'+C.find(c=>c.id===p.cat).ar+'</span><img src="'+img(p.id)+'" alt="'+p.ar+'" loading="lazy"></div><div class="bd"><span class="en">'+p.en+'</span><h3>'+p.ar+'</h3><span class="fl">'+p.flavor+'</span><div class="qty"><div class="st"><button data-d="-1" aria-label="أقل">−</button><input type="number" min="1" value="5" aria-label="عدد الكراتين"><button data-d="1" aria-label="أكتر">+</button></div><span>كرتونة</span><button class="add" aria-label="أضف للطلب">'+I.plus+'</button></div></div></article>').join('');
+ grid.innerHTML=P.map(p=>'<article class="card rv" data-id="'+p.id+'" data-c="'+p.cat+'" id="'+p.id+'"><div class="ph" style="--t:'+p.tint+'"><span class="k">'+C.find(c=>c.id===p.cat).ar+'</span><img src="'+img(p.id)+'" alt="'+p.ar+'" loading="lazy"></div><div class="bd"><span class="en">'+p.en+'</span><h3>'+p.ar+'</h3><span class="fl">'+p.flavor+'</span><div class="tags">'+p.tags.map(t=>'<span>'+MOODS.find(m=>m.id===t).ar+'</span>').join('')+'</div><div class="qty"><div class="st"><button data-d="-1" aria-label="أقل">−</button><input type="number" min="1" value="5" aria-label="عدد الكراتين"><button data-d="1" aria-label="أكتر">+</button></div><span>كرتونة</span><button class="add" aria-label="أضف للطلب">'+I.plus+'</button></div><div class="more c-only"><button data-open>اعرف أكتر</button><a href="index.html#where">فين ألاقيه؟</a></div></div></article>').join('');
  observe();
  const filt=()=>{let n=0;$$('.card',grid).forEach(c=>{const p=P.find(x=>x.id===c.dataset.id);const ok=(cur==='all'||p.cat===cur)&&(!q||(p.ar+p.en+p.flavor).toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok){n++;c.classList.add('in')}});$('.empty').style.display=n?'none':'block';$$('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.c===cur))};
  $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;filt();history.replaceState(null,'',cur==='all'?'#':'#'+cur)}};
@@ -158,7 +169,7 @@ if(grid){
  grid.addEventListener('click',e=>{const card=e.target.closest('.card');if(!card)return;const inp=$('input',card);
   const d=e.target.closest('[data-d]');if(d){inp.value=Math.max(1,(+inp.value||1)+ +d.dataset.d);return}
   const ad=e.target.closest('.add');if(ad){cart[card.dataset.id]=(cart[card.dataset.id]||0)+Math.max(1,+inp.value||1);save();render();ad.classList.add('ok');ad.innerHTML=I.check;setTimeout(()=>{ad.classList.remove('ok');ad.innerHTML=I.plus},1200);fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump');say('اتضاف '+P.find(p=>p.id===card.dataset.id).ar+' لطلبك');return}
-  if(e.target.closest('.ph'))openM(card.dataset.id)});
+  if(e.target.closest('.ph,[data-open]'))openM(card.dataset.id)});
  const op=v=>{dr.classList.toggle('open',v);vl.classList.toggle('on',v)};
  fab.onclick=()=>op(true);vl.onclick=()=>{op(false);closeM()};$('.drawer .xbtn').onclick=()=>op(false);
  $('.drawer .list').onclick=e=>{const r=e.target.closest('[data-rm]');if(r){delete cart[r.dataset.rm];save();render()}};

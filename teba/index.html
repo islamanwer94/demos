@@ -10,7 +10,7 @@
 <meta property="og:image" content="img/logo-full.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Readex+Pro:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=8">
 </head>
 <body data-page="home">
 
@@ -22,10 +22,10 @@
     <div class="hero-txt">
       <span class="eyebrow">صناعة مصرية · من المصنع للتاجر مباشرة</span>
       <h1>آيس كريم طيبة<br><em>أصل الآيس كريم</em></h1>
-      <p class="lead">طعم يقف قدام أكبر الماركات في أي ثلاجة، وسعر جملة من المصنع على طول يخلّي مكسبك أعلى. اختار من الكتالوج واطلب على واتساب في دقيقة.</p>
+      <p class="lead">شوكولاتة غنية، مكسرات مقرمشة، وطعم يقف قدام أكبر الماركات. آيس كريم مصري من مصنعنا في الجيزة لثلاجات المحلات لحد الصعيد.</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="products.html" data-i="list">شوف الكتالوج واطلب</a>
-        <a class="btn btn-line" href="traders.html#join" data-i="hand">عايز تبقى موزّع؟</a>
+        <a class="btn btn-gold" href="products.html?mode=trader" data-i="list">اطلب بالجملة</a>
+        <a class="btn btn-line" href="#mood" data-i="star">اكتشف النكهات</a>
       </div>
       <div class="hero-facts">
         <a href="factory.html#about" data-i="factory">صناعة مصرية</a>
@@ -43,14 +43,33 @@
     </div>
   </div>
   <span class="slide-cap">صور توضيحية</span>
-  <a href="#cats-sec" class="scroll-cue" aria-label="انزل"></a>
+  
   <div class="wave"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#F7FBFE" d="M0 60c120-30 240-40 360-25s240 45 360 40 240-50 360-55 240 25 360 30v40H0z"/></svg></div>
+</section>
+
+<section class="doors-sec" id="doors">
+  <div class="wrap doors">
+    <a class="door-card trader rv" href="products.html?mode=trader">
+      <span class="tag">للتجار وأصحاب المحلات</span>
+      <h3>عايز تملا ثلاجتك بطيبة؟</h3>
+      <p>اطلب بالجملة من المصنع على طول، من غير وسيط، واكسب أكتر في كل كرتونة.</p>
+      <span class="go-line">افتح كتالوج الجملة<i data-i="arrow"></i></span>
+      <img src="img/p/power.webp" alt="" class="d1" loading="lazy"><img src="img/p/lamor-choco.webp" alt="" class="d2" loading="lazy">
+    </a>
+    <a class="door-card fans rv" href="#mood" style="transition-delay:.08s">
+      <span class="tag">لمحبي الآيس كريم</span>
+      <h3>بتدوّر على طعمك المفضل؟</h3>
+      <p>اختار مودك، واكتشف نكهات طيبة، واعرف تلاقيها فين.</p>
+      <span class="go-line">إيه مودك النهارده؟<i data-i="arrow"></i></span>
+      <img src="img/p/lamor-cup.webp" alt="" class="d1" loading="lazy"><img src="img/p/tiktok.webp" alt="" class="d2" loading="lazy">
+    </a>
+  </div>
 </section>
 
 <section class="sec cream" id="challenge">
   <div class="wrap hook">
     <div class="rv">
-      <span class="eyebrow">التحدي</span>
+      <span class="eyebrow">للتجار · التحدي</span>
       <h2>حطّ طيبة جنب أي ماركة في ثلاجتك.. <span>والزبون يحكم</span></h2>
       <p>شوكولاتة غنية، مكسرات مقرمشة، وتغليف بألوان تشد العين من على الرف. طعم ينافس الماركات الكبيرة، بسعر يسيبلك مكسب أحسن في كل كرتونة.</p>
       <div class="ticks">
@@ -79,6 +98,18 @@
       <p>أصابع وكونز وساندوتش وأكواب، من مصنع واحد. دوس على أي نوع وشوف منتجاته.</p>
     </div>
     <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="sec" id="mood">
+  <div class="wrap">
+    <div class="sec-head center rv" style="text-align:center">
+      <span class="eyebrow">طعم السعادة في كل قضمة</span>
+      <h2>إيه مودك النهارده؟</h2>
+      <p>اختار الطعم اللي نفسك فيه، وإحنا نقولك تاخد إيه من طيبة.</p>
+    </div>
+    <div class="moods rv" id="moods"></div>
+    <div class="mood-res" id="moodRes"></div>
   </div>
 </section>
 
@@ -111,7 +142,7 @@
 <section class="sec" id="why">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">ليه التجار بيكسبوا مع طيبة</span>
+      <span class="eyebrow">للتجار · ليه بيكسبوا مع طيبة</span>
       <h2>بضاعة بتتباع.. ومكسب بيفضل في جيبك</h2>
       <p>بنشتغل مع تجار الجملة والمحلات من سنين، وعارفين إن التاجر محتاج حاجتين: منتج يلف بسرعة، وهامش ربح يستاهل.</p>
     </div>
@@ -127,25 +158,25 @@
 <section class="sec" id="how-home" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">سهلة جداً</span>
+      <span class="eyebrow">للتجار · سهلة جداً</span>
       <h2>3 خطوات وبضاعتك عندك</h2>
     </div>
     <div class="flow">
-      <a class="rv" href="products.html"><span class="n">1</span><div><b>اختار من الكتالوج</b><span>كل المنتجات بصورها، وحدد عدد الكراتين.</span></div></a>
-      <a class="rv" href="products.html" style="transition-delay:.08s"><span class="n">2</span><div><b>ابعت الطلب واتساب</b><span>بضغطة واحدة الطلب يوصل المبيعات مكتوب.</span></div></a>
+      <a class="rv" href="products.html?mode=trader"><span class="n">1</span><div><b>اختار من الكتالوج</b><span>كل المنتجات بصورها، وحدد عدد الكراتين.</span></div></a>
+      <a class="rv" href="products.html?mode=trader" style="transition-delay:.08s"><span class="n">2</span><div><b>ابعت الطلب واتساب</b><span>بضغطة واحدة الطلب يوصل المبيعات مكتوب.</span></div></a>
       <a class="rv" href="traders.html#areas" style="transition-delay:.16s"><span class="n">3</span><div><b>استلم بضاعتك</b><span>المبيعات تأكد السعر وميعاد التوريد لمنطقتك.</span></div></a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="areas-sec" style="background:linear-gradient(180deg,var(--snow),var(--ice))">
+<section class="sec" id="where" style="background:linear-gradient(180deg,var(--snow),var(--ice))">
   <div class="wrap route">
     <div class="rv">
       <span class="eyebrow">منتجاتنا في كل مكان</span>
-      <h2 style="font-size:clamp(1.9rem,3.6vw,2.9rem);margin:14px 0 10px;color:var(--ink)">من أبو النمرس لحد الصعيد</h2>
-      <p style="color:var(--mt)">دوس على أي منطقة عشان تعرف إزاي بنخدمها. ولو منطقتك مش موجودة كلّمنا، بنوسّع التوزيع باستمرار.</p>
+      <h2 style="font-size:clamp(1.9rem,3.6vw,2.9rem);margin:14px 0 10px;color:var(--ink)">فين تلاقي طيبة؟</h2>
+      <p style="color:var(--mt)">في محلات وسوبر ماركتات من أبو النمرس لحد الصعيد. دوس على منطقتك، ولو مش لاقي طيبة عندك قولّنا وإحنا نوصّلها.</p>
       <div class="area-list" id="arealist"></div>
-      <a class="btn btn-ink" href="traders.html#join" data-i="hand">سجّل منطقتك كموزّع</a>
+      <div class="hero-ctas"><a class="btn btn-ink" data-wa="السلام عليكم، أنا من منطقة ... وعايز أعرف ألاقي آيس كريم طيبة فين" data-i="pin">مش لاقيها في منطقتي</a><a class="btn btn-line" href="traders.html#join" data-i="hand">عايز أوزّعها</a></div>
     </div>
     <div class="mapbox rv" id="map"></div>
   </div>
@@ -159,7 +190,7 @@
         <h2>جاهز تملا ثلاجتك بطيبة؟</h2>
         <p>اختار المنتجات وعدد الكراتين، وطلبك يتبعت مكتوب جاهز لقسم المبيعات. هيردّوا عليك بالأسعار وميعاد التوريد.</p>
         <div class="hero-ctas">
-          <a class="btn btn-gold" href="products.html" data-i="list">افتح الكتالوج</a>
+          <a class="btn btn-gold" href="products.html?mode=trader" data-i="list">افتح كتالوج الجملة</a>
           <a class="btn btn-ghost" data-wa="السلام عليكم، عايز أعرف أسعار الجملة لمنتجات آيس كريم طيبة" data-i="wa">كلّم المبيعات</a>
         </div>
       </div>
@@ -168,7 +199,7 @@
   </div>
 </section>
 
-<script src="js/data.js?v=6"></script>
-<script src="js/site.js?v=6"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/site.js?v=8"></script>
 </body>
 </html>
