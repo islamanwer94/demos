@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لمسة للستائر | تفصيل وتركيب ستائر ويفي وبلاك آوت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F8F3EC; --sand:#EADFCD; --linen:#DCCBB2; --taupe:#8C7A66;
+  --gold:#B08D57; --gold2:#CFAE76; --espresso:#2B231D; --ink:#4A3F36;
+  --white:#fff; --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Readex Pro',sans-serif;background:var(--ivory);color:var(--ink);line-height:1.8;overflow-x:hidden}
+h1,h2,h3{font-family:'El Messiri',serif;color:var(--espresso);line-height:1.3}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:500;cursor:pointer;border:0;font-family:inherit;font-size:1rem;transition:.3s}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;box-shadow:0 10px 30px -10px rgba(176,141,87,.7)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 34px -10px rgba(176,141,87,.85)}
+.btn-ghost{background:rgba(255,255,255,.7);color:var(--espresso);border:1px solid var(--linen);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:#fff}
+.eyebrow{display:inline-block;color:var(--gold);font-size:.9rem;letter-spacing:.5px;margin-bottom:10px;font-weight:500}
+.eyebrow::before{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-left:10px}
+section{padding:100px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:12px}
+.sec-head p{color:var(--taupe)}
+
+/* ===== Header ===== */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.35s}
+header.scrolled{background:rgba(248,243,236,.92);backdrop-filter:blur(12px);box-shadow:0 6px 24px -16px rgba(43,35,29,.4)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'El Messiri';font-size:1.55rem;font-weight:700;color:var(--espresso)}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:var(--espresso);display:grid;place-items:center}
+.menu{display:flex;gap:6px;list-style:none;align-items:center}
+.menu>li{position:relative}
+.menu>li>a{padding:10px 16px;border-radius:999px;display:block;font-size:.95rem;transition:.25s}
+.menu>li>a:hover{background:rgba(176,141,87,.12);color:var(--espresso)}
+.has-drop>a::after{content:"▾";font-size:.7rem;margin-right:6px;color:var(--gold)}
+.drop{position:absolute;top:110%;right:0;min-width:260px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 24px 50px -20px rgba(43,35,29,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s;list-style:none}
+.has-drop:hover .drop,.has-drop:focus-within .drop{opacity:1;visibility:visible;transform:none}
+.drop a{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;font-size:.93rem}
+.drop a small{color:var(--taupe);font-size:.75rem}
+.drop a:hover{background:var(--ivory);color:var(--gold)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px}
+.burger span{display:block;height:2px;background:var(--espresso);margin:6px 8px;border-radius:2px}
+
+/* ===== Hero ===== */
+.hero{position:relative;height:100vh;min-height:680px;display:grid;place-items:center;overflow:hidden;padding:0}
+.window{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 30%,#FFF6E4 0%,#F4E3C6 35%,#E7D2B0 70%,#D9C29E 100%)}
+.rays{position:absolute;inset:-20%;background:repeating-conic-gradient(from 200deg at 50% -10%,rgba(255,255,255,.35) 0 4deg,transparent 4deg 13deg);animation:rays 14s ease-in-out infinite alternate;mix-blend-mode:soft-light}
+@keyframes rays{to{transform:rotate(6deg) scale(1.05)}}
+.dust{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.9);animation:float linear infinite}
+@keyframes float{from{transform:translateY(110vh)}to{transform:translateY(-10vh) translateX(40px)}}
+.rod{position:absolute;top:96px;left:3%;right:3%;height:8px;border-radius:8px;background:linear-gradient(#C9A86E,#8E6E3E);box-shadow:0 4px 10px rgba(0,0,0,.15);z-index:3}
+.rod::before,.rod::after{content:"";position:absolute;top:-5px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E8CD95,#8E6E3E)}
+.rod::before{left:-6px}.rod::after{right:-6px}
+.panel{position:absolute;top:100px;bottom:0;width:51%;z-index:2;
+  background:
+   linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.06) 90%),
+   repeating-linear-gradient(90deg,#E9DCC6 0,#F7EFE2 22px,#D8C6A8 46px,#EFE4D2 70px,#E9DCC6 92px);
+  box-shadow:inset 0 -40px 60px -30px rgba(60,40,20,.25);
+  animation:sway 6s ease-in-out infinite alternate;transition:transform 2.4s cubic-bezier(.7,0,.2,1)}
+.panel.r{right:0;transform-origin:right top}
+.panel.l{left:0;transform-origin:left top;animation-delay:-3s}
+.hero.open .panel.r{transform:scaleX(.24)}
+.hero.open .panel.l{transform:scaleX(.24)}
+@keyframes sway{0%{background-position:0 0}100%{background-position:30px 0}}
+.hero-content{position:relative;z-index:4;text-align:center;max-width:760px;padding:120px 20px 40px;opacity:0;transform:translateY(24px);transition:1s 1.4s}
+.hero.open .hero-content{opacity:1;transform:none}
+.hero h1{font-size:clamp(2.3rem,5.5vw,4.2rem);margin-bottom:18px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),#7E5F31);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.12rem;color:var(--ink);margin-bottom:34px}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-badges{display:flex;gap:26px;justify-content:center;margin-top:44px;flex-wrap:wrap;font-size:.9rem;color:var(--taupe)}
+.hero-badges b{display:block;font-family:'El Messiri';font-size:1.6rem;color:var(--espresso)}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:4;width:26px;height:42px;border:2px solid var(--taupe);border-radius:20px}
+.scroll-hint::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--gold);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+/* ===== Mini window component ===== */
+.mini{position:relative;height:210px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#CFE3EE,#F6E9D3 70%);}
+.mini .frame{position:absolute;inset:26px 22% 30px;border:6px solid #fff;border-radius:6px;background:linear-gradient(180deg,#BFD9E8,#F2DFC0);box-shadow:inset 0 0 0 2px rgba(0,0,0,.04)}
+.mini .frame::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;background:#fff;margin-left:-3px}
+.mini .floor{position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(#E5D6BE,#D6C3A4)}
+.mini .c{position:absolute;top:14px;bottom:30px;transition:.6s}
+.mini .rail{position:absolute;top:12px;left:10%;right:10%;height:4px;background:#9C7D4C;border-radius:4px;z-index:2}
+/* wave */
+.st-wave .c{width:22%;background:repeating-linear-gradient(90deg,#E7D8BE 0 9px,#FBF5EB 9px 17px,#CDB894 17px 26px)}
+.st-wave .c.a{right:8%}.st-wave .c.b{left:8%}
+.st-wave:hover .c{width:30%}
+/* blackout */
+.st-black .c{width:24%;background:repeating-linear-gradient(90deg,#4B3F37 0 10px,#6A5B4E 10px 20px,#3D332C 20px 30px)}
+.st-black .c.a{right:8%}.st-black .c.b{left:8%}
+.st-black:hover .c{width:41%}
+/* sheer */
+.st-sheer .c{width:42%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 8px,rgba(255,255,255,.25) 8px 16px)}
+.st-sheer .c.a{right:8%}.st-sheer .c.b{left:8%}
+/* roller */
+.st-roll .c{left:22%;right:22%;top:26px;bottom:auto;height:45%;background:linear-gradient(#E6D9C3,#D9C8AC);box-shadow:0 4px 8px rgba(0,0,0,.08)}
+.st-roll .c.b{display:none}
+.st-roll:hover .c{height:85%}
+/* zebra */
+.st-zebra .c{left:22%;right:22%;top:26px;bottom:30px;background:repeating-linear-gradient(180deg,#D8C7AA 0 14px,rgba(255,255,255,.35) 14px 26px);transition:background-position .8s}
+.st-zebra .c.b{display:none}
+.st-zebra:hover .c{background-position:0 13px}
+/* motor */
+.st-motor .c{width:22%;background:repeating-linear-gradient(90deg,#CDB898 0 9px,#EEE3D1 9px 17px,#B8A07A 17px 26px)}
+.st-motor .c.a{right:8%}.st-motor .c.b{left:8%}
+.st-motor:hover .c{width:41%}
+.st-motor .remote{position:absolute;bottom:40px;left:14px;width:22px;height:40px;border-radius:7px;background:var(--espresso);z-index:3}
+.st-motor .remote::after{content:"";position:absolute;top:8px;left:7px;width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* ===== Types ===== */
+.types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.type-card{background:#fff;border-radius:var(--r);padding:14px;box-shadow:0 20px 40px -30px rgba(43,35,29,.4);transition:.35s;cursor:pointer;display:block}
+.type-card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -28px rgba(43,35,29,.5)}
+.type-body{padding:18px 10px 8px}
+.type-body h3{font-size:1.35rem;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.type-body h3 span{font-family:'Readex Pro';font-size:.8rem;color:var(--gold);background:rgba(176,141,87,.1);padding:4px 12px;border-radius:999px}
+.type-body p{font-size:.93rem;color:var(--taupe)}
+.type-link{display:inline-block;margin-top:12px;color:var(--gold);font-weight:500;font-size:.9rem}
+
+/* ===== Fabric studio ===== */
+.studio{background:var(--espresso);color:#E9DFD0;border-radius:40px;margin:0 3%;padding:90px 0}
+.studio h2{color:#fff}.studio .sec-head p{color:#BFAF9A}
+.studio-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.preview{position:relative;height:460px;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#F7E7C8,#E9D3AE)}
+.preview .win{position:absolute;inset:60px 18% 80px;border:10px solid #FFFDF8;border-radius:8px;background:linear-gradient(180deg,#A9CDE3,#F6E2BD);overflow:hidden}
+.preview .win::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:#FFFDF8}
+.preview .prail{position:absolute;top:40px;left:8%;right:8%;height:7px;border-radius:7px;background:linear-gradient(#C9A86E,#8E6E3E);z-index:3}
+.preview .pc{position:absolute;top:44px;bottom:60px;width:30%;z-index:2;transition:all .7s ease}
+.preview .pc.a{right:6%}.preview .pc.b{left:6%}
+.preview .sofa{position:absolute;bottom:20px;left:22%;right:22%;height:70px;border-radius:20px 20px 10px 10px;background:linear-gradient(#CBB89B,#B29E80);z-index:4}
+.preview .sofa::before{content:"";position:absolute;top:-28px;left:8%;right:8%;height:40px;border-radius:16px;background:#BCA888}
+.preview .floor{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(#E1CFB3,#CDB792)}
+.preview .light{position:absolute;inset:0;pointer-events:none;transition:.7s;background:rgba(30,22,15,0)}
+.controls h3{color:#fff;font-size:1.1rem;margin:22px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#E9DFD0;cursor:pointer;font-family:inherit;transition:.25s}
+.chip.on,.chip:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:50%;cursor:pointer;border:3px solid transparent;outline:1px solid rgba(255,255,255,.25);transition:.25s}
+.sw.on,.sw:hover{border-color:var(--gold2);transform:scale(1.1)}
+.fabric-note{margin-top:22px;padding:18px;border-radius:16px;background:rgba(255,255,255,.06);font-size:.95rem;min-height:84px}
+.fabric-note b{color:var(--gold2)}
+
+/* ===== Calculator ===== */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(43,35,29,.5)}
+.calc-form{padding:44px}
+.calc-form label{display:block;font-weight:500;color:var(--espresso);margin:18px 0 8px}
+.range-row{display:flex;align-items:center;gap:14px}
+.range-row input{flex:1;accent-color:var(--gold)}
+.range-row output{min-width:72px;text-align:center;background:var(--ivory);padding:6px 10px;border-radius:10px;font-weight:600}
+.calc select{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--linen);font-family:inherit;font-size:1rem;background:var(--ivory);color:var(--espresso)}
+.toggle{display:flex;gap:10px;flex-wrap:wrap}
+.toggle button{flex:1;padding:12px;border-radius:14px;border:1px solid var(--linen);background:var(--ivory);cursor:pointer;font-family:inherit;transition:.25s}
+.toggle button.on{background:var(--espresso);color:#fff;border-color:var(--espresso)}
+.calc-result{background:linear-gradient(160deg,#F3E8D6,#E6D4B6);padding:44px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.calc-result .big{font-family:'El Messiri';font-size:3.4rem;color:var(--espresso);line-height:1.1}
+.calc-result .big small{font-size:1.2rem}
+.calc-lines{margin:20px 0 26px;list-style:none}
+.calc-lines li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(140,122,102,.4);font-size:.95rem}
+.calc-hint{font-size:.8rem;color:var(--taupe);margin-top:14px}
+
+/* ===== Process (curtain-rod timeline) ===== */
+.process{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:40px}
+.process::before{content:"";position:absolute;top:18px;right:4%;left:4%;height:6px;border-radius:6px;background:linear-gradient(90deg,#8E6E3E,#C9A86E)}
+.step{position:relative;text-align:center;padding:0 10px;cursor:pointer}
+.ring{position:absolute;top:-34px;left:50%;margin-left:-15px;width:30px;height:30px;border-radius:50%;border:5px solid var(--gold);background:var(--ivory);transition:.3s}
+.step:hover .ring{background:var(--gold)}
+.drape{height:90px;margin:8px auto 18px;width:70%;border-radius:0 0 18px 18px;background:repeating-linear-gradient(90deg,#E7D8BE 0 10px,#FBF5EB 10px 18px,#CDB894 18px 27px);transform-origin:top;transition:.5s}
+.step:hover .drape{transform:scaleY(1.15)}
+.step h3{font-size:1.2rem;margin-bottom:6px}
+.step p{font-size:.92rem;color:var(--taupe)}
+.step .n{font-family:'El Messiri';color:var(--gold);font-size:.95rem}
+
+/* ===== Gallery ===== */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:18px}
+.g{border-radius:20px;overflow:hidden;position:relative;cursor:pointer}
+.g .mini{height:100%;border-radius:0}
+.g.tall{grid-row:span 2}.g.wide{grid-column:span 2}
+.g figcaption{position:absolute;bottom:12px;right:12px;background:rgba(255,255,255,.88);padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--espresso);z-index:5}
+.g-note{text-align:center;color:var(--taupe);font-size:.88rem;margin-top:18px}
+
+/* ===== Why + areas ===== */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.why-card{background:#fff;padding:30px 24px;border-radius:var(--r);border:1px solid var(--sand);transition:.3s;display:block}
+.why-card:hover{border-color:var(--gold);transform:translateY(-5px)}
+.why-ico{width:54px;height:54px;border-radius:16px;background:var(--ivory);display:grid;place-items:center;margin-bottom:16px}
+.why-card h3{font-size:1.15rem;margin-bottom:6px}
+.why-card p{font-size:.9rem;color:var(--taupe)}
+.areas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
+.areas a{padding:10px 22px;border-radius:999px;background:#fff;border:1px solid var(--sand);font-size:.92rem;transition:.25s}
+.areas a:hover{background:var(--espresso);color:#fff}
+
+/* ===== FAQ ===== */
+.faq{max-width:820px;margin:auto}
+.q{background:#fff;border-radius:18px;margin-bottom:14px;overflow:hidden;border:1px solid var(--sand)}
+.q button{width:100%;text-align:right;padding:20px 24px;background:none;border:0;font-family:inherit;font-size:1.02rem;font-weight:500;color:var(--espresso);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.q button::after{content:"+";font-size:1.5rem;color:var(--gold);transition:.3s}
+.q.open button::after{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .4s;padding:0 24px;color:var(--taupe)}
+.q.open .a{max-height:200px;padding-bottom:20px}
+
+/* ===== CTA + footer ===== */
+.cta{text-align:center;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 20px,rgba(0,0,0,.05) 20px 40px),
+  linear-gradient(135deg,#3A2F27,#2B231D);color:#E9DFD0;border-radius:40px;padding:80px 24px;margin:0 3%}
+.cta h2{color:#fff;font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:14px}
+.cta p{margin-bottom:30px;color:#BFAF9A}
+footer{padding:50px 0 30px;text-align:center;font-size:.88rem;color:var(--taupe)}
+footer .flinks{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+footer .flinks a:hover{color:var(--gold)}
+.wa-float{position:fixed;bottom:22px;left:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(37,211,102,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== Responsive ===== */
+@media(max-width:980px){
+  .menu{position:fixed;top:84px;right:0;left:0;background:var(--ivory);flex-direction:column;align-items:stretch;padding:16px;gap:2px;display:none;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
+  .menu.show{display:flex}
+  .drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;background:transparent;padding:0 16px 0 0;display:none}
+  .has-drop.show .drop{display:block}
+  .burger{display:block}
+  .nav .btn-gold{display:none}
+  .types-grid,.why{grid-template-columns:1fr 1fr}
+  .studio-grid,.calc{grid-template-columns:1fr}
+  .process{grid-template-columns:1fr 1fr;row-gap:60px}
+  .process::before{display:none}
+  .gallery{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  section{padding:70px 0}
+  .types-grid,.why{grid-template-columns:1fr}
+  .preview{height:360px}
+  .calc-form,.calc-result{padding:28px}
+  .gallery .wide{grid-column:span 2}
+  .hero-badges{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CFAE76" stroke-width="1.8"><path d="M3 3h18"/><path d="M5 3c0 6 1 12 3 18M9 3c0 6 .5 12 1.5 18M19 3c0 6-1 12-3 18M15 3c0 6-.5 12-1.5 18"/></svg></span>
+      لمسة للستائر
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#top">الرئيسية</a></li>
+      <li class="has-drop"><a href="#types">أنواع الستائر</a>
+        <ul class="drop">
+          <li><a href="#t-wave">ستائر ويفي <small>الأكثر طلبًا</small></a></li>
+          <li><a href="#t-black">بلاك آوت <small>عزل كامل</small></a></li>
+          <li><a href="#t-sheer">شيفون ولينن <small>إضاءة ناعمة</small></a></li>
+          <li><a href="#t-roll">ستائر رول <small>عملية</small></a></li>
+          <li><a href="#t-zebra">ستائر زيبرا <small>تحكم بالإضاءة</small></a></li>
+          <li><a href="#t-motor">ستائر كهربائية <small>بالريموت والجوال</small></a></li>
+        </ul>
+      </li>
+      <li class="has-drop"><a href="#studio">اختر قماشك</a>
+        <ul class="drop">
+          <li><a href="#studio">استوديو الأقمشة <small>جرّب بنفسك</small></a></li>
+          <li><a href="#calc">حاسبة السعر <small>بالمتر</small></a></li>
+        </ul>
+      </li>
+      <li><a href="#process">خطوات الخدمة</a></li>
+      <li><a href="#gallery">أعمالنا</a></li>
+      <li><a href="#faq">الأسئلة الشائعة</a></li>
+    </ul>
+    <a href="#book" class="btn btn-gold">احجز معاينة مجانية</a>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="window"><div class="rays"></div></div>
+  <div id="dusts"></div>
+  <div class="rod"></div>
+  <div class="panel r"></div>
+  <div class="panel l"></div>
+  <div class="hero-content">
+    <span class="eyebrow">تفصيل وتركيب ستائر فاخرة</span>
+    <h1>ستارة تليق <em>ببيتك</em><br>مفصّلة على مقاس شبّاكك بالضبط</h1>
+    <p>ستائر ويفي، بلاك آوت، شيفون ورول. نجيك البيت، ناخذ المقاسات، تختار القماش من العينات، ونركّب لك بدون أي إزعاج.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn btn-gold">احجز معاينة وقياس مجاني</a>
+      <a href="#calc" class="btn btn-ghost">احسب سعر ستارتك</a>
+    </div>
+    <div class="hero-badges">
+      <a href="#book"><b>مجانًا</b>معاينة وقياس</a>
+      <a href="#studio"><b>+40</b>لون وخامة</a>
+      <a href="#faq"><b>سنة</b>ضمان التركيب</a>
+    </div>
+  </div>
+  <a href="#types" class="scroll-hint" aria-label="انزل"></a>
+</section>
+
+<!-- TYPES -->
+<section id="types">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">أنواع الستائر</span>
+      <h2>لكل غرفة ستارتها المناسبة</h2>
+      <p>مرّر على أي نوع وشوف كيف يتحرك، واضغط عليه عشان تحسب سعره مباشرة.</p>
+    </div>
+    <div class="types-grid">
+      <a class="type-card reveal" id="t-wave" href="#calc" data-type="wave">
+        <div class="mini st-wave"><div class="frame"></div><div class="rail"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div>
+        <div class="type-body"><h3>ستائر ويفي <span>الأكثر طلبًا</span></h3><p>طيّات موجية منتظمة بتعطي المجلس والصالة فخامة الفنادق.</p><span class="type-link">احسب السعر ←</span></div>
+      </a>
+      <a class="type-card reveal" id="t-black" href="#calc" data-type="black">
+        <div class="mini st-black"><div class="frame"></div><div class="rail"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div>
+        <div class="type-body"><h3>بلاك آوت <span>عزل 100%</span></h3><p>تحجب الشمس والحرارة بالكامل، مثالية لغرف النوم.</p><span class="type-link">احسب السعر ←</span></div>
+      </a>
+      <a class="type-card reveal" id="t-sheer" href="#calc" data-type="double">
+        <div class="mini st-sheer"><div class="frame"></div><div class="rail"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div>
+        <div class="type-body"><h3>شيفون ولينن <span>طبقتين</span></h3><p>إضاءة ناعمة بالنهار وخصوصية تامة بالليل مع طبقة البلاك آوت.</p><span class="type-link">احسب السعر ←</span></div>
+      </a>
+      <a class="type-card reveal" id="t-roll" href="#calc" data-type="roll">
+        <div class="mini st-roll"><div class="frame"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div>
+        <div class="type-body"><h3>ستائر رول <span>عملية</span></h3><p>بسيطة ونظيفة، مناسبة للمطبخ والمكاتب وغرف الأطفال.</p><span class="type-link">احسب السعر ←</span></div>
+      </a>
+      <a class="type-card reveal" id="t-zebra" href="#calc" data-type="zebra">
+        <div class="mini st-zebra"><div class="frame"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div>
+        <div class="type-body"><h3>ستائر زيبرا <span>تحكم بالضوء</span></h3><p>شرائح شفافة ومعتمة تتحكم فيها بكمية الضوء بحركة وحدة.</p><span class="type-link">احسب السعر ←</span></div>
+      </a>
+      <a class="type-card reveal" id="t-motor" href="#calc" data-type="motor">
+        <div class="mini st-motor"><div class="frame"></div><div class="rail"></div><div class="c a"></div><div class="c b"></div><div class="remote"></div><div class="floor"></div></div>
+        <div class="type-body"><h3>ستائر كهربائية <span>ذكية</span></h3><p>تفتح وتقفل بالريموت أو الجوال، وتقدر تبرمجها على مواعيد.</p><span class="type-link">احسب السعر ←</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FABRIC STUDIO -->
+<section class="studio" id="studio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">استوديو الأقمشة</span>
+      <h2>جرّب ستارتك قبل ما تفصّلها</h2>
+      <p>اختر الخامة واللون وشوف كيف بتطلع على الشباك، وكيف تتغير إضاءة الغرفة.</p>
+    </div>
+    <div class="studio-grid">
+      <div class="preview reveal" id="preview">
+        <div class="win"></div>
+        <div class="prail"></div>
+        <div class="pc a" id="pcA"></div>
+        <div class="pc b" id="pcB"></div>
+        <div class="floor"></div>
+        <div class="sofa"></div>
+        <div class="light" id="plight"></div>
+      </div>
+      <div class="controls reveal">
+        <h3>الخامة</h3>
+        <div class="chips" id="fabrics">
+          <button class="chip on" data-f="linen">لينن</button>
+          <button class="chip" data-f="black">بلاك آوت</button>
+          <button class="chip" data-f="chiffon">شيفون</button>
+          <button class="chip" data-f="velvet">مخمل</button>
+        </div>
+        <h3>اللون</h3>
+        <div class="swatches" id="colors">
+          <span class="sw on" data-c="#EADCC4" style="background:#EADCC4"></span>
+          <span class="sw" data-c="#CBB797" style="background:#CBB797"></span>
+          <span class="sw" data-c="#9E8B74" style="background:#9E8B74"></span>
+          <span class="sw" data-c="#7D8C78" style="background:#7D8C78"></span>
+          <span class="sw" data-c="#A0705A" style="background:#A0705A"></span>
+          <span class="sw" data-c="#4A4643" style="background:#4A4643"></span>
+        </div>
+        <h3>الحالة</h3>
+        <div class="chips" id="state">
+          <button class="chip on" data-s="open">مفتوحة</button>
+          <button class="chip" data-s="closed">مقفولة</button>
+        </div>
+        <div class="fabric-note" id="fnote"></div>
+        <a href="#calc" class="btn btn-gold" style="margin-top:22px" id="toCalc">احسب سعر هالاختيار</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">حاسبة السعر</span>
+      <h2>اعرف التكلفة التقريبية في ثواني</h2>
+      <p>حط مقاس الجدار أو الشباك، واختار النوع، وبيطلع لك السعر شامل التفصيل والتركيب.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="calc-form">
+        <label>نوع الستارة</label>
+        <select id="cType">
+          <option value="wave">ستائر ويفي (طبقة وحدة)</option>
+          <option value="double">ويفي طبقتين (بلاك آوت + شيفون/لينن)</option>
+          <option value="black">بلاك آوت</option>
+          <option value="roll">ستائر رول</option>
+          <option value="zebra">ستائر زيبرا</option>
+          <option value="motor">ستائر كهربائية</option>
+        </select>
+        <label>العرض (متر)</label>
+        <div class="range-row"><input type="range" id="cW" min="1" max="10" step="0.5" value="3"><output id="oW">3 م</output></div>
+        <label>الارتفاع (متر)</label>
+        <div class="range-row"><input type="range" id="cH" min="1" max="5" step="0.25" value="2.75"><output id="oH">2.75 م</output></div>
+        <label>عدد الشبابيك بنفس المقاس</label>
+        <div class="toggle" id="cQty">
+          <button data-q="1" class="on">1</button><button data-q="2">2</button><button data-q="3">3</button><button data-q="4">4+</button>
+        </div>
+      </div>
+      <div class="calc-result">
+        <span class="eyebrow">السعر التقريبي</span>
+        <div class="big"><span id="total">0</span> <small>ريال</small></div>
+        <ul class="calc-lines">
+          <li><span>المساحة</span><b id="lArea">-</b></li>
+          <li><span>سعر المتر المربع</span><b id="lRate">-</b></li>
+          <li><span>القياس والتوصيل والتركيب</span><b>مجانًا</b></li>
+        </ul>
+        <a href="#" class="btn btn-gold" id="calcWa">أرسل المقاسات على واتساب</a>
+        <p class="calc-hint">* الأسعار تقديرية للعرض، والسعر النهائي يتحدد بعد المعاينة واختيار القماش.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">خطوات الخدمة</span>
+      <h2>من أول اتصال لين تتعلّق الستارة</h2>
+    </div>
+    <div class="process reveal">
+      <a class="step" href="#book"><span class="ring"></span><div class="drape"></div><span class="n">01</span><h3>تواصل معنا</h3><p>كلّمنا واتساب وحدد الموعد اللي يناسبك.</p></a>
+      <a class="step" href="#studio"><span class="ring"></span><div class="drape"></div><span class="n">02</span><h3>معاينة وقياس</h3><p>فنّي يزورك، ياخذ المقاسات، ويعرض عليك العينات.</p></a>
+      <a class="step" href="#types"><span class="ring"></span><div class="drape"></div><span class="n">03</span><h3>تفصيل دقيق</h3><p>نفصّل الستارة على المقاس بخياطة دبل تدوم.</p></a>
+      <a class="step" href="#gallery"><span class="ring"></span><div class="drape"></div><span class="n">04</span><h3>تركيب نظيف</h3><p>نركّب ونرتّب الطيّات ونسلّمك المكان نظيف.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">من أعمالنا</span>
+      <h2>بيوت لبست ستائرنا</h2>
+    </div>
+    <div class="gallery reveal">
+      <figure class="g tall" data-go="#t-wave"><div class="mini st-wave"><div class="frame"></div><div class="rail"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div><figcaption>مجلس رجال: ويفي بيج</figcaption></figure>
+      <figure class="g wide" data-go="#t-sheer"><div class="mini st-sheer"><div class="frame"></div><div class="rail"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div><figcaption>صالة: شيفون + بلاك آوت</figcaption></figure>
+      <figure class="g" data-go="#t-black"><div class="mini st-black"><div class="frame"></div><div class="rail"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div><figcaption>غرفة نوم: بلاك آوت</figcaption></figure>
+      <figure class="g tall" data-go="#t-motor"><div class="mini st-motor"><div class="frame"></div><div class="rail"></div><div class="c a"></div><div class="c b"></div><div class="remote"></div><div class="floor"></div></div><figcaption>فيلا: ستائر كهربائية</figcaption></figure>
+      <figure class="g" data-go="#t-zebra"><div class="mini st-zebra"><div class="frame"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div><figcaption>مكتب: زيبرا</figcaption></figure>
+      <figure class="g wide" data-go="#t-roll"><div class="mini st-roll"><div class="frame"></div><div class="c a"></div><div class="c b"></div><div class="floor"></div></div><figcaption>مطبخ: رول</figcaption></figure>
+    </div>
+    <p class="g-note">هنا تنحط صور أعمالكم الحقيقية.</p>
+  </div>
+</section>
+
+<!-- WHY + AREAS -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">ليش تختارنا</span>
+      <h2>الشغل الزين يبان من أول طيّة</h2>
+    </div>
+    <div class="why">
+      <a class="why-card reveal" href="#book"><div class="why-ico"><svg width="26" height="26" fill="none" stroke="#B08D57" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 21h18M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div><h3>نجيك لين بيتك</h3><p>معاينة وقياس مجاني، وتختار القماش وأنت في مكانك.</p></a>
+      <a class="why-card reveal" href="#studio"><div class="why-ico"><svg width="26" height="26" fill="none" stroke="#B08D57" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><h3>أقمشة درجة أولى</h3><p>بلاك آوت عازل للحرارة، لينن وشيفون ومخمل بألوان كثيرة.</p></a>
+      <a class="why-card reveal" href="#process"><div class="why-ico"><svg width="26" height="26" fill="none" stroke="#B08D57" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 4l6 6-10 10H4v-6z"/></svg></div><h3>تفصيل على المقاس</h3><p>خياطة دبل وطيّات منتظمة، بدون فرق ولا سنتي.</p></a>
+      <a class="why-card reveal" href="#faq"><div class="why-ico"><svg width="26" height="26" fill="none" stroke="#B08D57" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>ضمان سنة</h3><p>ضمان على الإكسسوارات والتركيب، ونرجع لك لو احتجت شي.</p></a>
+    </div>
+    <div class="areas reveal" id="areas">
+      <a href="#book">شمال المدينة</a><a href="#book">جنوب المدينة</a><a href="#book">شرق المدينة</a><a href="#book">غرب المدينة</a><a href="#book">وسط المدينة</a><a href="#book">المدن القريبة</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">أسئلة شائعة</span><h2>كل اللي يدور في بالك</h2></div>
+    <div class="faq reveal">
+      <div class="q"><button>هل المعاينة والقياس بفلوس؟</button><div class="a">لا، المعاينة والقياس مجانًا، والفني يجيب معه العينات عشان تختار وأنت في البيت.</div></div>
+      <div class="q"><button>كم ياخذ التفصيل والتركيب؟</button><div class="a">غالبًا من 3 إلى 7 أيام حسب الكمية ونوع القماش، ونبلغك بالموعد من البداية.</div></div>
+      <div class="q"><button>إيش الفرق بين ويفي والستارة العادية؟</button><div class="a">ستارة ويفي تتعلق على سكة خاصة تخلي الطيّات موجية ومنتظمة دايمًا، فتطلع أفخم وأسهل في الفتح والقفل.</div></div>
+      <div class="q"><button>هل البلاك آوت يمنع الحرارة؟</button><div class="a">نعم، البلاك آوت يحجب الضوء ويقلل الحرارة الداخلة للغرفة بشكل واضح.</div></div>
+      <div class="q"><button>هل فيه ضمان؟</button><div class="a">نعم، ضمان سنة على الإكسسوارات والتركيب.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="book" style="padding-top:20px">
+  <div class="cta reveal">
+    <span class="eyebrow">ابدأ الحين</span>
+    <h2>احجز معاينتك المجانية اليوم</h2>
+    <p>أرسل لنا على واتساب، ونرتب موعد يناسبك ونجيك بالعينات.</p>
+    <a class="btn btn-gold" id="mainWa" href="#">احجز على واتساب</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo" style="justify-content:center">لمسة للستائر</a>
+    <div class="flinks"><a href="#types">أنواع الستائر</a><a href="#studio">استوديو الأقمشة</a><a href="#calc">حاسبة السعر</a><a href="#gallery">أعمالنا</a><a href="#faq">الأسئلة الشائعة</a></div>
+    <p>© 2026 لمسة للستائر. تصميم وتطوير فريق واجهة.</p>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" aria-label="واتساب">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script>
+const PHONE='966541834563';
+const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+const baseMsg='السلام عليكم، أبغى أحجز معاينة وقياس مجاني للستائر';
+['mainWa','waFloat'].forEach(id=>{const a=document.getElementById(id);a.href=wa(baseMsg);a.target='_blank'});
+
+// hero open
+window.addEventListener('load',()=>setTimeout(()=>document.querySelector('.hero').classList.add('open'),300));
+// dust particles
+const dz=document.getElementById('dusts');
+for(let i=0;i<22;i++){const d=document.createElement('span');d.className='dust';d.style.left=Math.random()*100+'%';d.style.animationDuration=(12+Math.random()*14)+'s';d.style.animationDelay=(-Math.random()*20)+'s';d.style.opacity=.3+Math.random()*.6;d.style.zIndex=1;dz.appendChild(d)}
+
+// header
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('show');
+document.querySelectorAll('.has-drop>a').forEach(a=>a.addEventListener('click',e=>{if(innerWidth<=980){e.preventDefault();a.parentElement.classList.toggle('show')}}));
+menu.querySelectorAll('.drop a,.menu>li:not(.has-drop)>a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('show')));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Fabric studio
+const fab={
+  linen:{name:'لينن',note:'<b>لينن:</b> ملمس طبيعي وفخم، يمرر ضوء ناعم ويعطي إحساس هادي. مثالي للصالات والمجالس.',op:.9,tex:'repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 5px),',dim:.08},
+  black:{name:'بلاك آوت',note:'<b>بلاك آوت:</b> يحجب الضوء والحرارة بالكامل. الاختيار الأول لغرف النوم.',op:1,tex:'',dim:.55},
+  chiffon:{name:'شيفون',note:'<b>شيفون:</b> شفاف وخفيف، يحافظ على الخصوصية بالنهار ويخلي الضوء يدخل. أحلى شي مع طبقة بلاك آوت.',op:.45,tex:'',dim:0},
+  velvet:{name:'مخمل',note:'<b>مخمل:</b> لمعة فخمة وثقل يعطي طيّات عميقة. للمجالس والفلل الراقية.',op:1,tex:'linear-gradient(90deg,rgba(255,255,255,.12),transparent 40%,rgba(255,255,255,.1)),',dim:.35}
+};
+let cur={f:'linen',c:'#EADCC4',s:'open'};
+const shade=(hex,p)=>{let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(v*(1+p))));return`rgb(${f(r)},${f(g)},${f(b)})`};
+function paint(){
+  const F=fab[cur.f],c=cur.c;
+  const bg=`${F.tex}repeating-linear-gradient(90deg,${shade(c,-.12)} 0 14px,${shade(c,.12)} 14px 26px,${shade(c,-.22)} 26px 40px)`;
+  ['pcA','pcB'].forEach(id=>{const el=document.getElementById(id);el.style.background=bg;el.style.opacity=F.op;el.style.width=cur.s==='open'?'26%':'45%'});
+  document.getElementById('plight').style.background=`rgba(30,22,15,${cur.s==='closed'?F.dim:0})`;
+  document.getElementById('fnote').innerHTML=F.note;
+}
+const pick=(wrap,attr,key)=>document.getElementById(wrap).addEventListener('click',e=>{const t=e.target.closest(`[data-${attr}]`);if(!t)return;document.querySelectorAll(`#${wrap} [data-${attr}]`).forEach(x=>x.classList.remove('on'));t.classList.add('on');cur[key]=t.dataset[attr];paint()});
+pick('fabrics','f','f');pick('colors','c','c');pick('state','s','s');
+paint();
+document.getElementById('toCalc').addEventListener('click',()=>{cType.value=cur.f==='black'?'black':(cur.f==='chiffon'?'double':'wave');calc()});
+
+// Calculator (placeholder rates per m²)
+const rates={wave:60,double:80,black:65,roll:70,zebra:90,motor:180};
+const names={wave:'ستائر ويفي',double:'ويفي طبقتين',black:'بلاك آوت',roll:'رول',zebra:'زيبرا',motor:'كهربائية'};
+const cType=document.getElementById('cType'),cW=document.getElementById('cW'),cH=document.getElementById('cH');
+let qty=1;
+function calc(){
+  const w=+cW.value,h=+cH.value,area=w*h*qty,r=rates[cType.value],tot=Math.round(area*r);
+  oW.textContent=w+' م';oH.textContent=h+' م';
+  lArea.textContent=area.toFixed(2)+' م²';lRate.textContent=r+' ريال';
+  const el=document.getElementById('total');const start=+el.dataset.v||0;el.dataset.v=tot;
+  const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/500);el.textContent=Math.round(start+(tot-start)*k).toLocaleString('ar-SA');if(k<1)requestAnimationFrame(step)})(t0);
+  const msg=`السلام عليكم، أبغى ${names[cType.value]}\nالعرض: ${w} م × الارتفاع: ${h} م\nعدد الشبابيك: ${qty}\nالسعر التقريبي من الموقع: ${tot} ريال\nأبغى أحجز معاينة وقياس مجاني`;
+  const b=document.getElementById('calcWa');b.href=wa(msg);b.target='_blank';
+}
+[cType,cW,cH].forEach(x=>x.addEventListener('input',calc));
+document.getElementById('cQty').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#cQty button').forEach(x=>x.classList.remove('on'));b.classList.add('on');qty=+b.dataset.q;calc()});
+document.querySelectorAll('.type-card').forEach(c=>c.addEventListener('click',()=>{cType.value=c.dataset.type;calc()}));
+calc();
+
+// Gallery clicks
+document.querySelectorAll('.g').forEach(g=>g.addEventListener('click',()=>document.querySelector(g.dataset.go).scrollIntoView({behavior:'smooth',block:'center'})));
+
+// FAQ
+document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+</script>
+</body>
+</html>
