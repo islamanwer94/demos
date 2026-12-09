@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الضحى للنقليات | Al Duha Transport — من الإمارات إلى مصر</title>
+<meta name="claude:search" content="Bilingual Arabic and English website demo for a UAE to Egypt moving and shipping company. Visitors browse real packing photos, services and a four-step process, estimate shipment volume with a calculator and send the request on WhatsApp. Deep emerald and gold design with an animated route map hero.">
+<meta name="description" content="شحن عفش وأجهزة من الإمارات إلى مصر، من الباب للباب، بتغليف احترافي ومتابعة لحد التسليم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--em:#0B3D2E;--em2:#1E6B4A;--em3:#2F8A5F;--gold:#C9A86A;--gold2:#E3CB98;--navy:#0E1B2C;--ivory:#F5F0E6;--ivory2:#EDE5D4;--ink:#141414;--mut:#5C6660;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,.disp{font-family:'Alexandria',sans-serif;line-height:1.25;font-weight:600}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.06em;color:var(--em2);font-weight:600}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:var(--gold)}
+.sec{padding:110px 0}
+.sec h2{font-size:clamp(28px,4vw,46px);margin:14px 0 16px}
+.lead{color:var(--mut);font-size:17px;max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;border:0;transition:transform .25s,box-shadow .25s,background .25s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);box-shadow:0 10px 30px -10px rgba(201,168,106,.7)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.btn-em{background:var(--em);color:#fff}
+.btn-em:hover{background:var(--em2)}
+svg.i{width:20px;height:20px;flex:none}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding:18px 0}
+header.solid{background:rgba(11,61,46,.92);backdrop-filter:blur(14px);box-shadow:0 10px 30px -15px rgba(0,0,0,.5);padding:10px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand .chip{background:var(--ivory);border-radius:14px;padding:5px 8px;display:grid;place-items:center}
+.brand .chip img{height:38px;width:auto}
+.brand b{font-family:Alexandria;font-size:17px;display:block;line-height:1.2}
+.brand small{font-size:11px;color:var(--gold2);letter-spacing:.08em}
+.menu{display:flex;align-items:center;gap:6px}
+.menu>a,.menu>.dd>button{color:#e9efe9;padding:10px 14px;border-radius:999px;font-size:14.5px;background:none;border:0;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s}
+.menu>a:hover,.menu>.dd>button:hover{background:rgba(255,255,255,.08)}
+.dd{position:relative}
+.dd-panel{position:absolute;top:calc(100% + 10px);inset-inline-start:0;width:340px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
+.dd:hover .dd-panel,.dd:focus-within .dd-panel{opacity:1;visibility:visible;transform:none}
+.dd-panel a{display:flex;gap:12px;padding:12px;border-radius:12px;align-items:flex-start;transition:background .2s}
+.dd-panel a:hover{background:var(--ivory)}
+.dd-panel .ic{width:38px;height:38px;border-radius:10px;background:var(--em);color:var(--gold2);display:grid;place-items:center;flex:none}
+.dd-panel b{font-size:14.5px;display:block;color:var(--ink)}
+.dd-panel span{font-size:12.5px;color:var(--mut);line-height:1.5}
+.actions{display:flex;gap:10px;align-items:center}
+.lang{color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-size:13px;background:none;cursor:pointer;font-family:Alexandria}
+.lang:hover{border-color:var(--gold)}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100vh;background:radial-gradient(120% 90% at 85% 10%,#14523d 0%,var(--em) 40%,var(--navy) 100%);color:#fff;overflow:hidden;display:flex;align-items:center;padding:130px 0 90px}
+.hero canvas,.hero .map{position:absolute;inset:0;width:100%;height:100%}
+.hero .map{opacity:.95}
+.glow{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 14s ease-in-out infinite}
+.g1{background:var(--em3);top:-160px;inset-inline-end:-120px}
+.g2{background:var(--gold);bottom:-280px;inset-inline-start:-160px;opacity:.18;animation-delay:-6s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,72px);font-weight:700;margin:18px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:18px;color:#cfdcd4;max-width:560px}
+.hero .eyebrow{color:var(--gold2)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.stats{display:flex;gap:34px;margin-top:48px;flex-wrap:wrap}
+.stats div b{font-family:Alexandria;font-size:32px;color:#fff;display:block;line-height:1}
+.stats div span{font-size:13px;color:#a9bdb2}
+.ticket{position:relative;background:rgba(245,240,230,.07);border:1px solid rgba(227,203,152,.25);border-radius:26px;padding:26px;backdrop-filter:blur(14px)}
+.ticket .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a9bdb2;letter-spacing:.08em}
+.ticket .live{display:flex;align-items:center;gap:8px;color:var(--gold2)}
+.ticket .live i{width:8px;height:8px;border-radius:50%;background:#5ee39a;box-shadow:0 0 0 0 #5ee39a;animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.route{display:flex;justify-content:space-between;align-items:center;margin:24px 0 8px}
+.route .city b{font-family:Alexandria;font-size:30px;display:block}
+.route .city span{font-size:12px;color:#a9bdb2}
+.route .line{flex:1;margin:0 18px;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px);position:relative;opacity:.8}
+.route .line::after{content:"";position:absolute;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--gold2);box-shadow:0 0 18px var(--gold);animation:travel 4s ease-in-out infinite}
+@keyframes travel{0%{inset-inline-start:0}100%{inset-inline-start:calc(100% - 14px)}}
+.steps-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.steps-mini div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 8px;text-align:center;font-size:12px;color:#cfdcd4;transition:.4s}
+.steps-mini div.on{background:var(--gold);color:var(--navy);font-weight:600}
+.ticket .photo{margin-top:20px;border-radius:16px;overflow:hidden;height:150px;position:relative}
+.ticket .photo img{width:100%;height:100%;object-fit:cover}
+.ticket .photo span{position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(14,27,44,.75);padding:5px 12px;border-radius:999px;font-size:12px}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#a9bdb2;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint i{width:22px;height:36px;border:1.5px solid #a9bdb2;border-radius:12px;position:relative}
+.scroll-hint i::after{content:"";position:absolute;width:3px;height:7px;background:var(--gold);border-radius:2px;left:50%;top:6px;transform:translateX(-50%);animation:sc 1.8s infinite}
+@keyframes sc{60%{top:18px;opacity:0}}
+
+/* proof */
+.proof{background:var(--ivory)}
+.proof-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+.mosaic a{position:relative;border-radius:var(--r);overflow:hidden;cursor:zoom-in}
+.mosaic a.big{grid-row:span 2;grid-column:span 2}
+.mosaic a.tall{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.mosaic a:hover img{transform:scale(1.06)}
+.mosaic a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(11,61,46,.85))}
+.mosaic .cap{position:absolute;z-index:2;bottom:16px;inset-inline:16px;color:#fff;font-size:14px}
+.mosaic .cap b{font-family:Alexandria;display:block;font-size:16px}
+.label-note{display:flex;gap:16px;align-items:center;background:#fff;border-radius:var(--r);padding:20px 24px;margin-top:22px;border:1px solid var(--ivory2)}
+.label-note .ic{width:48px;height:48px;border-radius:14px;background:var(--em);color:var(--gold2);display:grid;place-items:center;flex:none}
+
+/* services */
+.services{background:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.svc{position:relative;border:1px solid var(--ivory2);border-radius:22px;padding:30px;background:var(--ivory);overflow:hidden;cursor:pointer;transition:transform .35s,box-shadow .35s,background .35s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(11,61,46,.45);background:#fff}
+.svc .ic{width:58px;height:58px;border-radius:16px;background:var(--em);color:var(--gold2);display:grid;place-items:center;margin-bottom:22px;transition:transform .4s}
+.svc:hover .ic{transform:rotate(-8deg) scale(1.06)}
+.svc .ic svg{width:28px;height:28px}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{color:var(--mut);font-size:14.5px;flex:1}
+.svc .go{margin-top:18px;font-weight:600;color:var(--em2);display:flex;gap:8px;align-items:center;font-size:14px}
+.svc .num{position:absolute;top:18px;inset-inline-end:22px;font-family:Alexandria;font-size:44px;color:var(--ivory2);font-weight:700}
+.svc.feat{background:var(--em);color:#fff;border-color:var(--em)}
+.svc.feat p{color:#cfdcd4}.svc.feat .num{color:rgba(255,255,255,.08)}.svc.feat .ic{background:var(--gold);color:var(--em)}.svc.feat .go{color:var(--gold2)}
+.svc.feat:hover{background:var(--em2)}
+
+/* process */
+.process{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.process .lead{color:#a9bdb2}
+.process .eyebrow{color:var(--gold2)}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:70px}
+.track .rail{position:absolute;top:34px;inset-inline:12%;height:2px;background:rgba(255,255,255,.1)}
+.track .rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
+[dir=rtl] .track .rail i{margin-inline-start:0}
+.stp{position:relative;text-align:center;opacity:.35;transform:translateY(20px);transition:.7s}
+.stp.on{opacity:1;transform:none}
+.stp .dot{width:68px;height:68px;border-radius:50%;margin:0 auto 22px;background:var(--em);border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold2);position:relative;z-index:2}
+.stp .dot svg{width:28px;height:28px}
+.stp small{color:var(--gold);font-family:Alexandria;font-size:13px}
+.stp h4{font-size:19px;margin:6px 0}
+.stp p{color:#a9bdb2;font-size:14px}
+
+/* estimator */
+.est{background:var(--ivory)}
+.est-box{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(11,61,46,.5);margin-top:46px}
+.est-form{padding:40px}
+.fld{margin-bottom:24px}
+.fld>label{display:block;font-weight:600;font-size:14px;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{border:1.5px solid var(--ivory2);background:var(--ivory);padding:10px 16px;border-radius:999px;font-family:inherit;font-size:14px;cursor:pointer;transition:.2s;color:var(--ink)}
+.pills button:hover{border-color:var(--em2)}
+.pills button.act{background:var(--em);color:#fff;border-color:var(--em)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select{width:100%;padding:13px 14px;border:1.5px solid var(--ivory2);border-radius:14px;font-family:inherit;font-size:14.5px;background:var(--ivory);color:var(--ink);cursor:pointer}
+select:focus{outline:2px solid var(--gold);border-color:transparent}
+.est-out{background:linear-gradient(160deg,var(--em),var(--navy));color:#fff;padding:40px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.est-out::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--gold);filter:blur(100px);opacity:.18;top:-80px;inset-inline-end:-80px}
+.est-out small{color:var(--gold2);letter-spacing:.08em;font-size:12px}
+.cbm{font-family:Alexandria;font-size:64px;font-weight:700;line-height:1;margin:14px 0 4px}
+.cbm span{font-size:20px;color:var(--gold2)}
+.est-list{list-style:none;margin:24px 0;display:grid;gap:12px;flex:1}
+.est-list li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(255,255,255,.15);padding-bottom:10px;font-size:14.5px}
+.est-list li span{color:#a9bdb2}
+.est-note{font-size:12.5px;color:#a9bdb2;margin-bottom:18px}
+
+/* coverage */
+.cov{background:#fff}
+.cov-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:40px}
+.cov-col h4{font-size:15px;color:var(--mut);margin-bottom:14px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:9px 16px;border-radius:999px;background:var(--ivory);font-size:14px;border:1px solid var(--ivory2);transition:.2s;cursor:default}
+.chips span:hover{background:var(--em);color:#fff}
+.chips.eg span:hover{background:var(--gold);color:var(--navy)}
+.cov-visual{position:relative;background:var(--ivory);border-radius:28px;aspect-ratio:1.15;overflow:hidden}
+.cov-visual svg{width:100%;height:100%}
+
+/* promise */
+.promise{background:var(--em);color:#fff;position:relative;overflow:hidden}
+.promise-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.promise .eyebrow{color:var(--gold2)}
+.promise .lead{color:#cfdcd4}
+.feat-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.feat-list div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px;transition:.3s}
+.feat-list div:hover{background:rgba(255,255,255,.1);border-color:var(--gold)}
+.feat-list b{display:block;font-family:Alexandria;margin-bottom:4px}
+.feat-list span{font-size:13.5px;color:#cfdcd4}
+.stack{position:relative;height:520px}
+.stack img{position:absolute;border-radius:22px;object-fit:cover;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transition:transform .6s}
+.stack img:nth-child(1){width:62%;height:78%;top:0;inset-inline-end:0}
+.stack img:nth-child(2){width:50%;height:58%;bottom:0;inset-inline-start:0;border:6px solid var(--em)}
+.stack:hover img:nth-child(1){transform:translateY(-8px) rotate(1deg)}
+.stack:hover img:nth-child(2){transform:translateY(8px) rotate(-1deg)}
+.stack .badge{position:absolute;bottom:40px;inset-inline-end:20px;background:var(--gold);color:var(--navy);padding:16px 20px;border-radius:18px;font-family:Alexandria;font-weight:600;z-index:2}
+.stack .badge b{font-size:30px;display:block;line-height:1}
+
+/* faq */
+.faq{background:var(--ivory)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;margin-top:20px}
+details{background:#fff;border-radius:18px;margin-bottom:12px;border:1px solid var(--ivory2);transition:.3s}
+details[open]{border-color:var(--gold)}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--em2);transition:transform .3s;font-weight:400}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 22px;color:var(--mut)}
+
+/* cta */
+.final{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(30px,4.5vw,54px)}
+.final .lead{margin:0 auto;color:#a9bdb2}
+.final .cta-row{justify-content:center}
+footer{background:#0a1420;color:#a9bdb2;padding:50px 0 30px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.foot a:hover{color:var(--gold2)}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.credit{text-align:center;margin-top:30px;font-size:12px;color:#5f6f7c}
+
+/* floating */
+.wa-float{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.6);transition:transform .3s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,20,32,.92);display:none;place-items:center;padding:30px;cursor:zoom-out}
+.lightbox.on{display:grid}
+.lightbox img{max-height:88vh;border-radius:16px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media(max-width:980px){
+.menu{display:none}.burger{display:block}
+.menu.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:4%;background:var(--em);border-radius:18px;padding:12px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+.menu.open .dd-panel{position:static;opacity:1;visibility:visible;transform:none;width:auto;margin-top:6px}
+.hero-grid,.est-box,.cov-grid,.promise-grid,.faq-grid{grid-template-columns:1fr}
+.svc-grid{grid-template-columns:1fr 1fr}
+.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+.track{grid-template-columns:1fr 1fr;row-gap:40px}.track .rail{display:none}
+.stack{height:420px}
+.actions .btn{display:none}
+}
+@media(max-width:600px){
+.sec{padding:80px 0}
+.svc-grid,.feat-list{grid-template-columns:1fr}
+.row2{grid-template-columns:1fr}
+.est-form,.est-out{padding:26px}
+.stats{gap:22px}
+.mosaic a.big{grid-column:span 2}
+.brand div{display:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+ <div class="wrap nav">
+  <a href="#top" class="brand"><span class="chip"><img src="img/mark.png" alt="Al Duha"></span><div><b data-t="brand">الضحى للنقليات</b><small>AL DUHA TRANSPORT</small></div></a>
+  <nav class="menu" id="menu">
+   <div class="dd">
+    <button aria-haspopup="true"><span data-t="nServices">خدماتنا</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="dd-panel">
+     <a href="#services" data-svc="furniture"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6M2 18h20M6 9V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg></span><div><b data-t="s1">شحن العفش المنزلي</b><span data-t="s1d">شقق وفلل كاملة، فك وتغليف وتركيب</span></div></a>
+     <a href="#services" data-svc="appliances"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14M9 5.5h1"/></svg></span><div><b data-t="s2">الأجهزة الكهربائية</b><span data-t="s2d">ثلاجات، غسالات، شاشات بتغليف خاص</span></div></a>
+     <a href="#services" data-svc="sea"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M4 16l-1-5h18l-2 5M7 11V7h10v4M12 7V3"/></svg></span><div><b data-t="s3">شحن بري وبحري</b><span data-t="s3d">للكبير والصغير بمواعيد واضحة</span></div></a>
+     <a href="#services" data-svc="storage"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10"/></svg></span><div><b data-t="s4">التخزين الآمن</b><span data-t="s4d">يومي، أسبوعي أو شهري</span></div></a>
+    </div>
+   </div>
+   <a href="#work" data-t="nWork">أعمالنا</a>
+   <a href="#process" data-t="nProcess">إزاي بنشتغل</a>
+   <a href="#estimate" data-t="nEst">احسب شحنتك</a>
+   <a href="#coverage" data-t="nCov">التغطية</a>
+   <a href="#faq" data-t="nFaq">أسئلة شائعة</a>
+  </nav>
+  <div class="actions">
+   <button class="lang" id="langBtn">EN</button>
+   <a class="btn btn-gold wa" href="#" data-msg="hello"><span data-t="ctaTop">احجز شحنتك</span></a>
+   <button class="burger" id="burger" aria-label="menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="glow g1"></div><div class="glow g2"></div>
+ <svg class="map" id="map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+ <div class="wrap hero-grid">
+  <div>
+   <span class="eyebrow reveal" data-t="hEyebrow">من الإمارات إلى مصر · من الباب للباب</span>
+   <h1 class="reveal" data-t-html="hTitle">بيتك كله<br>يوصل <em>مصر</em> قبلك</h1>
+   <p class="sub reveal" data-t="hSub">بنستلم عفشك وأجهزتك من أي إمارة، نغلّفها باحتراف ونكتب على كل كرتونة اسم أوضتها، ونسلّمها لحد باب بيتك في أي محافظة.</p>
+   <div class="cta-row reveal">
+    <a class="btn btn-gold" href="#estimate"><span data-t="hCta1">احسب حجم شحنتك</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6 6-6-6 6-6"/></svg></a>
+    <a class="btn btn-ghost wa" href="#" data-msg="survey"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span data-t="hCta2">معاينة مجانية بالفيديو</span></a>
+   </div>
+   <div class="stats reveal">
+    <div><b data-count="24">0</b><span data-t="st1">سنة خبرة</span></div>
+    <div><b data-count="7">0</b><span data-t="st2">إمارات بنستلم منها</span></div>
+    <div><b data-count="27">0</b><span data-t="st3">محافظة بنوصل لها</span></div>
+   </div>
+  </div>
+  <div class="ticket reveal">
+   <div class="top"><span data-t="tkLabel">شحنة رقم DT-2612</span><span class="live"><i></i><span data-t="tkLive">في الطريق</span></span></div>
+   <div class="route">
+    <div class="city"><b>DXB</b><span data-t="dubai">دبي</span></div>
+    <div class="line"></div>
+    <div class="city" style="text-align:end"><b>CAI</b><span data-t="cairo">القاهرة</span></div>
+   </div>
+   <div class="steps-mini" id="miniSteps">
+    <div data-t="m1">استلام</div><div data-t="m2">تغليف</div><div data-t="m3">شحن</div><div data-t="m4">تسليم</div>
+   </div>
+   <div class="photo"><img src="img/villa-hall.jpg" alt=""><span data-t="tkPhoto">صورة حقيقية من آخر نقلة · فيلا في دبي</span></div>
+  </div>
+ </div>
+ <div class="scroll-hint"><i></i></div>
+</section>
+
+<section class="sec proof" id="work">
+ <div class="wrap">
+  <div class="proof-head">
+   <div><span class="eyebrow reveal" data-t="pEyebrow">شغلنا الحقيقي</span><h2 class="reveal" data-t="pTitle">صور من شغلنا، مش من النت</h2><p class="lead reveal" data-t="pLead">دي صور من نقلات عملناها فعلًا. شوف التغليف بنفسك قبل ما تقرر.</p></div>
+   <a class="btn btn-em wa reveal" href="#" data-msg="photos"><span data-t="pCta">عايز تشوف أكتر؟ كلمنا</span></a>
+  </div>
+  <div class="mosaic">
+   <a class="big reveal" href="img/villa-labels.jpg"><img src="img/villa-labels.jpg" alt="" loading="lazy"><div class="cap"><b data-t="c1">فيلا كاملة جاهزة للشحن</b><span data-t="c1d">كل قطعة متغلفة ومتسجّل عليها مكانها</span></div></a>
+   <a class="tall reveal" href="img/villa-out.jpg"><img src="img/villa-out.jpg" alt="" loading="lazy"><div class="cap"><b data-t="c2">من الباب للعربية</b></div></a>
+   <a class="reveal" href="img/boxes.jpg"><img src="img/boxes.jpg" alt="" loading="lazy"><div class="cap"><b data-t="c3">كراتين الضحى</b></div></a>
+   <a class="reveal" href="img/majlis.jpg"><img src="img/majlis.jpg" alt="" loading="lazy"><div class="cap"><b data-t="c4">مجالس وكنب</b></div></a>
+   <a class="reveal" href="img/warehouse.jpg"><img src="img/warehouse.jpg" alt="" loading="lazy"><div class="cap"><b data-t="c5">جاهزة لمصر</b></div></a>
+   <a class="reveal" href="img/corridor.jpg"><img src="img/corridor.jpg" alt="" loading="lazy"><div class="cap"><b data-t="c6">شقق وأبراج</b></div></a>
+   <a class="big reveal" href="img/living.jpg"><img src="img/living.jpg" alt="" loading="lazy"><div class="cap"><b data-t="c7">أثاث فاخر بعناية فاخرة</b><span data-t="c7d">سجاد ملفوف، تحف ومرايات بحماية مضاعفة</span></div></a>
+  </div>
+  <div class="label-note reveal"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><b data-t="lnT">كل كرتونة عليها اسم أوضتها ورقمها</b><div style="color:var(--mut);font-size:14.5px" data-t="lnD">"غرفة النوم ١"، "مطبخ: زجاج هش"... فلما توصل مصر، كل حاجة تدخل مكانها على طول من غير ما تفتح كرتونة واحدة غلط.</div></div></div>
+ </div>
+</section>
+
+<section class="sec services" id="services">
+ <div class="wrap">
+  <span class="eyebrow reveal" data-t="svEyebrow">خدماتنا</span>
+  <h2 class="reveal" data-t="svTitle">كل اللي محتاجه عشان تنقل حياتك لمصر</h2>
+  <p class="lead reveal" data-t="svLead">اختار الخدمة وإحنا نجهزلك الحسبة في ثواني.</p>
+  <div class="svc-grid">
+   <div class="svc feat reveal" data-svc="furniture"><span class="num">01</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6M2 18h20M6 9V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg></span><h3 data-t="s1">شحن العفش المنزلي</h3><p data-t="s1p">شقة أو فيلا كاملة. فك، تغليف، شحن، وتركيب في بيتك الجديد.</p><span class="go"><span data-t="calc">احسب الحجم</span> ←</span></div>
+   <div class="svc reveal" data-svc="appliances"><span class="num">02</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 9h14M9 5.5h1"/></svg></span><h3 data-t="s2">الأجهزة الكهربائية</h3><p data-t="s2p">ثلاجات، غسالات، شاشات وأجهزة مطبخ بتغليف مخصص لكل جهاز.</p><span class="go"><span data-t="calc">احسب الحجم</span> ←</span></div>
+   <div class="svc reveal" data-svc="boxes"><span class="num">03</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8 12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8"/></svg></span><h3 data-t="s5">كراتين وشحنات صغيرة</h3><p data-t="s5p">هدايا وحاجات شخصية لأهلك في مصر، من كرتونة واحدة وانت طالع.</p><span class="go"><span data-t="calc">احسب الحجم</span> ←</span></div>
+   <div class="svc reveal" data-svc="sea"><span class="num">04</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M4 16l-1-5h18l-2 5M7 11V7h10v4M12 7V3"/></svg></span><h3 data-t="s3">شحن بري وبحري</h3><p data-t="s3p">اختار الطريقة اللي تناسب ميعادك وميزانيتك، وإحنا ننسق الباقي.</p><span class="go"><span data-t="calc">احسب الحجم</span> ←</span></div>
+   <div class="svc reveal" data-svc="storage"><span class="num">05</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10"/></svg></span><h3 data-t="s4">التخزين الآمن</h3><p data-t="s4p">مخازن مأمّنة لو محتاج تستنى قبل الشحن أو بعد الوصول.</p><span class="go"><span data-t="ask">اسأل عن التخزين</span> ←</span></div>
+   <div class="svc reveal" data-svc="business"><span class="num">06</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M10 21v-4h4v4"/></svg></span><h3 data-t="s6">شحنات تجارية</h3><p data-t="s6p">بضائع ومعدات للشركات والمحلات بمواعيد ثابتة وتنظيم دقيق.</p><span class="go"><span data-t="quote">اطلب عرض سعر</span> ←</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec process" id="process">
+ <div class="wrap">
+  <span class="eyebrow reveal" data-t="prEyebrow">إزاي بنشتغل</span>
+  <h2 class="reveal" data-t="prTitle">من لحظة الاستلام لحد التسليم</h2>
+  <p class="lead reveal" data-t="prLead">4 خطوات واضحة، ومعاك على الواتساب في كل خطوة.</p>
+  <div class="track" id="track">
+   <div class="rail"><i id="railFill"></i></div>
+   <div class="stp"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div><small>01</small><h4 data-t="p1">معاينة وعرض سعر</h4><p data-t="p1d">معاينة في البيت أو بالفيديو على الواتساب، وسعر واضح من غير مفاجآت.</p></div>
+   <div class="stp"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8 12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8"/></svg></div><small>02</small><h4 data-t="p2">فك وتغليف احترافي</h4><p data-t="p2d">فريقنا بيفك ويغلّف بالفقاعات والكرتون، وكل قطعة عليها اسم أوضتها.</p></div>
+   <div class="stp"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><small>03</small><h4 data-t="p3">شحن ومتابعة</h4><p data-t="p3d">بري أو بحري، وبنبعتلك تحديثات لحد ما الشحنة تدخل مصر.</p></div>
+   <div class="stp"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></div><small>04</small><h4 data-t="p4">تسليم وتركيب</h4><p data-t="p4d">نوصّل لباب بيتك في أي محافظة، ونركّب ونرتب كل حاجة مكانها.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec est" id="estimate">
+ <div class="wrap">
+  <span class="eyebrow reveal" data-t="eEyebrow">حاسبة الشحنة</span>
+  <h2 class="reveal" data-t="eTitle">اعرف حجم شحنتك في 30 ثانية</h2>
+  <p class="lead reveal" data-t="eLead">اختار التفاصيل، وابعت الطلب جاهز على الواتساب عشان ترجعلك التسعيرة بسرعة.</p>
+  <div class="est-box reveal">
+   <div class="est-form">
+    <div class="fld"><label data-t="fType">نوع الشحنة</label><div class="pills" id="pType">
+     <button data-v="furniture" class="act" data-t="tFurn">عفش منزلي</button><button data-v="appliances" data-t="tApp">أجهزة فقط</button><button data-v="boxes" data-t="tBox">كراتين</button><button data-v="business" data-t="tBiz">تجاري</button>
+    </div></div>
+    <div class="fld" id="sizeFld"><label data-t="fSize">حجم البيت</label><div class="pills" id="pSize">
+     <button data-v="10" data-t="z1">استوديو</button><button data-v="16" data-t="z2">غرفة وصالة</button><button data-v="26" class="act" data-t="z3">غرفتين</button><button data-v="36" data-t="z4">3 غرف</button><button data-v="55" data-t="z5">فيلا</button>
+    </div></div>
+    <div class="row2">
+     <div class="fld"><label data-t="fFrom">الاستلام من</label><select id="sFrom"></select></div>
+     <div class="fld"><label data-t="fTo">التسليم في</label><select id="sTo"></select></div>
+    </div>
+    <div class="fld"><label data-t="fMode">طريقة الشحن</label><div class="pills" id="pMode">
+     <button data-v="land" class="act" data-t="mLand">بري</button><button data-v="sea" data-t="mSea">بحري</button><button data-v="any" data-t="mAny">اقترحولي الأنسب</button>
+    </div></div>
+    <div class="fld" style="margin:0"><label data-t="fExtra">خدمات إضافية</label><div class="pills" id="pExtra">
+     <button data-v="pack" class="act" data-t="x1">تغليف كامل</button><button data-v="assemble" class="act" data-t="x2">فك وتركيب</button><button data-v="store" data-t="x3">تخزين</button>
+    </div></div>
+   </div>
+   <div class="est-out">
+    <small data-t="oLabel">الحجم التقديري</small>
+    <div class="cbm"><b id="cbm">26</b> <span>m³</span></div>
+    <div style="color:#cfdcd4;font-size:14px" id="cbmHint"></div>
+    <ul class="est-list">
+     <li><span data-t="oRoute">المسار</span><b id="oRoute"></b></li>
+     <li><span data-t="oMode">الشحن</span><b id="oMode"></b></li>
+     <li><span data-t="oExtras">الإضافات</span><b id="oExtras"></b></li>
+    </ul>
+    <p class="est-note" data-t="oNote">الحجم ده تقدير مبدئي. السعر النهائي بيتحدد بعد المعاينة المجانية.</p>
+    <a class="btn btn-gold" id="sendEst" href="#" style="justify-content:center"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg><span data-t="oSend">ابعت الطلب على الواتساب</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec cov" id="coverage">
+ <div class="wrap">
+  <span class="eyebrow reveal" data-t="cvEyebrow">التغطية</span>
+  <h2 class="reveal" data-t="cvTitle">من أي إمارة، لأي محافظة</h2>
+  <div class="cov-grid">
+   <div class="reveal">
+    <div class="cov-col"><h4 data-t="cvFrom">بنستلم من</h4><div class="chips" id="chFrom"></div></div>
+    <div class="cov-col" style="margin-top:30px"><h4 data-t="cvTo">ونسلّم في</h4><div class="chips eg" id="chTo"></div></div>
+   </div>
+   <div class="cov-visual reveal">
+    <svg viewBox="0 0 500 430" aria-hidden="true">
+     <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#C9A86A"/><stop offset="1" stop-color="#1E6B4A"/></linearGradient></defs>
+     <g fill="#EDE5D4"><path d="M40 120 120 95 170 120 165 200 130 250 80 245 50 200Z"/><path d="M360 230 420 210 455 240 445 290 400 300 365 280Z"/></g>
+     <path id="arc" d="M410 255 Q 300 60 115 170" fill="none" stroke="url(#lg)" stroke-width="3" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="160" to="0" dur="3s" repeatCount="indefinite"/></path>
+     <circle r="8" fill="#C9A86A"><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#arc"/></animateMotion></circle>
+     <circle cx="410" cy="255" r="10" fill="#0B3D2E"/><circle cx="410" cy="255" r="22" fill="none" stroke="#0B3D2E" stroke-opacity=".3"><animate attributeName="r" values="10;28;10" dur="2.4s" repeatCount="indefinite"/></circle>
+     <circle cx="115" cy="170" r="10" fill="#C9A86A"/><circle cx="115" cy="170" r="22" fill="none" stroke="#C9A86A" stroke-opacity=".5"><animate attributeName="r" values="10;28;10" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+     <text x="410" y="330" text-anchor="middle" font-family="Alexandria" font-size="20" fill="#0B3D2E" id="mapUae">الإمارات</text>
+     <text x="105" y="290" text-anchor="middle" font-family="Alexandria" font-size="20" fill="#0B3D2E" id="mapEg">مصر</text>
+    </svg>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec promise">
+ <div class="wrap promise-grid">
+  <div class="stack reveal"><img src="img/villa-out.jpg" alt=""><img src="img/boxes.jpg" alt=""><div class="badge"><b>100%</b><span data-t="bdg">تغليف احترافي</span></div></div>
+  <div>
+   <span class="eyebrow reveal" data-t="prmEyebrow">وعد الضحى</span>
+   <h2 class="reveal" data-t="prmTitle">بنتعامل مع شحنتك كأنها أغلى حاجة عندك</h2>
+   <p class="lead reveal" data-t="prmLead">لأنها فعلًا كده. ذكريات بيتك وأجهزة اشتغلت عليها سنين، فبنشيلها بإيدينا مش بإيد حد تاني.</p>
+   <div class="feat-list">
+    <div class="reveal"><b data-t="f1">تغليف متعدد الطبقات</b><span data-t="f1d">فقاعات، كرتون مقوّى، وحماية خاصة للزجاج.</span></div>
+    <div class="reveal"><b data-t="f2">متابعة على الواتساب</b><span data-t="f2d">تحديثات وصور من أول الاستلام لحد التسليم.</span></div>
+    <div class="reveal"><b data-t="f3">فريق مصري</b><span data-t="f3d">فاهمين احتياجك، وبنتكلم لغتك.</span></div>
+    <div class="reveal"><b data-t="f4">سعر واضح</b><span data-t="f4d">بتعرف التكلفة قبل ما نبدأ، من غير رسوم مخفية.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec faq" id="faq">
+ <div class="wrap faq-grid">
+  <div><span class="eyebrow reveal" data-t="fqEyebrow">أسئلة شائعة</span><h2 class="reveal" data-t="fqTitle">قبل ما تسأل</h2><p class="lead reveal" data-t="fqLead">مش لاقي إجابتك؟ ابعتلنا على الواتساب ونرد عليك فورًا.</p><a class="btn btn-em wa reveal" href="#" data-msg="question" style="margin-top:24px"><span data-t="fqCta">اسألنا على الواتساب</span></a></div>
+  <div>
+   <details class="reveal" open><summary data-t="q1">الشحنة بتاخد قد إيه لحد ما توصل مصر؟</summary><p data-t="a1">المدة بتختلف حسب طريقة الشحن والمحافظة. بنحددلك الميعاد بالظبط مع عرض السعر، وبنتابع معاك لحد التسليم.</p></details>
+   <details class="reveal"><summary data-t="q2">مين بيخلص الإجراءات والجمارك؟</summary><p data-t="a2">إحنا بنتابع الإجراءات من الإمارات لحد مصر، وبنقولك من الأول على أي مستندات محتاجها.</p></details>
+   <details class="reveal"><summary data-t="q3">ينفع أشحن أجهزة بس من غير عفش؟</summary><p data-t="a3">أكيد. بنشحن جهاز واحد أو مجموعة أجهزة، وكل جهاز بياخد تغليف مخصص.</p></details>
+   <details class="reveal"><summary data-t="q4">إزاي بتحسبوا السعر؟</summary><p data-t="a4">السعر بيعتمد على الحجم، طريقة الشحن، ومكان الاستلام والتسليم. اعمل معاينة مجانية بالفيديو وتاخد سعر نهائي.</p></details>
+   <details class="reveal"><summary data-t="q5">لو محتاج أخزّن العفش فترة؟</summary><p data-t="a5">عندنا تخزين آمن يومي أو أسبوعي أو شهري، قبل الشحن أو بعده.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec final">
+ <div class="glow g1" style="opacity:.2"></div>
+ <div class="wrap" style="position:relative">
+  <span class="eyebrow reveal" style="color:var(--gold2)" data-t="fnEyebrow">جاهزين لشحنتك</span>
+  <h2 class="reveal" data-t="fnTitle">راجع مصر؟ سيب النقل علينا</h2>
+  <p class="lead reveal" data-t="fnLead">ابعتلنا صور أو فيديو للحاجات اللي عايز تشحنها، وخد عرض سعر النهارده.</p>
+  <div class="cta-row reveal"><a class="btn btn-gold wa" href="#" data-msg="hello"><span data-t="fnCta1">كلمنا على الواتساب</span></a><a class="btn btn-ghost" href="tel:+971555534742"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><span dir="ltr">055 553 4742</span></a></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <a href="#top" class="brand"><span class="chip"><img src="img/mark.png" alt=""></span><div><b data-t="brand" style="color:#fff">الضحى للنقليات</b><small>AL DUHA TRANSPORT</small></div></a>
+   <div class="foot-links"><a href="#services" data-t="nServices">خدماتنا</a><a href="#work" data-t="nWork">أعمالنا</a><a href="#estimate" data-t="nEst">احسب شحنتك</a><a href="#faq" data-t="nFaq">أسئلة شائعة</a></div>
+   <a href="tel:+971555534742" dir="ltr">+971 55 553 4742</a>
+  </div>
+  <p class="credit" data-t="credit">© الضحى للنقليات والشحن البري · تصميم مقترح من فريق واجهة</p>
+ </div>
+</footer>
+
+<a class="wa-float wa" href="#" data-msg="hello" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg></a>
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script>
+const WA='971555534742';
+const EM={ar:['دبي','أبوظبي','الشارقة','عجمان','العين','رأس الخيمة','الفجيرة','أم القيوين'],en:['Dubai','Abu Dhabi','Sharjah','Ajman','Al Ain','Ras Al Khaimah','Fujairah','Umm Al Quwain']};
+const GV={ar:['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','جنوب سيناء','شمال سيناء','الوادي الجديد'],en:['Cairo','Giza','Alexandria','Qalyubia','Sharqia','Dakahlia','Gharbia','Monufia','Beheira','Kafr El Sheikh','Damietta','Port Said','Ismailia','Suez','Fayoum','Beni Suef','Minya','Assiut','Sohag','Qena','Luxor','Aswan','Red Sea','Matrouh','South Sinai','North Sinai','New Valley']};
+const EN={brand:'Al Duha Transport',nServices:'Services',nWork:'Our work',nProcess:'How it works',nEst:'Estimate',nCov:'Coverage',nFaq:'FAQ',ctaTop:'Book a shipment',
+s1:'Household furniture',s1d:'Full apartments and villas, packed and reassembled',s2:'Home appliances',s2d:'Fridges, washers and TVs with custom packing',s3:'Land and sea freight',s3d:'Big or small, on clear schedules',s4:'Secure storage',s4d:'Daily, weekly or monthly',
+hEyebrow:'UAE to Egypt · door to door',hTitle:'Your whole home,<br>in <em>Egypt</em> before you',hSub:'We collect your furniture and appliances from any emirate, pack them professionally, label every box by room, and deliver to your door in any governorate.',hCta1:'Estimate your shipment',hCta2:'Free video survey',st1:'Years of experience',st2:'Emirates we collect from',st3:'Governorates we deliver to',
+tkLabel:'Shipment DT-2612',tkLive:'In transit',dubai:'Dubai',cairo:'Cairo',m1:'Pickup',m2:'Packing',m3:'Shipping',m4:'Delivery',tkPhoto:'Real photo from our latest move · Dubai villa',
+pEyebrow:'Real work',pTitle:'Photos of our work, not stock',pLead:'These are moves we actually did. See the packing for yourself before you decide.',pCta:'Want to see more? Talk to us',
+c1:'A full villa, ready to ship',c1d:'Every piece wrapped and labeled by room',c2:'From door to truck',c3:'Al Duha boxes',c4:'Sofas and majlis',c5:'Ready for Egypt',c6:'Apartments and towers',c7:'Fine furniture, finer care',c7d:'Rolled rugs, mirrors and decor with double protection',
+lnT:'Every box carries its room name and number',lnD:'"Bedroom 1", "Kitchen: fragile glass"... so when it lands in Egypt, everything goes straight to its place.',
+svEyebrow:'Services',svTitle:'Everything you need to move your life to Egypt',svLead:'Pick a service and we\'ll prepare the estimate in seconds.',s1p:'A full apartment or villa. Dismantling, packing, shipping and reassembly in your new home.',s2p:'Fridges, washers, TVs and kitchen appliances with packing made for each one.',s5:'Boxes and small parcels',s5p:'Gifts and personal items for family in Egypt, starting from a single box.',s3p:'Choose what suits your timing and budget, we coordinate the rest.',s4p:'Secure warehouses if you need to wait before shipping or after arrival.',s6:'Commercial cargo',s6p:'Goods and equipment for businesses on fixed schedules.',calc:'Estimate size',ask:'Ask about storage',quote:'Request a quote',
+prEyebrow:'How it works',prTitle:'From pickup to delivery',prLead:'Four clear steps, with us on WhatsApp the whole way.',p1:'Survey and quote',p1d:'At home or by video on WhatsApp, with a clear price and no surprises.',p2:'Professional packing',p2d:'Our team dismantles and wraps everything, and labels each piece by room.',p3:'Shipping and updates',p3d:'Land or sea, with updates until your shipment arrives in Egypt.',p4:'Delivery and setup',p4d:'To your door in any governorate, reassembled and in place.',
+eEyebrow:'Shipment calculator',eTitle:'Know your shipment size in 30 seconds',eLead:'Choose the details and send a ready request on WhatsApp for a fast quote.',fType:'Shipment type',tFurn:'Household',tApp:'Appliances only',tBox:'Boxes',tBiz:'Commercial',fSize:'Home size',z1:'Studio',z2:'1 bedroom',z3:'2 bedrooms',z4:'3 bedrooms',z5:'Villa',fFrom:'Pickup from',fTo:'Deliver to',fMode:'Shipping method',mLand:'Land',mSea:'Sea',mAny:'Suggest the best',fExtra:'Extra services',x1:'Full packing',x2:'Dismantle and assemble',x3:'Storage',
+oLabel:'Estimated volume',oRoute:'Route',oMode:'Method',oExtras:'Extras',oNote:'This is an initial estimate. The final price is set after the free survey.',oSend:'Send request on WhatsApp',
+cvEyebrow:'Coverage',cvTitle:'From any emirate, to any governorate',cvFrom:'We collect from',cvTo:'And deliver to',
+bdg:'Professional packing',prmEyebrow:'The Al Duha promise',prmTitle:'We treat your shipment like your most valuable thing',prmLead:'Because it is. The memories of your home and appliances you worked years for, carried by our own hands.',f1:'Multi-layer packing',f1d:'Bubble wrap, reinforced cartons and special glass protection.',f2:'Updates on WhatsApp',f2d:'Updates and photos from pickup to delivery.',f3:'An Egyptian team',f3d:'We understand what you need, in your language.',f4:'Clear pricing',f4d:'You know the cost before we start, no hidden fees.',
+fqEyebrow:'FAQ',fqTitle:'Before you ask',fqLead:'Can\'t find your answer? Message us on WhatsApp.',fqCta:'Ask us on WhatsApp',q1:'How long until my shipment reaches Egypt?',a1:'It depends on the method and governorate. We confirm the exact timeline with your quote and follow up until delivery.',q2:'Who handles the paperwork and customs?',a2:'We follow the procedures from the UAE to Egypt and tell you upfront about any documents you need.',q3:'Can I ship appliances without furniture?',a3:'Of course. One appliance or many, each with its own packing.',q4:'How do you price a shipment?',a4:'Price depends on volume, method, and pickup and delivery locations. Book a free video survey for a final price.',q5:'What if I need to store my furniture?',a5:'We offer secure daily, weekly or monthly storage, before or after shipping.',
+fnEyebrow:'Ready for your shipment',fnTitle:'Moving back to Egypt? Leave it to us',fnLead:'Send us photos or a video of what you want to ship and get a quote today.',fnCta1:'Chat on WhatsApp',credit:'© Al Duha Transport & Land Freight · Design proposal by Wajiha'};
+const AR={};document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.textContent);document.querySelectorAll('[data-t-html]').forEach(e=>AR[e.dataset.tHtml]=e.innerHTML);
+let L='ar';
+const T=k=>L==='en'?(EN[k]||AR[k]):AR[k];
+const MSG={hello:{ar:'السلام عليكم، عايز أستفسر عن شحن من الإمارات لمصر',en:'Hello, I want to ask about shipping from the UAE to Egypt'},survey:{ar:'السلام عليكم، عايز أحجز معاينة مجانية بالفيديو',en:'Hello, I want to book a free video survey'},photos:{ar:'السلام عليكم، عايز أشوف صور أكتر من شغلكم',en:'Hello, I would like to see more of your work'},question:{ar:'السلام عليكم، عندي سؤال عن الشحن',en:'Hello, I have a question about shipping'}};
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+function bindWA(){document.querySelectorAll('a.wa').forEach(a=>{a.href=wa(MSG[a.dataset.msg][L]);a.target='_blank';a.rel='noopener'})}
+function fillSel(){const f=document.getElementById('sFrom'),t=document.getElementById('sTo'),fi=f.selectedIndex,ti=t.selectedIndex;f.innerHTML=EM[L].map(x=>'<option>'+x+'</option>').join('');t.innerHTML=GV[L].map(x=>'<option>'+x+'</option>').join('');f.selectedIndex=fi<0?0:fi;t.selectedIndex=ti<0?0:ti;
+document.getElementById('chFrom').innerHTML=EM[L].map(x=>'<span>'+x+'</span>').join('');document.getElementById('chTo').innerHTML=GV[L].map(x=>'<span>'+x+'</span>').join('');
+document.getElementById('mapUae').textContent=L==='ar'?'الإمارات':'UAE';document.getElementById('mapEg').textContent=L==='ar'?'مصر':'Egypt'}
+function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));document.querySelectorAll('[data-t-html]').forEach(e=>e.innerHTML=T(e.dataset.tHtml));
+document.getElementById('langBtn').textContent=l==='ar'?'EN':'عربي';document.querySelectorAll('.go').forEach(g=>g.lastChild.textContent=l==='ar'?' ←':' →');
+fillSel();bindWA();calc()}
+document.getElementById('langBtn').onclick=()=>setLang(L==='ar'?'en':'ar');
+
+/* header + burger */
+const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
+document.getElementById('burger').onclick=()=>document.getElementById('menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+
+/* estimator */
+const st={type:'furniture',size:26,mode:'land',extra:new Set(['pack','assemble'])};
+const pick=(id,key,multi)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{if(multi){b.classList.toggle('act');st.extra.has(b.dataset.v)?st.extra.delete(b.dataset.v):st.extra.add(b.dataset.v)}else{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('act'));b.classList.add('act');st[key]=b.dataset.v}calc()});
+pick('pType','type');pick('pSize','size');pick('pMode','mode');pick('pExtra','extra',true);
+['sFrom','sTo'].forEach(i=>document.getElementById(i).onchange=calc);
+function vol(){const s=+st.size;return st.type==='furniture'?s:st.type==='appliances'?Math.max(3,Math.round(s*.3)):st.type==='boxes'?Math.max(1,Math.round(s*.08)):Math.round(s*1.4)}
+let shown=26;
+function calc(){const v=vol(),el=document.getElementById('cbm'),from=shown;shown=v;const t0=performance.now();(function a(n){const p=Math.min(1,(n-t0)/500);el.textContent=Math.round(from+(v-from)*p);if(p<1)requestAnimationFrame(a)})(t0);
+document.getElementById('sizeFld').querySelector('label').textContent=st.type==='furniture'?T('fSize'):(L==='ar'?'حجم الحاجة تقريبًا (مقارنة ببيت)':'Rough size (compared to a home)');
+const ctr=Math.round(v/33*100);document.getElementById('cbmHint').textContent=L==='ar'?('≈ '+Math.max(1,Math.round(v/1.2))+' كرتونة وقطعة · حوالي '+Math.min(ctr,100)+'% من كونتينر 20 قدم'):('≈ '+Math.max(1,Math.round(v/1.2))+' boxes and items · about '+Math.min(ctr,100)+'% of a 20ft container');
+const f=document.getElementById('sFrom').value,t=document.getElementById('sTo').value;document.getElementById('oRoute').textContent=f+' ← '+t;if(L==='en')document.getElementById('oRoute').textContent=f+' → '+t;
+const ml={land:T('mLand'),sea:T('mSea'),any:T('mAny')};document.getElementById('oMode').textContent=ml[st.mode];
+const xl={pack:T('x1'),assemble:T('x2'),store:T('x3')};const ex=[...st.extra].map(x=>xl[x]).join('، ')||(L==='ar'?'بدون':'None');document.getElementById('oExtras').textContent=L==='en'?ex.replace(/، /g,', '):ex;
+const tl={furniture:T('tFurn'),appliances:T('tApp'),boxes:T('tBox'),business:T('tBiz')};
+const msg=L==='ar'?`السلام عليكم، عايز عرض سعر:\n- نوع الشحنة: ${tl[st.type]}\n- الحجم التقديري: ${v} متر مكعب\n- من: ${f}\n- إلى: ${t}\n- الشحن: ${ml[st.mode]}\n- إضافات: ${ex}`:`Hello, I'd like a quote:\n- Type: ${tl[st.type]}\n- Estimated volume: ${v} m³\n- From: ${f}\n- To: ${t}\n- Method: ${ml[st.mode]}\n- Extras: ${ex}`;
+const s=document.getElementById('sendEst');s.href=wa(msg);s.target='_blank';s.rel='noopener'}
+
+/* service cards -> estimator preset */
+document.querySelectorAll('[data-svc]').forEach(c=>c.addEventListener('click',e=>{const v=c.dataset.svc;if(v==='storage'||v==='business'&&c.classList.contains('svc')&&false){}
+if(v==='storage'){e.preventDefault();open(wa(L==='ar'?'السلام عليكم، عايز أستفسر عن خدمة التخزين':'Hello, I want to ask about storage'),'_blank');return}
+e.preventDefault();const map={furniture:'furniture',appliances:'appliances',boxes:'boxes',business:'business',sea:'furniture'};document.querySelector('#pType [data-v="'+map[v]+'"]').click();if(v==='sea')document.querySelector('#pMode [data-v="sea"]').click();document.getElementById('estimate').scrollIntoView({behavior:'smooth'})}));
+
+/* lightbox */
+const lb=document.getElementById('lb');document.querySelectorAll('.mosaic a').forEach(a=>a.onclick=e=>{e.preventDefault();lb.querySelector('img').src=a.getAttribute('href');lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
+
+/* reveal + counters + process */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target)}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count,t0=performance.now()+400;(function a(t){const p=Math.max(0,Math.min(1,(t-t0)/1600));el.textContent=(n===24?'+':'')+Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(a)})(t0)});
+const tr=new IntersectionObserver(es=>{if(es[0].isIntersecting){document.getElementById('railFill').style.width='100%';document.querySelectorAll('.stp').forEach((s,i)=>setTimeout(()=>s.classList.add('on'),i*420));tr.disconnect()}},{threshold:.3});tr.observe(document.getElementById('track'));
+let ms=0;setInterval(()=>{const d=document.querySelectorAll('#miniSteps div');d.forEach((x,i)=>x.classList.toggle('on',i<=ms));ms=(ms+1)%4},1100);
+
+/* hero animated map: dotted globe-like grid + flowing routes */
+(function(){const svg=document.getElementById('map'),NS='http://www.w3.org/2000/svg';let h='';
+for(let y=60;y<900;y+=26)for(let x=20;x<1440;x+=26){const cx=x+(y/26%2)*13,d=Math.hypot(cx-1050,y-420),o=Math.max(0,.22-d/4200);if(o>.03)h+=`<circle cx="${cx}" cy="${y}" r="1.4" fill="#E3CB98" opacity="${o.toFixed(3)}"/>`}
+const routes=[['M1180 560 C 1000 300, 700 260, 420 420',4],['M1180 560 C 1060 700, 760 720, 520 520',6],['M1180 560 C 1200 340, 980 160, 640 220',5]];
+routes.forEach((r,i)=>{h+=`<path id="r${i}" d="${r[0]}" fill="none" stroke="#C9A86A" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 8"><animate attributeName="stroke-dashoffset" from="120" to="0" dur="${r[1]}s" repeatCount="indefinite"/></path><circle r="4" fill="#E3CB98"><animateMotion dur="${r[1]}s" repeatCount="indefinite" begin="${i}s"><mpath href="#r${i}"/></animateMotion></circle>`});
+h+=`<circle cx="1180" cy="560" r="6" fill="#E3CB98"/><circle cx="1180" cy="560" r="6" fill="none" stroke="#E3CB98"><animate attributeName="r" values="6;34" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.6s" repeatCount="indefinite"/></circle>`;
+svg.innerHTML=h})();
+
+setLang('ar');
+</script>
+</body>
+</html>
