@@ -5,7 +5,7 @@
 --r-sm:10px;--r-md:18px;--r-lg:28px;
 --shadow-1:0 8px 24px rgba(21,24,31,.06);--shadow-lift:0 30px 70px rgba(21,24,31,.16);
 --container:1180px;
---fd:'Reem Kufi','Rubik',sans-serif;--fb:'Rubik',sans-serif;--num:'Sora','Rubik',sans-serif;
+--fd:'IBM Plex Sans Arabic','Rubik',sans-serif;--fb:'Rubik',sans-serif;--num:'Sora','Rubik',sans-serif;
 }
 html[lang=en]{--fd:'Sora',sans-serif;--fb:'Inter',sans-serif}
 html[lang=ar] [lang=en],html[lang=en] [lang=ar]{display:none!important}
@@ -17,7 +17,7 @@ img{max-width:100%;display:block}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
 .wrap{max-width:var(--container);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--fd);line-height:1.15;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--fd);line-height:1.25;letter-spacing:0;font-weight:700}
 html[lang=en] h1,html[lang=en] h2{letter-spacing:-.03em}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--fb);color:var(--primary);letter-spacing:.02em;text-transform:uppercase}
 .eyebrow::before{content:"";width:3px;height:18px;background:var(--primary);border-radius:2px}
