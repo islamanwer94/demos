@@ -290,3 +290,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--tx);outline:3px solid
  table.cardy tfoot{display:block}table.cardy tfoot tr{display:flex;justify-content:space-between}
  .t input[type=number]{width:96px}
 }
+/* تفاصيل الأمر: رقم الأمر هو العنوان */
+.here:has(+.ph.wo-ph){display:none}
+.here+.ph.wo-ph h2,.ph.wo-ph h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:26px;letter-spacing:-.02em}
+.ph.wo-ph p{font-size:14px}

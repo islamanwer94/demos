@@ -80,7 +80,8 @@ woView=function(w){let h=_woView(w);const k=car(w.carid),ed=can('wo')&&w.st!=='d
  if(i>-1)h=h.slice(0,i)+insCard+h.slice(i);
  const mk2='<div class="grid g2"><div class="card"><h3>';const j=h.indexOf(mk2);if(j>-1)h=h.slice(0,j)+histCard+h.slice(j);
  h=h.replace(/<div class="note" style="margin-bottom:14px">[\s\S]*?قطع الغيار بتتخصم[\s\S]*?<\/div><\/div>/,'');
- if(can('cust')&&w.st!=='delivered')h=h.replace('<span class="sp"></span>',`<span class="sp"></span><button class="btn wa sm" data-act="woTrack">${ic('wa',15)}تحديث للعميل</button>`);
+ if(can('cust')&&w.st!=='delivered'){const q=h.lastIndexOf('<span class="sp"></span>');if(q>-1)h=h.slice(0,q)+`<span class="sp"></span><button class="btn wa sm" data-act="woTrack">${ic('wa',15)}تحديث للعميل</button>`+h.slice(q+24)}
+ h=h.replace('<div class="ph">','<div class="ph wo-ph">');
  return h};
 ACT.inSet=d=>{const w=curWo();if(!w||!need('wo'))return;const r=DB.insp[w.id]=DB.insp[w.id]||{items:{}};r.items[d.k]=r.items[d.k]===d.v?undefined:d.v;r.t=nowISO();r.by=who();save();render()};
 ACT.inAllOk=()=>{const w=curWo();if(!w||!need('wo'))return;const r=DB.insp[w.id]=DB.insp[w.id]||{items:{}};INSP.forEach(([x])=>{if(!r.items[x])r.items[x]='ok'});r.t=nowISO();r.by=who();save();render();toast('اتعلّم الباقي سليم','ok')};
