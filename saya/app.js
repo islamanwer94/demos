@@ -10,6 +10,7 @@ function setLang(l){
   $$('option[data-ar]').forEach(o=>o.textContent=o.dataset[l]);
   document.title=l==='ar'?'SAYA INDUSTRIAL | أنظمة تخزين الطاقة بالليثيوم والطاقة الشمسية في الرياض':'SAYA INDUSTRIAL | Lithium energy storage and solar in Riyadh';
   try{localStorage.setItem('saya-lang',l)}catch(e){}
+  $$('#diagram .node').forEach(g=>{if(g.id==='n-inv')return;const ic=g.querySelector('svg.ic'),ts=g.querySelectorAll('text');ic.setAttribute('x',l==='ar'?88:14);ts.forEach(t=>t.setAttribute('x',l==='ar'?80:52))});
   renderSite(curSite,false);renderProd(curProd,false);
 }
 $('#langBtn').addEventListener('click',()=>setLang(L==='ar'?'en':'ar'));
@@ -54,7 +55,7 @@ setInterval(()=>{lvl+=Math.random()*3.4-.8;if(lvl>97)lvl=58;$('#lvlNum').textCon
 $('#lvlBar').style.setProperty('--lvl','64%');
 
 /* ---------- configurator ---------- */
-const T=(a,e)=>({ar:a,en:e});
+const T=(a,e)=>({ar:a,en:e});const I=x=>'\u2066'+x+'\u2069';
 const SITES={
  home:{icon:'home',title:T('منزل أو فيلا','a home or villa'),store:'10–30',storeU:'kWh',second:'5–15',secondU:'kWp',secondL:T('ألواح شمسية','solar panels'),
   on:['sun','grid'],inv:T('إنفرتر هجين','Hybrid inverter'),load:T('المنزل','Home'),grid:T('أساسي','main'),gen:T('مش محتاج','not needed'),
@@ -100,12 +101,12 @@ function renderSite(k,scroll){
   $$('#qsites .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.site===k));
   ['sun','grid','gen'].forEach(n=>{const on=s.on.includes(n);$('#n-'+n).classList.toggle('off',!on);$('#w-'+n).classList.toggle('on',on)});
   $('#w-load').classList.add('on','blue');$('#w-bat').classList.add('on');
-  $('#t-sun').textContent=s.on.includes('sun')?(k==='telecom'||k==='datacenter'?'':(s.secondU==='kWp'?s.second+' kWp':(L==='ar'?'اختياري':'optional'))):(L==='ar'?'مش محتاج':'not needed');
+  $('#t-sun').textContent=s.on.includes('sun')?(k==='telecom'||k==='datacenter'?'':(s.secondU==='kWp'?I(s.second+' kWp'):(L==='ar'?'اختياري':'optional'))):(L==='ar'?'مش محتاج':'not needed');
   $('#t-grid').textContent=s.on.includes('grid')?s.grid[L]:(L==='ar'?'مش متاحة':'not available');
   $('#t-gen').textContent=s.gen[L];
   $('#t-inv').textContent=s.inv[L];
   $('#t-load').textContent=s.load[L];
-  $('#t-bat').textContent=s.store+' kWh';
+  $('#t-bat').textContent=I(s.store+' kWh');
   $('#ic-load use').setAttribute('href',ICON[s.icon]);
   const r=$('#result');r.classList.remove('fade');void r.offsetWidth;r.classList.add('fade');
   $('#r-title').textContent=s.title[L];

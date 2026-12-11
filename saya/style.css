@@ -347,3 +347,10 @@ footer .wrap{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.pt{opacity:1;transform:none}}
 html[dir=ltr] .btn svg:has(use[href="#i-arrow"]){transform:scaleX(-1)}
+
+.num,.big,.card-live .big{direction:ltr;unicode-bidi:isolate}
+.ruler .num{display:inline-block}
+.result .size .num{display:inline-block}
+.result .size>div{display:flex;flex-direction:column;align-items:flex-start}
+html[dir=rtl] .result .size>div{align-items:flex-end}
+.pstage .big{display:inline-block}
