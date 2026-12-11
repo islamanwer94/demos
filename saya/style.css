@@ -354,3 +354,10 @@ html[dir=ltr] .btn svg:has(use[href="#i-arrow"]){transform:scaleX(-1)}
 .result .size>div{display:flex;flex-direction:column;align-items:flex-start}
 html[dir=rtl] .result .size>div{align-items:flex-end}
 .pstage .big{display:inline-block}
+
+.fab-call{bottom:92px;background:var(--primary);box-shadow:0 12px 30px rgba(47,95,208,.35)}
+.fab-call::after{display:none}
+.fab-call svg{width:26px;height:26px}
+.hd-call{display:grid;place-items:center;color:var(--primary)}
+.mbar .btn-call{flex:0 0 50px;background:#fff;color:var(--primary);border:1.5px solid var(--primary);padding:0}
+@media (max-width:640px){.hd-call{display:none}.btn-tel span{display:none!important}.btn-tel{padding:0 16px}}
