@@ -598,3 +598,5 @@ html[dir=ltr] .stage .nstatus{transform:none}
 @media (prefers-reduced-motion:reduce){.nframe img{animation:none;transform:none}.nframe{animation:none}}
 
 @media (max-width:640px){.hs circle{r:26px}.hs text{font-size:24px}.hs text{transform:translateY(4px)}}
+/* LTR: nursery stage uses logical positioning, never mirror it */
+html[dir=ltr] .stage.nstage,html[dir=ltr] .nstage .card-live,html[dir=ltr] .nstage .cab-wrap img{transform:none}
