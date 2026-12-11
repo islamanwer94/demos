@@ -25,21 +25,23 @@ mqDiag.addEventListener('change',layoutDiagram);
 
 /* ---------- hero solar field ---------- */
 (function(){const svg=$('#solarfield');if(!svg)return;
-  const cx=720,hz=-34,f=560;let polys='',cells='';
+  const cx=720,hz=-20,f=520;let polys='',cells='';
   const P=(X,Z)=>(cx+X*f/Z).toFixed(1)+','+(hz+f/Z).toFixed(1);
-  for(let z=14;z>1.3;z-=.8){const z2=z-.5;if(z2<1.12)continue;
-    const op=(1-Math.min(1,(z-1.3)/12.5)*.8).toFixed(2);
-    for(let x=-22;x<22;x+=1.04){const x2=x+.94,lx=cx+x*f/z2,rx=cx+x2*f/z2;if(rx<-40||lx>1480)continue;
+  const L2=(x1,z1,x2,z2)=>{const a=P(x1,z1).split(','),b=P(x2,z2).split(',');return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`};
+  for(let z=16;z>1.25;z-=1.05){const z2=z-.48;if(z2<1.12)continue;
+    const op=(1-Math.min(1,(z-1.3)/15)*.75).toFixed(2);
+    for(let x=-26;x<26;x+=.66){const x2=x+.62,lx=cx+x*f/z2,rx=cx+x2*f/z2;if(rx<-40||lx>1480)continue;
       polys+=`<polygon points="${P(x,z)} ${P(x2,z)} ${P(x2,z2)} ${P(x,z2)}" opacity="${op}"/>`;
-      if(z<7){const zm=(z+z2)/2;cells+=`<line x1="${P(x,zm).replace(',','" y1="')}" x2="${P(x2,zm).replace(',','" y2="')}"/>`;
-        const xm=(x+x2)/2;cells+=`<line x1="${P(xm,z).replace(',','" y1="')}" x2="${P(xm,z2).replace(',','" y2="')}"/>`;}
+      if(z<6.5){cells+=L2(x,(z+z2)/2,x2,(z+z2)/2);for(let k=1;k<3;k++){const xm=x+(x2-x)*k/3;cells+=L2(xm,z,xm,z2)}}
     }}
-  svg.innerHTML=`<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A7BEA"/><stop offset=".55" stop-color="#2A55C4"/><stop offset="1" stop-color="#18378C"/></linearGradient>
-  <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF3D1" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  svg.innerHTML=`<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A64C9"/><stop offset=".5" stop-color="#213F96"/><stop offset="1" stop-color="#152A66"/></linearGradient>
+  <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EBD3"/><stop offset="1" stop-color="#E2CFA8"/></linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6DC" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <clipPath id="pclip">${polys}</clipPath></defs>
+  <rect x="-400" y="0" width="2240" height="420" fill="url(#gd)"/>
   <g class="pnl">${polys}</g><g class="cells">${cells}</g>
-  <g clip-path="url(#pclip)"><rect class="glint" x="0" y="-40" width="260" height="520" fill="url(#gl)" transform="translate(-500 0)" style="transform-box:view-box"/></g>`;
-  const mo=$('#motes');let s='';for(let i=0;i<16;i++){s+=`<i style="left:${(4+Math.random()*92).toFixed(1)}%;bottom:${(6+Math.random()*30).toFixed(1)}%;--d:${(6+Math.random()*5).toFixed(1)}s;--dl:${(-Math.random()*10).toFixed(1)}s"></i>`}mo.innerHTML=s;
+  <g clip-path="url(#pclip)"><rect class="glint" x="0" y="-40" width="300" height="520" fill="url(#gl)" style="transform-box:view-box"/></g>`;
+  const mo=$('#motes');let s='';for(let i=0;i<16;i++){s+=`<i style="left:${(4+Math.random()*92).toFixed(1)}%;bottom:${(8+Math.random()*24).toFixed(1)}%;--d:${(6+Math.random()*5).toFixed(1)}s;--dl:${(-Math.random()*10).toFixed(1)}s"></i>`}mo.innerHTML=s;
 })();
 
 /* ---------- language ---------- */
