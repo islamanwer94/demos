@@ -1,0 +1,86 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>SAYA · اتجاهات التصميم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Rubik:wght@400;500;700&family=Sora:wght@500;700&family=Changa:wght@500;700;800&family=Space+Grotesk:wght@500;700&family=Noto+Sans+Arabic:wght@400;600;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ECEDEF;font-family:Rubik,sans-serif;color:#15171b;padding:28px}
+h1{font:800 26px Rubik;margin-bottom:6px}.sub{color:#5b6270;margin-bottom:22px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.hero{height:430px;position:relative;overflow:hidden;padding:26px 24px}
+.tag{display:inline-block;font-size:12px;padding:5px 11px;border-radius:99px;margin-bottom:12px}
+.hero h2{font-size:30px;line-height:1.25;max-width:270px;position:relative;z-index:3}
+.hero p{font-size:13.5px;margin-top:10px;max-width:250px;line-height:1.7;position:relative;z-index:3}
+.btns{display:flex;gap:8px;margin-top:16px;position:relative;z-index:3}.btns span{font-size:13px;padding:10px 14px;border-radius:12px;font-weight:600}
+.meta{padding:18px 22px 22px}.meta h3{font-size:19px;margin-bottom:4px}.meta .en{color:#7b8190;font-size:13px;margin-bottom:12px;font-family:Inter}
+.sw{display:flex;gap:6px;margin-bottom:12px}.sw i{flex:1;height:38px;border-radius:10px;border:1px solid rgba(0,0,0,.06);font-style:normal;font-size:10px;display:flex;align-items:flex-end;padding:4px 6px;font-family:Inter}
+.meta ul{list-style:none;font-size:13.5px;line-height:1.85;color:#3b414c}.meta li::before{content:"• ";color:#999}
+/* cabinet illustration */
+.cab{position:absolute;bottom:-10px;left:34px;width:120px;height:250px;border-radius:12px 12px 4px 4px;background:linear-gradient(90deg,#c9ced6,#f4f6f9 40%,#dfe3e9 70%,#b9bfc8);box-shadow:inset -6px 0 0 rgba(0,0,0,.06),0 30px 60px rgba(0,0,0,.25);z-index:2}
+.cab::before{content:"";position:absolute;top:0;bottom:0;left:58%;width:4px;background:linear-gradient(#3f6fd6,#2f5fd0);border-radius:2px}
+.cab .lvl{position:absolute;left:14px;top:22px;width:26px;height:60px;border-radius:6px;background:rgba(0,0,0,.08);overflow:hidden}
+.cab .lvl b{position:absolute;bottom:0;left:0;right:0;animation:fill 3.2s ease-in-out infinite alternate}
+@keyframes fill{from{height:18%}to{height:96%}}
+/* A solar noon */
+.A .hero{background:linear-gradient(170deg,#fff6df 0%,#ffe9b8 38%,#f7f3ea 70%,#FBFAF6 100%);color:#1b1e25}
+.A h2{font-family:'Reem Kufi';font-weight:700}.A .tag{background:#2F5FD012;color:#2F5FD0}
+.A .sun{position:absolute;width:150px;height:150px;border-radius:50%;left:-30px;top:20px;background:radial-gradient(circle,#ffd25e,#f4a100 55%,transparent 70%);filter:blur(1px);animation:sun 8s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translate(40px,-14px) scale(1.08)}}
+.A .rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 10% 15%,rgba(244,161,0,.10) 0 6deg,transparent 6deg 18deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(6deg)}}
+.A .flow{position:absolute;bottom:60px;left:150px;width:140px;height:110px;z-index:2}
+.A .flow path{stroke:#F4A100;stroke-width:3;fill:none;stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.A .cab .lvl b{background:linear-gradient(#ffc847,#f4a100)}
+.A .b1{background:#2F5FD0;color:#fff}.A .b2{background:#fff;color:#1b1e25;border:1px solid #e6dfcf}
+/* B full charge */
+.B .hero{background:radial-gradient(120% 80% at 25% 85%,#1d2a55 0%,#0B0C0E 55%);color:#F2F4F7}
+.B h2{font-family:Changa;font-weight:800;font-size:32px}.B .tag{background:#C8F03122;color:#C8F031}
+.B .grid-l{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:28px 28px;mask:linear-gradient(transparent,#000 60%)}
+.B .glow{position:absolute;left:0;bottom:0;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#3D6BFF88,transparent 65%);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}
+.B .spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#C8F031;box-shadow:0 0 8px #C8F031;animation:up 3s linear infinite}
+@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-260px);opacity:0}}
+.B .cab .lvl b{background:linear-gradient(#e6ff6a,#9fd400)}
+.B .b1{background:#C8F031;color:#0B0C0E}.B .b2{background:#ffffff14;color:#fff;border:1px solid #ffffff22}
+/* C blue line */
+.C .hero{background:linear-gradient(180deg,#F6F7F9,#E7EAEF);color:#141821}
+.C h2{font-family:'Noto Sans Arabic';font-weight:800}.C .tag{background:#141821;color:#fff}
+.C .brush{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff55 0 1px,transparent 1px 3px);opacity:.6}
+.C .line{position:absolute;top:0;bottom:0;left:120px;width:3px;background:#2F5FD0;z-index:1}
+.C svg.sch{position:absolute;left:10px;bottom:22px;width:300px;height:170px;z-index:2}
+.C .sch rect{fill:#fff;stroke:#c9d0da;rx:10}.C .sch text{font:600 10px Inter;fill:#4a5262}
+.C .sch path{stroke:#2F5FD0;stroke-width:2.5;fill:none;stroke-dasharray:5 7;animation:dash 1s linear infinite}
+.C .sch circle{fill:#18B7E0}
+.C .b1{background:#141821;color:#fff}.C .b2{background:#fff;color:#141821;border:1px solid #d5dae2}
+.rec{position:absolute;top:16px;left:16px;background:#F4A100;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;z-index:5}
+</style></head><body>
+<h1>SAYA · 3 اتجاهات للشكل</h1><div class="sub">كل كارت معاينة صغيرة للهيرو المتحرك والألوان والخطوط. اختار واحد ونبني عليه الصفحة كاملة عربي وإنجليزي.</div>
+<div class="grid">
+<div class="card A"><div class="hero"><div class="rays"></div><div class="sun"></div><span class="rec">ترشيحي</span>
+<span class="tag">طاقة شمسية + تخزين ليثيوم</span><h2>كهرباء الشمس… متاحة لك ليل نهار</h2><p>أنظمة تخزين ليثيوم من 4 كيلوواط ساعة حتى 2 ميجاواط ساعة، تصميم وتوريد وتركيب في الرياض.</p>
+<div class="btns"><span class="b1">احسب نظامك</span><span class="b2">واتساب</span></div>
+<svg class="flow" viewBox="0 0 140 110"><path d="M130 10 C 90 20, 70 60, 10 90"/><path d="M135 40 C 100 50, 60 80, 12 100"/></svg>
+<div class="cab"><div class="lvl"><b></b></div></div></div>
+<div class="meta"><h3>A · شمس الظهيرة</h3><div class="en">Solar Noon — bright, warm, Saudi sun</div>
+<div class="sw"><i style="background:#FBFAF6">#FBFAF6</i><i style="background:#FFE9B8">#FFE9B8</i><i style="background:#F4A100;color:#fff">#F4A100</i><i style="background:#2F5FD0;color:#fff">#2F5FD0</i><i style="background:#1B1E25;color:#fff">#1B1E25</i></div>
+<ul><li>خطوط: Reem Kufi للعناوين + Rubik للنص، Sora للإنجليزي</li><li>الهيرو: شمس بتتحرك وخطوط طاقة بتجري للبطارية وهي بتتشحن</li><li>مناسب لسلوجنهم Making solar energy a reality ورؤية 2030</li><li>فاتح ومريح على الموبايل، ومختلف عن كل الديمو اللي فاتت</li></ul></div></div>
+
+<div class="card B"><div class="hero"><div class="grid-l"></div><div class="glow"></div>
+<i class="spark" style="left:70px;bottom:40px"></i><i class="spark" style="left:110px;bottom:20px;animation-delay:1s"></i><i class="spark" style="left:150px;bottom:60px;animation-delay:2s"></i><i class="spark" style="left:40px;bottom:10px;animation-delay:.5s"></i>
+<span class="tag">LiFePO4 · 6000+ دورة</span><h2>طاقة لا تنقطع.<br>شحن كامل، دايمًا.</h2><p>بطاريات ليثيوم معتمدة لأبراج الاتصالات ومراكز البيانات والطاقة الشمسية.</p>
+<div class="btns"><span class="b1">اطلب عرض سعر</span><span class="b2">واتساب</span></div>
+<div class="cab"><div class="lvl"><b></b></div></div></div>
+<div class="meta"><h3>B · شحن كامل</h3><div class="en">Full Charge — graphite, cobalt glow, volt lime</div>
+<div class="sw"><i style="background:#0B0C0E;color:#fff">#0B0C0E</i><i style="background:#1D2A55;color:#fff">#1D2A55</i><i style="background:#3D6BFF;color:#fff">#3D6BFF</i><i style="background:#C8F031">#C8F031</i><i style="background:#F2F4F7">#F2F4F7</i></div>
+<ul><li>خطوط: Changa للعناوين + Rubik للنص، Space Grotesk للإنجليزي</li><li>الهيرو: البطارية بتنور وبتتشحن وشرارات طاقة طالعة منها</li><li>أكتر "واو" وتكنولوجي، زي EcoFlow وTesla</li><li>تحذير: غامق، وقريب من إحساس ديمو الحارثي والأسطول</li></ul></div></div>
+
+<div class="card C"><div class="hero"><div class="brush"></div><div class="line"></div>
+<span class="tag">SAYA INDUSTRIAL · الرياض</span><h2>منظومة تخزين طاقة متكاملة لأعمالك</h2><p>من الدراسة والتصميم للتوريد والتركيب: اتصالات، مراكز بيانات، مصانع ومزارع.</p>
+<div class="btns"><span class="b1">اطلب دراسة مجانية</span><span class="b2">واتساب</span></div>
+<svg class="sch" viewBox="0 0 300 170"><rect x="200" y="10" width="90" height="36"/><text x="245" y="32" text-anchor="middle">SOLAR</text><rect x="200" y="70" width="90" height="36"/><text x="245" y="92" text-anchor="middle">INVERTER</text><rect x="20" y="70" width="90" height="36"/><text x="65" y="92" text-anchor="middle">BATTERY</text><rect x="20" y="125" width="90" height="36"/><text x="65" y="147" text-anchor="middle">LOAD</text><path d="M245 46 V70"/><path d="M200 88 H110"/><path d="M65 106 V125"/><circle cx="245" cy="58" r="3"/><circle cx="155" cy="88" r="3"/></svg></div>
+<div class="meta"><h3>C · الخط الأزرق</h3><div class="en">The Blue Line — brushed silver, engineering B2B</div>
+<div class="sw"><i style="background:#F6F7F9">#F6F7F9</i><i style="background:#E4E8EE">#E4E8EE</i><i style="background:#2F5FD0;color:#fff">#2F5FD0</i><i style="background:#18B7E0;color:#fff">#18B7E0</i><i style="background:#141821;color:#fff">#141821</i></div>
+<ul><li>خطوط: Noto Sans Arabic + Inter</li><li>الهيرو: مخطط طاقة حي (شمس، إنفرتر، بطارية، أحمال) بخطوط بتتحرك</li><li>الخط الأزرق اللي على كابينتهم يبقى توقيع التصميم</li><li>رسمي وهندسي، مناسب للشركات أكتر من الأفراد</li></ul></div></div>
+</div></body></html>
