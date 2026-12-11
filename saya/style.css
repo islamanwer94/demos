@@ -374,3 +374,4 @@ html[dir=rtl] .result .size>div{align-items:flex-end}
 /* review fixes: mobile hero text first (design-critique / web-review) */
 @media (max-width:1020px){.stage{order:0;margin-top:8px}}
 @media (max-width:640px){.hero{padding-top:92px}.hero .wrap{gap:8px}.stage{height:340px}.cab-wrap{width:150px;bottom:26px}.card-live{top:10px}.sun{top:18px}}
+.cab-wrap img{height:auto}
