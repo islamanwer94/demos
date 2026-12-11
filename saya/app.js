@@ -51,8 +51,8 @@ document.addEventListener('click',e=>{
 
 /* ---------- hero live card ---------- */
 let lvl=64;
-setInterval(()=>{lvl+=Math.random()*3.4-.8;if(lvl>97)lvl=58;$('#lvlNum').textContent=Math.round(lvl);$('#lvlBar').style.setProperty('--lvl',lvl+'%');$('#kwNum').textContent=(16+Math.random()*4.5).toFixed(1)},1800);
-$('#lvlBar').style.setProperty('--lvl','64%');
+setInterval(()=>{lvl+=Math.random()*3.4-.8;if(lvl>97)lvl=58;$('#lvlNum').textContent=Math.round(lvl);$('#lvlBar').style.setProperty('--lvl',lvl+'%');$('#haloProg').style.setProperty('--p',lvl.toFixed(1));$('#kwNum').textContent=(16+Math.random()*4.5).toFixed(1)},1800);
+$('#lvlBar').style.setProperty('--lvl','64%');$('#haloProg').style.setProperty('--p',64);
 
 /* ---------- configurator ---------- */
 const T=(a,e)=>({ar:a,en:e});const I=x=>'\u2066'+x+'\u2069';
