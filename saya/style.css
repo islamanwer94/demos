@@ -375,3 +375,28 @@ html[dir=rtl] .result .size>div{align-items:flex-end}
 @media (max-width:1020px){.stage{order:0;margin-top:8px}}
 @media (max-width:640px){.hero{padding-top:92px}.hero .wrap{gap:8px}.stage{height:340px}.cab-wrap{width:150px;bottom:26px}.card-live{top:10px}.sun{top:18px}}
 .cab-wrap img{height:auto}
+
+/* hero v2: animated solar field (frontend-design: one memorable moving element) */
+.solarfield{position:absolute;inset-inline:0;bottom:0;width:100%;height:50%;z-index:-1;pointer-events:none;
+-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%);
+animation:fieldIn 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fieldIn{from{opacity:0;transform:translateY(60px)}}
+.solarfield .pnl polygon{fill:url(#pg);stroke:rgba(255,255,255,.55);stroke-width:.8;vector-effect:non-scaling-stroke}
+.solarfield .cells line{stroke:rgba(255,255,255,.22);stroke-width:.6;vector-effect:non-scaling-stroke}
+.solarfield .glint{animation:glint 7.5s cubic-bezier(.45,0,.3,1) infinite;mix-blend-mode:screen}
+@keyframes glint{0%{transform:translateX(-500px)}60%,100%{transform:translateX(2100px)}}
+.motes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.motes i{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFC233;box-shadow:0 0 10px 3px rgba(244,161,0,.5);opacity:0;animation:rise var(--d,7s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}18%{opacity:.95}100%{opacity:0;transform:translateY(-300px) scale(1)}}
+.ruler{background:rgba(251,250,246,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero .chips{margin-top:22px}
+.cab-wrap{bottom:56px}
+.cab-wrap img{filter:drop-shadow(0 30px 34px rgba(10,28,80,.45))}
+@media (max-width:1020px){.solarfield{height:560px}}
+@media (max-width:640px){.solarfield{height:540px}.cab-wrap{bottom:20px}}
+@media (prefers-reduced-motion:reduce){.motes{display:none}}
+/* configurator diagram on phones (design-critique: labels overlapped and too small) */
+@media (max-width:640px){
+.board .badge{position:relative;top:auto;inset-inline-start:auto;display:inline-block;margin:2px 0 12px}
+.board .lbl{font-size:14.5px}.board .sub{font-size:12.5px}
+}

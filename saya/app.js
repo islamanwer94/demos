@@ -3,6 +3,45 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const html=document.documentElement,WA='966569757575';
 let L='ar';
 
+/* ---------- diagram layout: desktop wide, phone stacked ---------- */
+const DG=$('#diagram'),ORIG={vb:DG.getAttribute('viewBox'),n:{},w:{}};
+$$('#diagram .node').forEach(g=>{const r=g.querySelector('rect');ORIG.n[g.id]={t:g.getAttribute('transform'),w:r.getAttribute('width'),h:r.getAttribute('height')}});
+$$('#diagram .wire').forEach(p=>ORIG.w[p.id]=p.getAttribute('d'));
+const MOB={vb:'0 0 360 464',n:{'n-sun':[4,10,112],'n-grid':[124,10,112],'n-gen':[244,10,112],'n-inv':[105,190,150],'n-load':[8,370,160],'n-bat':[192,370,160]},
+ w:{'w-sun':'M60 94 C 60 150, 172 140, 174 190','w-grid':'M180 94 L 180 190','w-gen':'M300 94 C 300 150, 188 140, 186 190','w-load':'M172 274 C 172 330, 88 320, 88 370','w-bat':'M188 274 C 188 330, 272 320, 272 370'}};
+const mqDiag=matchMedia('(max-width:640px)');
+function layoutDiagram(){
+  const m=mqDiag.matches;DG.setAttribute('viewBox',m?MOB.vb:ORIG.vb);
+  $$('#diagram .node').forEach(g=>{const r=g.querySelector('rect'),ic=g.querySelector('svg.ic'),ts=[...g.querySelectorAll('text')],inv=g.id==='n-inv';
+    if(m){const [x,y,w]=MOB.n[g.id];g.setAttribute('transform',`translate(${x} ${y})`);r.setAttribute('width',w);r.setAttribute('height',84);
+      ic.setAttribute('x',w/2-14);ic.setAttribute('y',8);ts[0].setAttribute('y',57);ts[1].setAttribute('y',75);ts.forEach(t=>{t.setAttribute('x',w/2);t.setAttribute('text-anchor','middle')});}
+    else{const o=ORIG.n[g.id];g.setAttribute('transform',o.t);r.setAttribute('width',o.w);r.setAttribute('height',o.h);
+      if(inv){ic.setAttribute('x',46);ic.setAttribute('y',10);ts[0].setAttribute('y',56);ts[1].setAttribute('y',73);ts.forEach(t=>{t.setAttribute('x',60);t.setAttribute('text-anchor','middle')});}
+      else{ic.setAttribute('x',L==='ar'?88:14);ic.setAttribute('y',24);ts[0].setAttribute('y',36);ts[1].setAttribute('y',56);ts.forEach(t=>{t.setAttribute('x',L==='ar'?80:52);t.removeAttribute('text-anchor')});}}
+  });
+  $$('#diagram .wire').forEach(p=>p.setAttribute('d',m?MOB.w[p.id]:ORIG.w[p.id]));
+}
+mqDiag.addEventListener('change',layoutDiagram);
+
+/* ---------- hero solar field ---------- */
+(function(){const svg=$('#solarfield');if(!svg)return;
+  const cx=720,hz=-34,f=560;let polys='',cells='';
+  const P=(X,Z)=>(cx+X*f/Z).toFixed(1)+','+(hz+f/Z).toFixed(1);
+  for(let z=14;z>1.3;z-=.8){const z2=z-.5;if(z2<1.12)continue;
+    const op=(1-Math.min(1,(z-1.3)/12.5)*.8).toFixed(2);
+    for(let x=-22;x<22;x+=1.04){const x2=x+.94,lx=cx+x*f/z2,rx=cx+x2*f/z2;if(rx<-40||lx>1480)continue;
+      polys+=`<polygon points="${P(x,z)} ${P(x2,z)} ${P(x2,z2)} ${P(x,z2)}" opacity="${op}"/>`;
+      if(z<7){const zm=(z+z2)/2;cells+=`<line x1="${P(x,zm).replace(',','" y1="')}" x2="${P(x2,zm).replace(',','" y2="')}"/>`;
+        const xm=(x+x2)/2;cells+=`<line x1="${P(xm,z).replace(',','" y1="')}" x2="${P(xm,z2).replace(',','" y2="')}"/>`;}
+    }}
+  svg.innerHTML=`<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A7BEA"/><stop offset=".55" stop-color="#2A55C4"/><stop offset="1" stop-color="#18378C"/></linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF3D1" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <clipPath id="pclip">${polys}</clipPath></defs>
+  <g class="pnl">${polys}</g><g class="cells">${cells}</g>
+  <g clip-path="url(#pclip)"><rect class="glint" x="0" y="-40" width="260" height="520" fill="url(#gl)" transform="translate(-500 0)" style="transform-box:view-box"/></g>`;
+  const mo=$('#motes');let s='';for(let i=0;i<16;i++){s+=`<i style="left:${(4+Math.random()*92).toFixed(1)}%;bottom:${(6+Math.random()*30).toFixed(1)}%;--d:${(6+Math.random()*5).toFixed(1)}s;--dl:${(-Math.random()*10).toFixed(1)}s"></i>`}mo.innerHTML=s;
+})();
+
 /* ---------- language ---------- */
 function setLang(l){
   L=l;html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
@@ -10,7 +49,7 @@ function setLang(l){
   $$('option[data-ar]').forEach(o=>o.textContent=o.dataset[l]);
   document.title=l==='ar'?'SAYA INDUSTRIAL | أنظمة تخزين الطاقة بالليثيوم والطاقة الشمسية في الرياض':'SAYA INDUSTRIAL | Lithium energy storage and solar in Riyadh';
   try{localStorage.setItem('saya-lang',l)}catch(e){}
-  $$('#diagram .node').forEach(g=>{if(g.id==='n-inv')return;const ic=g.querySelector('svg.ic'),ts=g.querySelectorAll('text');ic.setAttribute('x',l==='ar'?88:14);ts.forEach(t=>t.setAttribute('x',l==='ar'?80:52))});
+  layoutDiagram();
   renderSite(curSite,false);renderProd(curProd,false);
 }
 $('#langBtn').addEventListener('click',()=>setLang(L==='ar'?'en':'ar'));
@@ -51,8 +90,8 @@ document.addEventListener('click',e=>{
 
 /* ---------- hero live card ---------- */
 let lvl=64;
-setInterval(()=>{lvl+=Math.random()*3.4-.8;if(lvl>97)lvl=58;$('#lvlNum').textContent=Math.round(lvl);$('#lvlBar').style.setProperty('--lvl',lvl+'%');$('#haloProg').style.setProperty('--p',lvl.toFixed(1));$('#kwNum').textContent=(16+Math.random()*4.5).toFixed(1)},1800);
-$('#lvlBar').style.setProperty('--lvl','64%');$('#haloProg').style.setProperty('--p',64);
+setInterval(()=>{lvl+=Math.random()*3.4-.8;if(lvl>97)lvl=58;$('#lvlNum').textContent=Math.round(lvl);$('#lvlBar').style.setProperty('--lvl',lvl+'%');$('#kwNum').textContent=(16+Math.random()*4.5).toFixed(1)},1800);
+$('#lvlBar').style.setProperty('--lvl','64%');
 
 /* ---------- configurator ---------- */
 const T=(a,e)=>({ar:a,en:e});const I=x=>'\u2066'+x+'\u2069';
