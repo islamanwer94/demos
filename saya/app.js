@@ -58,12 +58,12 @@ $('#lvlBar').style.setProperty('--lvl','64%');$('#haloProg').style.setProperty('
 const T=(a,e)=>({ar:a,en:e});const I=x=>'\u2066'+x+'\u2069';
 const SITES={
  home:{icon:'home',title:T('منزل أو فيلا','a home or villa'),store:'10–30',storeU:'kWh',second:'5–15',secondU:'kWp',secondL:T('ألواح شمسية','solar panels'),
-  on:['sun','grid'],inv:T('إنفرتر هجين','Hybrid inverter'),load:T('المنزل','Home'),grid:T('أساسي','main'),gen:T('مش محتاج','not needed'),
-  pts:[T('الكهرباء ماتقطعش عن التكييف والثلاجات','AC and fridges stay on through outages'),T('من غير صوت ولا ريحة مولد','No generator noise or fumes'),T('تبدأ ببطارية وتزوّد بعدين','Start with one battery, add more later')],
+  on:['sun','grid'],inv:T('إنفرتر هجين','Hybrid inverter'),load:T('المنزل','Home'),grid:T('أساسي','main'),gen:T('غير مطلوب','not needed'),
+  pts:[T('التكييف والثلاجات تعمل حتى مع انقطاع الكهرباء','AC and fridges stay on through outages'),T('بدون صوت أو رائحة مولد','No generator noise or fumes'),T('ابدأ ببطارية واحدة ووسّع لاحقًا','Start with one battery, add more later')],
   prod:0,cta:T('اطلب دراسة لمنزلك','Request a study for your home')},
  farm:{icon:'farm',title:T('مزرعة أو استراحة','a farm or rest house'),store:'30–120',storeU:'kWh',second:'20–80',secondU:'kWp',secondL:T('ألواح شمسية','solar panels'),
-  on:['sun','gen'],inv:T('إنفرتر هجين','Hybrid inverter'),load:T('المزرعة','Farm'),grid:T('غالبًا بعيدة','often far'),gen:T('احتياطي بس','backup only'),
-  pts:[T('المضخات والتكييف على الشمس بالنهار','Pumps and AC run on solar by day'),T('البطاريات تكمّل بالليل بدل الديزل','Batteries take over at night instead of diesel'),T('المولد يبقى احتياطي بس، فتوفّر وقود وصيانة','The genset becomes backup only, saving fuel and service')],
+  on:['sun','gen'],inv:T('إنفرتر هجين','Hybrid inverter'),load:T('المزرعة','Farm'),grid:T('غالبًا بعيدة','often far'),gen:T('احتياطي فقط','backup only'),
+  pts:[T('المضخات والتكييف تعمل بالطاقة الشمسية نهارًا','Pumps and AC run on solar by day'),T('البطاريات تكمل ليلًا بدل الديزل','Batteries take over at night instead of diesel'),T('المولد يصبح احتياطيًا فقط، فتوفر الوقود والصيانة','The genset becomes backup only, saving fuel and service')],
   prod:1,cta:T('اطلب دراسة لمزرعتك','Request a study for your farm')},
  business:{icon:'factory',title:T('مصنع أو شركة','a factory or business'),store:'100–500',storeU:'kWh',second:'50–300',secondU:'kWp',secondL:T('ألواح شمسية','solar panels'),
   on:['sun','grid','gen'],inv:T('إنفرتر هجين','Hybrid inverter'),load:T('خطوط الإنتاج','Production'),grid:T('أساسي','main'),gen:T('احتياطي','backup'),
@@ -72,14 +72,14 @@ const SITES={
  telecom:{icon:'tower',title:T('برج اتصالات','a telecom tower'),store:'5–30',storeU:'kWh',second:'48',secondU:'V',secondL:T('جهد النظام','system voltage'),
   on:['grid','gen'],inv:T('مقوّم ومتحكم','Rectifier & control'),load:T('معدات البرج','Tower equipment'),grid:T('أساسي','main'),gen:T('احتياطي','backup'),
   pts:[T('بطاريات راك معتمدة من توال','Tawal-approved rack batteries'),T('عمر أطول من بطاريات الرصاص في المواقع الحارة','Longer life than lead-acid at hot sites'),T('زيارات صيانة وتشغيل مولد أقل','Fewer service visits and genset hours')],
-  prod:2,cta:T('اطلب عرض لأبراجك','Request a quote for your towers')},
+  prod:2,cta:T('اطلب عرضًا لأبراجك','Request a quote for your towers')},
  datacenter:{icon:'server',title:T('مركز بيانات','a data center'),store:'50–500',storeU:'kWh',second:'0',secondU:'',secondL:T('لحظة انقطاع','moments of interruption'),
   on:['grid'],inv:T('UPS متصل','In-line UPS'),load:T('السيرفرات','Servers'),grid:T('أساسي','main'),gen:T('اختياري','optional'),
-  pts:[T('الإنفرتر شغال دايمًا، فمفيش أي لحظة انقطاع','The inverter is always on, so there is no interruption'),T('حماية الأحمال الحرجة والسيرفرات','Protects critical loads and servers'),T('خزائن أصغر وأخف من UPS الرصاص','Smaller, lighter cabinets than lead-acid UPS')],
+  pts:[T('الإنفرتر يعمل باستمرار، فلا توجد أي لحظة انقطاع','The inverter is always on, so there is no interruption'),T('حماية الأحمال الحرجة والسيرفرات','Protects critical loads and servers'),T('خزائن أصغر وأخف من UPS الرصاص','Smaller, lighter cabinets than lead-acid UPS')],
   prod:0,cta:T('اطلب دراسة UPS','Request a UPS study')},
  ev:{icon:'ev',title:T('محطة شحن سيارات','an EV charging site'),store:'50–232',storeU:'kWh',second:'20–360',secondU:'kW',secondL:T('قدرة الشحن','charging power'),
-  on:['grid','sun'],inv:T('PCS وبطارية','PCS + storage'),load:T('الشواحن','Chargers'),grid:T('أساسي','main'),gen:T('مش محتاج','not needed'),
-  pts:[T('شحن DC سريع حتى 360 كيلوواط','Fast DC charging up to 360 kW'),T('البطارية بتدعم الشحن من غير ما تكبّر قدرة الشبكة','Storage boosts charging without a bigger grid connection'),T('مناسب للمولات والفنادق ومحطات الطرق','Fits malls, hotels and highway stations')],
+  on:['grid','sun'],inv:T('PCS وبطارية','PCS + storage'),load:T('الشواحن','Chargers'),grid:T('أساسي','main'),gen:T('غير مطلوب','not needed'),
+  pts:[T('شحن DC سريع حتى 360 كيلوواط','Fast DC charging up to 360 kW'),T('البطارية تدعم الشحن دون رفع قدرة الشبكة','Storage boosts charging without a bigger grid connection'),T('مناسب للمولات والفنادق ومحطات الطرق','Fits malls, hotels and highway stations')],
   prod:3,cta:T('اطلب دراسة لمحطتك','Request a study for your site')}
 };
 const PRODS=[
@@ -101,8 +101,8 @@ function renderSite(k,scroll){
   $$('#qsites .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.site===k));
   ['sun','grid','gen'].forEach(n=>{const on=s.on.includes(n);$('#n-'+n).classList.toggle('off',!on);$('#w-'+n).classList.toggle('on',on)});
   $('#w-load').classList.add('on','blue');$('#w-bat').classList.add('on');
-  $('#t-sun').textContent=s.on.includes('sun')?(k==='telecom'||k==='datacenter'?'':(s.secondU==='kWp'?I(s.second+' kWp'):(L==='ar'?'اختياري':'optional'))):(L==='ar'?'مش محتاج':'not needed');
-  $('#t-grid').textContent=s.on.includes('grid')?s.grid[L]:(L==='ar'?'مش متاحة':'not available');
+  $('#t-sun').textContent=s.on.includes('sun')?(k==='telecom'||k==='datacenter'?'':(s.secondU==='kWp'?I(s.second+' kWp'):(L==='ar'?'اختياري':'optional'))):(L==='ar'?'غير مطلوب':'not needed');
+  $('#t-grid').textContent=s.on.includes('grid')?s.grid[L]:(L==='ar'?'غير متاحة':'not available');
   $('#t-gen').textContent=s.gen[L];
   $('#t-inv').textContent=s.inv[L];
   $('#t-load').textContent=s.load[L];
@@ -135,13 +135,13 @@ function renderProd(i,scroll){
 }
 $$('#plist .pbtn').forEach(b=>b.addEventListener('click',()=>renderProd(+b.dataset.i,false)));
 let quoteProd=null;
-document.addEventListener('click',e=>{const a=e.target.closest('[data-pq]');if(a){quoteProd=+a.dataset.pq;const m=$('#qm');if(!m.value)m.value=(L==='ar'?'مهتم بـ ':'Interested in ')+PRODS[quoteProd].name[L]}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pq]');if(a){quoteProd=+a.dataset.pq;const m=$('#qm');if(!m.value)m.value=(L==='ar'?'أرغب في ':'Interested in ')+PRODS[quoteProd].name[L]}});
 
 /* ---------- form to WhatsApp ---------- */
 $('#qform').addEventListener('submit',e=>{
   e.preventDefault();
   const n=$('#qn').value.trim(),ph=$('#qp').value.trim(),c=$('#qc').value.trim(),src=$('#qb'),m=$('#qm').value.trim(),err=$('#qerr');
-  if(!n||ph.replace(/\D/g,'').length<9){err.textContent=L==='ar'?'اكتب اسمك ورقم جوال صحيح عشان نرجعلك.':'Please add your name and a valid mobile number.';return}
+  if(!n||ph.replace(/\D/g,'').length<9){err.textContent=L==='ar'?'اكتب اسمك ورقم جوال صحيح لنتواصل معك.':'Please add your name and a valid mobile number.';return}
   err.textContent='';
   const s=SITES[curSite];
   const lines=L==='ar'?['السلام عليكم، أبغى دراسة وعرض سعر لنظام تخزين طاقة.','الاسم: '+n,'الجوال: '+ph,'المدينة: '+(c||'-'),'نوع الموقع: '+s.title.ar,'مصدر الكهرباء: '+src.options[src.selectedIndex].dataset.ar,m?'تفاصيل: '+m:'']
@@ -151,6 +151,8 @@ $('#qform').addEventListener('submit',e=>{
 $('#r-cta').addEventListener('click',()=>{$$('#qsites .pill').forEach(x=>x.setAttribute('aria-pressed',x.dataset.site===curSite))});
 
 /* ---------- reveal ---------- */
+/* reveal fallback */
+setTimeout(()=>$$('.reveal').forEach(el=>el.classList.add('in')),4000);
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));
 const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){$$('.pt').forEach((p,i)=>setTimeout(()=>p.classList.add('in'),i*90));io2.disconnect()}}),{threshold:.2});

@@ -36,7 +36,7 @@ html[lang=en] h1,html[lang=en] h2{letter-spacing:-.03em}
 
 /* header */
 .hdr{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
-.hdr.solid{background:rgba(251,250,246,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hdr.solid{background:rgba(251,250,246,.97);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .hdr .wrap{display:flex;align-items:center;gap:28px;height:76px}
 .logo{display:flex;flex-direction:column;line-height:1;direction:ltr}
 .logo b{font:800 26px/1 'Sora',sans-serif;color:var(--primary);letter-spacing:.06em}
@@ -370,3 +370,7 @@ html[dir=rtl] .result .size>div{align-items:flex-end}
 .mbar .btn-call{flex:0 0 50px;background:#fff;color:var(--primary);border:1.5px solid var(--primary);padding:0}
 @media (max-width:640px){.hd-call{display:none}.cta-row .btn-ghost{flex:1 1 40%}}
 .ruler a{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+
+/* review fixes: mobile hero text first (design-critique / web-review) */
+@media (max-width:1020px){.stage{order:0;margin-top:8px}}
+@media (max-width:640px){.hero{padding-top:92px}.hero .wrap{gap:8px}.stage{height:340px}.cab-wrap{width:150px;bottom:26px}.card-live{top:10px}.sun{top:18px}}
