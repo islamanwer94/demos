@@ -49,6 +49,7 @@ function setLang(l){
   L=l;html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
   $$('[data-ph-ar]').forEach(e=>e.placeholder=e.dataset['ph'+(l==='ar'?'Ar':'En')]);
   $$('option[data-ar]').forEach(o=>o.textContent=o.dataset[l]);
+  $$('img[data-alt-en]').forEach(i=>{if(!i.dataset.altAr)i.dataset.altAr=i.alt;i.alt=l==='ar'?i.dataset.altAr:i.dataset.altEn});
   document.title=l==='ar'?'SAYA INDUSTRIAL | حلول الطاقة للمشاتل والبيوت المحمية':'SAYA INDUSTRIAL | Energy solutions for nurseries & greenhouses';
   try{localStorage.setItem('saya-lang',l)}catch(e){}
   layoutDiagram();
