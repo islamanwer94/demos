@@ -150,6 +150,7 @@ let curSite='nursery',curProd=0;
 function renderSite(k,scroll){
   const s=SITES[k];if(!s)return;curSite=k;
   $$('#sites .site').forEach(b=>b.setAttribute('aria-pressed',b.dataset.site===k));
+  {const row=$('#sites'),on=row&&row.querySelector('.site[aria-pressed=true]');if(on&&row.scrollWidth>row.clientWidth+4){const r=row.getBoundingClientRect(),c=on.getBoundingClientRect();if(c.left<r.left||c.right>r.right)row.scrollBy({left:(c.left+c.width/2)-(r.left+r.width/2),behavior:'smooth'})}}
   $$('#qsites .pill').forEach(b=>b.setAttribute('aria-pressed',b.dataset.site===k));syncLoads();
   ['sun','grid','gen'].forEach(n=>{const on=s.on.includes(n);$('#n-'+n).classList.toggle('off',!on);$('#w-'+n).classList.toggle('on',on)});
   $('#w-load').classList.add('on','blue');$('#w-bat').classList.add('on');
