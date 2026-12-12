@@ -626,3 +626,4 @@ footer .bottom .credit{flex-basis:100%;order:3;font-size:12px;opacity:.65}
 
 /* v19 hero photo credit readable on bright glass */
 .nframe figcaption{background:rgba(15,25,20,.55);color:#fff;padding:4px 10px;border-radius:999px;text-shadow:none;backdrop-filter:blur(4px)}
+@media (max-width:640px){.sites{scroll-padding-inline:20px}}
