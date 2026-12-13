@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#FBFAF6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Rubik:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -93,10 +93,10 @@
    <li><a href="#quote"><span lang="ar">تواصل</span><span lang="en">Contact</span></a></li>
   </ul>
   <div class="hdr-end">
-   <a href="tel:+966118108828" class="lang hd-call" aria-label="Call"><svg style="width:18px;height:18px"><use href="#i-phone"/></svg></a>
-   <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span lang="ar">EN</span><span lang="en">عربي</span></button>
+   <a href="tel:+966118108828" class="lang hd-call" aria-label="اتصال" data-aria-en="Call"><svg style="width:18px;height:18px"><use href="#i-phone"/></svg></a>
+   <button class="lang" id="langBtn" type="button" aria-label="التبديل للإنجليزية" data-aria-en="Switch to Arabic"><span lang="ar">EN</span><span lang="en">عربي</span></button>
    <a href="#quote" data-site="nursery" class="btn btn-primary hide-m"><span lang="ar">استشارة مجانية</span><span lang="en">Free consultation</span></a>
-   <button class="burger" id="burger" type="button" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+   <button class="burger" id="burger" type="button" aria-label="القائمة" data-aria-en="Menu"><svg><use href="#i-menu"/></svg></button>
   </div>
  </div>
 </header>
@@ -185,12 +185,12 @@
 
   <div class="gh-wrap reveal">
    <div class="gh-board">
-    <div class="sim" role="group" aria-label="simulation">
+    <div class="sim" role="group" aria-label="محاكاة الكهرباء" data-aria-en="Power simulation">
      <button type="button" data-mode="normal" aria-pressed="true"><span lang="ar">تشغيل عادي</span><span lang="en">Normal day</span></button>
      <button type="button" data-mode="cut" aria-pressed="false"><span lang="ar">انقطاع بدون تخزين</span><span lang="en">Outage, no storage</span></button>
      <button type="button" data-mode="saya" aria-pressed="false"><span lang="ar">انقطاع مع SAYA</span><span lang="en">Outage with SAYA</span></button>
     </div>
-    <svg viewBox="0 0 720 430" class="gh mode-normal" id="gh" role="img" aria-label="Greenhouse energy diagram">
+    <svg viewBox="0 0 720 430" class="gh mode-normal" id="gh" role="img" aria-label="رسم الطاقة في البيت المحمي" data-aria-en="Greenhouse energy diagram">
      <defs>
       <linearGradient id="ghGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF6EE" stop-opacity=".9"/><stop offset="1" stop-color="#D3ECDC" stop-opacity=".55"/></linearGradient>
       <linearGradient id="ghPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A64C9"/><stop offset="1" stop-color="#1B3A8A"/></linearGradient>
@@ -273,8 +273,8 @@
   </div>
 
   <div class="nurs-gallery reveal">
-   <figure class="g1"><img loading="lazy" src="https://images.unsplash.com/photo-1637987327476-5c77df3cb16d?auto=format&fit=crop&w=900&q=65" alt="نباتات داخل بيت محمي" data-alt-en="Plants inside a greenhouse" onerror="this.remove()"><figcaption><span lang="ar">البيوت المحمية: تبريد ومراوح طوال اليوم</span><span lang="en">Greenhouses: cooling and fans all day</span><small>Photo: Héctor Emilio Gonzalez / Unsplash</small></figcaption></figure>
-   <figure class="g2"><img loading="lazy" src="https://images.unsplash.com/photo-1785964165816-95e058839a26?auto=format&fit=crop&w=700&q=65" alt="شتلات في أصص على طاولات مشتل" data-alt-en="Seedlings in pots on nursery benches" onerror="this.remove()"><figcaption><span lang="ar">الشتلات: ري منتظم بلا انقطاع</span><span lang="en">Seedlings: steady, uninterrupted irrigation</span><small>Photo: Aliaksei Liohenki / Unsplash</small></figcaption></figure>
+   <figure class="g1"><img loading="lazy" src="https://images.unsplash.com/photo-1637987327476-5c77df3cb16d?auto=format&fit=crop&w=900&q=65" alt="نباتات داخل بيت محمي" data-alt-en="Plants inside a greenhouse" onerror="this.remove()"><figcaption><span lang="ar">البيوت المحمية: تبريد ومراوح طوال اليوم</span><span lang="en">Greenhouses: cooling and fans all day</span><small><span lang="ar">تصوير:</span><span lang="en">Photo:</span> Héctor Emilio Gonzalez / Unsplash</small></figcaption></figure>
+   <figure class="g2"><img loading="lazy" src="https://images.unsplash.com/photo-1785964165816-95e058839a26?auto=format&fit=crop&w=700&q=65" alt="شتلات في أصص على طاولات مشتل" data-alt-en="Seedlings in pots on nursery benches" onerror="this.remove()"><figcaption><span lang="ar">الشتلات: ري منتظم بلا انقطاع</span><span lang="en">Seedlings: steady, uninterrupted irrigation</span><small><span lang="ar">تصوير:</span><span lang="en">Photo:</span> Aliaksei Liohenki / Unsplash</small></figcaption></figure>
    <a href="#quote" data-site="nursery" class="g3 proj-slot"><svg><use href="#i-greenhouse"/></svg><strong><span lang="ar">مكان مشاريع SAYA في المشاتل</span><span lang="en">Space for SAYA's nursery projects</span></strong><span lang="ar">هنا نعرض صور تركيباتكم الحقيقية وآراء العملاء بعد اعتمادها. الصور الحالية توضيحية.</span><span lang="en">Your real installations and client reviews go here once approved. Current photos are illustrative.</span></a>
   </div>
  </div>
@@ -301,7 +301,7 @@
   <div class="cfg reveal">
    <div class="board">
     <span class="badge"><span lang="ar">مسار الطاقة عندك</span><span lang="en">Your energy flow</span></span>
-    <svg viewBox="0 0 640 420" id="diagram" role="img" aria-label="energy flow">
+    <svg viewBox="0 0 640 420" id="diagram" role="img" aria-label="مسار الطاقة" data-aria-en="Energy flow">
      <path class="wire" id="w-sun" d="M490 78 C 420 78, 400 200, 360 205"/>
      <path class="wire" id="w-grid" d="M490 210 L 360 210"/>
      <path class="wire" id="w-gen" d="M490 342 C 420 342, 400 220, 360 215"/>
@@ -488,18 +488,18 @@
    <a href="tel:+966118108828" dir="ltr" style="text-align:start">+966 11 810 8828</a>
    <a href="mailto:contact@saya-saudigroup.com">contact@saya-saudigroup.com</a>
   </div>
-  <div class="bottom"><span>© 2026 SAYA INDUSTRIAL</span><span class="credit"><span lang="ar">صور الاستخدامات في "اختار موقعك" توضيحية من Unsplash: Aliaksei Liohenki، Salman Saqib، Oleg، Mustafa Fatemi، Olga Kovalski، Winston Chen، CHUTTERSNAP</span><span lang="en">Site photos in the configurator are illustrative, via Unsplash: Aliaksei Liohenki, Salman Saqib, Oleg, Mustafa Fatemi, Olga Kovalski, Winston Chen, CHUTTERSNAP</span></span><span lang="ar">الرياض، المملكة العربية السعودية</span><span lang="en">Riyadh, Saudi Arabia</span></div>
+  <div class="bottom"><span>© 2026 SAYA INDUSTRIAL</span><span class="credit"><span lang="ar">صور أنواع المواقع في قسم «كل موقع له نظام مختلف» توضيحية من Unsplash: Aliaksei Liohenki، Salman Saqib، Oleg، Mustafa Fatemi، Olga Kovalski، Winston Chen، CHUTTERSNAP</span><span lang="en">Site photos in the configurator are illustrative, via Unsplash: Aliaksei Liohenki, Salman Saqib, Oleg, Mustafa Fatemi, Olga Kovalski, Winston Chen, CHUTTERSNAP</span></span><span lang="ar">الرياض، المملكة العربية السعودية</span><span lang="en">Riyadh, Saudi Arabia</span></div>
  </div>
 </footer>
 
-<a href="tel:+966118108828" class="fab fab-call" aria-label="Call"><svg><use href="#i-phone"/></svg></a>
-<a href="https://wa.me/966569757575" target="_blank" rel="noopener" class="fab wa-link" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<a href="tel:+966118108828" class="fab fab-call" aria-label="اتصال" data-aria-en="Call"><svg><use href="#i-phone"/></svg></a>
+<a href="https://wa.me/966569757575" target="_blank" rel="noopener" class="fab wa-link" aria-label="واتساب" data-aria-en="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <div class="mbar" id="mbar">
- <a href="#quote" data-site="nursery" class="btn btn-primary"><span lang="ar">استشارة مجانية لمشتلك</span><span lang="en">Free nursery consultation</span></a>
- <a href="tel:+966118108828" class="btn btn-call" aria-label="Call"><svg style="width:22px;height:22px"><use href="#i-phone"/></svg></a>
- <a href="https://wa.me/966569757575" target="_blank" rel="noopener" class="btn btn-wa wa-link" aria-label="WhatsApp"><svg style="width:24px;height:24px"><use href="#i-wa"/></svg></a>
+ <a href="#quote" id="mbar-cta" class="btn btn-primary"><span lang="ar">استشارة مجانية لمشتلك</span><span lang="en">Free nursery consultation</span></a>
+ <a href="tel:+966118108828" class="btn btn-call" aria-label="اتصال" data-aria-en="Call"><svg style="width:22px;height:22px"><use href="#i-phone"/></svg></a>
+ <a href="https://wa.me/966569757575" target="_blank" rel="noopener" class="btn btn-wa wa-link" aria-label="واتساب" data-aria-en="WhatsApp"><svg style="width:24px;height:24px"><use href="#i-wa"/></svg></a>
 </div>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

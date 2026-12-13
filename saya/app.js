@@ -49,6 +49,7 @@ function setLang(l){
   L=l;html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
   $$('[data-ph-ar]').forEach(e=>e.placeholder=e.dataset['ph'+(l==='ar'?'Ar':'En')]);
   $$('option[data-ar]').forEach(o=>o.textContent=o.dataset[l]);
+  $$('[data-aria-en]').forEach(e=>{if(!e.dataset.ariaAr)e.dataset.ariaAr=e.getAttribute('aria-label');e.setAttribute('aria-label',l==='ar'?e.dataset.ariaAr:e.dataset.ariaEn)});
   $$('img[data-alt-en]').forEach(i=>{if(!i.dataset.altAr)i.dataset.altAr=i.alt;i.alt=l==='ar'?i.dataset.altAr:i.dataset.altEn});
   document.title=l==='ar'?'SAYA INDUSTRIAL | حلول الطاقة للمشاتل والبيوت المحمية':'SAYA INDUSTRIAL | Energy solutions for nurseries & greenhouses';
   try{localStorage.setItem('saya-lang',l)}catch(e){}
@@ -169,6 +170,7 @@ function renderSite(k,scroll){
   $('#r-points').innerHTML=s.pts.map(p=>'<li>'+p[L]+'</li>').join('');
   const p=PRODS[s.prod];$('#r-prod').dataset.prod=s.prod;$('#r-prod-img').src='img/'+p.imgs[0];$('#r-prod-name').textContent=p.name[L];
   $('#r-cta').innerHTML=s.cta[L]+'<svg><use href="#i-arrow"/></svg>';
+  {const mb=$('#mbar-cta');if(mb)mb.textContent=k==='nursery'?(L==='ar'?'استشارة مجانية لمشتلك':'Free nursery consultation'):(L==='ar'?'استشارة ودراسة مجانية':'Free consultation & study')}
   if(scroll)setTimeout(()=>$('#configurator').scrollIntoView({behavior:'smooth'}),10);
 }
 $$('#sites .site').forEach(b=>b.addEventListener('click',()=>renderSite(b.dataset.site,false)));
@@ -243,7 +245,7 @@ function renderProd(i,scroll){
    '<div class="fade"><span class="eyebrow">SAYA · '+p.id.toUpperCase()+'</span><h3>'+p.name[L]+'</h3><p style="color:var(--ink-2)">'+p.tag[L]+'</p>'+
    '<div class="big">'+p.big+'<small>'+p.u+(L==='ar'?' كحد أقصى':' max')+'</small></div>'+
    '<ul class="specs">'+p.specs.map(s=>'<li><span>'+s[0][L]+'</span><span>'+s[1][L]+'</span></li>').join('')+'</ul>'+
-   '<a href="#quote" class="btn btn-primary" data-pq="'+i+'">'+(L==='ar'?'اطلب عرض سعر لـ '+p.name.ar:'Get a quote for '+p.name.en)+'</a></div>';
+   '<a href="#quote" class="btn btn-primary" data-pq="'+i+'">'+(L==='ar'?'اطلب عرض سعر: '+p.name.ar:'Get a quote for '+p.name.en)+'</a></div>';
   if(scroll)setTimeout(()=>$('#products').scrollIntoView({behavior:'smooth'}),10);
 }
 $$('#plist .pbtn').forEach(b=>b.addEventListener('click',()=>renderProd(+b.dataset.i,false)));
