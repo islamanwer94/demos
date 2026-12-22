@@ -230,21 +230,21 @@ header.solid{padding:8px 0}
 <style>
 .work{background:var(--off)}
 .work-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:50px}
-.ed{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.ed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:200px 200px;grid-auto-rows:auto;gap:12px}
 .ph{position:relative;overflow:hidden;border-radius:var(--r);cursor:zoom-in;background:var(--ivory)}
 .ph img{width:100%;height:118%;object-fit:cover;transform:translateY(var(--py,0));transition:scale 1s var(--ease);will-change:transform}
 .ph:hover img{scale:1.05}
 .ph figcaption{position:absolute;inset:auto 0 0;padding:40px 20px 16px;color:#fff;background:linear-gradient(transparent,rgba(10,34,48,.82));font-size:13.5px;line-height:1.5}
 .ph figcaption b{display:block;font-family:Alexandria;font-size:16px;font-weight:600}
-.e1{grid-column:span 7;height:560px}.e2{grid-column:span 5;height:380px;align-self:end}
-.e3{grid-column:span 4;height:420px}.e4{grid-column:span 4;height:420px;margin-top:60px}.e5{grid-column:span 4;height:420px}
-.e6{grid-column:span 5;height:400px}.e7{grid-column:span 7;height:480px}
-.note{grid-column:span 5;align-self:start;padding:28px 0;border-top:1px solid var(--line)}
+.e1{grid-column:span 2;grid-row:span 2}.e2,.e3,.e4,.e5{grid-column:span 1}
+.ed .ph img{position:absolute;inset:-9% 0 auto;height:118%;width:100%}.e7{display:none}
+
+.note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 30px;padding:22px 0 0;margin-top:6px;border-top:1px solid var(--line)}.note p{max-width:560px}.note .tags{margin-top:0}
 .note b{font-family:Alexandria;font-size:20px;display:block;margin-bottom:8px;font-weight:600}
 .note p{color:var(--mut)}
 .note .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .note .tags span{font-family:Alexandria;font-size:13px;background:#fff;border:1px dashed var(--copper);color:var(--copper-ink);padding:6px 12px;border-radius:4px}
-@media(max-width:900px){.work-head{grid-template-columns:1fr}.ed{grid-template-columns:1fr 1fr;gap:12px}.e1,.e7{grid-column:span 2;height:340px;margin:0}.e2,.e3,.e4,.e5,.e6{grid-column:span 1;height:240px;margin:0}.note{grid-column:span 2}}
+@media(max-width:900px){.work-head{grid-template-columns:1fr}.ed{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,150px);gap:8px}.e1{grid-column:span 2;grid-row:span 2}}
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,34,48,.94);display:none;place-items:center;padding:24px;cursor:zoom-out}
 .lightbox.on{display:grid}
 .lightbox img{max-height:88vh;border-radius:var(--r)}
@@ -252,8 +252,8 @@ header.solid{padding:8px 0}
 <section class="sec work" id="work">
  <div class="wrap">
   <div class="work-head">
-   <div><span class="kick rv" data-t="wKick">شغلنا الحقيقي</span><h2 class="rv" data-t="wTitle">صور من نقلاتنا، مش من النت</h2><p class="lead rv" data-t="wLead">دي بيوت نقلناها فعلًا. شوف التغليف والتسجيل بنفسك قبل ما تقرر.</p></div>
-   <a class="btn btn-navy wa rv" href="#" data-msg="photos"><span data-t="wCta">اطلب صور أكتر</span></a>
+   <div><span class="kick rv" data-t="wKick">من شغلنا</span><h2 class="rv" data-t="wTitle">شغلنا بيتكلم عننا</h2><p class="lead rv" data-t="wLead">كل صورة هنا من بيت نقلناه بإيدينا: تغليف بطبقات، وكل قطعة عليها اسمها ومكانها، عشان توصل زي ما سبتها.</p></div>
+   <a class="btn btn-navy wa rv" href="#" data-msg="photos"><span data-t="wCta">شوف نماذج أكتر على واتساب</span></a>
   </div>
   <div class="ed">
    <figure class="ph e1 clip" data-src="im/villa-labels.webp"><img src="im/villa-labels-s.webp" srcset="im/villa-labels-s.webp 480w, im/villa-labels.webp 864w" sizes="(max-width:900px) 50vw, 600px" alt="" loading="lazy" decoding="async"><figcaption><b data-t="c1">فيلا كاملة قبل التحميل</b><span data-t="c1d">كل قطعة متغلفة ومكتوب عليها مكانها</span></figcaption></figure>
@@ -598,7 +598,7 @@ const EN={brand:'Al Duha Transport',nServices:'Services',nWork:'Our work',nJourn
 s1:'Household furniture',s1s:'Full apartments and villas',s2:'Home appliances',s2s:'Custom packing per appliance',s3:'Boxes and small parcels',s3s:'From a single box',s4:'Land and sea freight',s4s:'On clear schedules',s5:'Secure storage',s5s:'Daily, weekly or monthly',s6:'Commercial cargo',s6s:'For businesses and shops',
 hKick:'UAE to Egypt · door to door',hTitle:'<span class="ln"><span>Your whole home,</span></span><span class="ln"><span>in Egypt before you</span></span>',hSub:'From your door in the UAE to your door in Egypt. Furniture, appliances and personal shipments, moved with care and expertise.',hCta1:'Estimate your shipment',hCta2:'Free survey on WhatsApp',uae:'UAE',egypt:'Egypt',
 stTitle:'The journey starts at your door',stLead:'One team collects, packs, ships and delivers. You follow along on WhatsApp, we handle the rest.',w1:'Your door in the UAE',w1d:'Pickup from any emirate',w2:'Packing and labelling',w2d:'Every box named by room',w3:'Land or sea freight',w3d:'On clear schedules',w4:'Your door in Egypt',w4d:'Delivery and setup',
-wKick:'Real work',wTitle:'Photos of our moves, not stock',wLead:'These are homes we actually moved. See the packing and labelling for yourself.',wCta:'Ask for more photos',c1:'A full villa before loading',c1d:'Every piece wrapped and marked with its place',c2:'From door to truck',c3:'A full majlis, wrapped',c4:'Al Duha boxes',c5:'Ready for Egypt',c7:'Rugs, decor and mirrors',c7d:'Double protection for delicate pieces',nT:'Every box carries its room name',nD:'So when it lands in Egypt, everything goes straight to its place without opening the wrong box.',tg1:'Bedroom 1',tg2:'Kitchen · fragile glass',tg3:'Living room · books',
+wKick:'Our work',wTitle:'Our work speaks for us',wLead:'Every photo here is a home we moved by hand: layered packing, every piece labelled with its place, so it arrives the way you left it.',wCta:'See more on WhatsApp',c1:'A full villa before loading',c1d:'Every piece wrapped and marked with its place',c2:'From door to truck',c3:'A full majlis, wrapped',c4:'Al Duha boxes',c5:'Ready for Egypt',c7:'Rugs, decor and mirrors',c7d:'Double protection for delicate pieces',nT:'Every box carries its room name',nD:'So when it lands in Egypt, everything goes straight to its place without opening the wrong box.',tg1:'Bedroom 1',tg2:'Kitchen · fragile glass',tg3:'Living room · books',
 svKick:'Services',svTitle:'Everything you need to move your life to Egypt',svLead:'Pick a service and we\'ll prepare the estimate or reply on WhatsApp.',
 jKick:'The journey',jTitle:'From pickup to delivery',jLead:'Four clear steps, with us on WhatsApp the whole way. Tap any step for details.',p1:'Survey and quote',p1d:'At home or by video on WhatsApp, with a clear price before we start.',p2:'Professional packing',p2d:'Our team dismantles and wraps everything, labelling each piece by room.',p3:'Shipping and updates',p3d:'Land or sea, with WhatsApp updates until your shipment arrives in Egypt.',p4:'Delivery and setup',p4d:'To your door in any governorate, reassembled and in place.',
 eKick:'Shipment calculator',eTitle:'Know your shipment size in 4 steps',eLead:'Choose the details and send a ready request on WhatsApp for a fast quote.',st1:'Type',st2:'Size',st3:'Route',st4:'Extras',q1:'What are you shipping?',tFurn:'Household',tFurnS:'Apartment or villa',tApp:'Appliances only',tAppS:'Fridge, washer, TV',tBox:'Boxes',tBoxS:'Personal items and gifts',tBiz:'Commercial',tBizS:'Goods and equipment',q2:'How big is the home?',z1:'Studio',z2:'1 bedroom',z3:'2 bedrooms',z4:'3 bedrooms',z5:'Villa',q3:'From where, to where, and how?',fFrom:'Pickup from',fTo:'Deliver to',mLand:'Land',mSea:'Sea',mAny:'Suggest the best',q4:'Any extra services?',x1:'Full packing',x2:'Dismantle and assemble',x3:'Storage',back:'Back',nextB:'Next',oLabel:'Estimated volume',oType:'Type',oRoute:'Route',oMode:'Method',oExtras:'Extras',oNote:'This is an initial estimate. The final price is set after the free survey.',oSend:'Send request on WhatsApp',
@@ -683,7 +683,7 @@ js.forEach(b=>b.addEventListener('click',()=>{manual=+b.dataset.i;lastY=scrollY;
 
 /* parallax + reveals */
 const par=$$('.ph img'),fbg=$('.final .bg');
-function parallax(){const vh=innerHeight;par.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2)/vh;im.style.setProperty('--py',(-8-c*8).toFixed(2)+'%')});const r=fbg.parentElement.getBoundingClientRect();if(r.top<vh&&r.bottom>0)fbg.style.setProperty('--py',((r.top/vh)*-40).toFixed(1)+'px')}
+function parallax(){const vh=innerHeight;par.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const c=(r.top+r.height/2-vh/2)/vh;im.style.setProperty('--py',(-c*6).toFixed(2)+'%')});const r=fbg.parentElement.getBoundingClientRect();if(r.top<vh&&r.bottom>0)fbg.style.setProperty('--py',((r.top/vh)*-40).toFixed(1)+'px')}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{route();sail();if(!reduce)parallax();tick=false})},{passive:true});
 addEventListener('resize',()=>{route();sail()});
