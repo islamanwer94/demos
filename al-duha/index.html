@@ -10,7 +10,7 @@
 <meta property="og:description" content="نقل عفش وأجهزة وشحنات شخصية من الإمارات إلى مصر، من الباب للباب.">
 <meta property="og:image" content="im/og.jpg">
 <meta name="theme-color" content="#102A3A">
-<link rel="preload" as="image" href="im/h1-s.webp" imagesrcset="im/h1-s.webp 640w, im/h1.webp 1080w" imagesizes="(max-width:900px) 92vw, 600px">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <meta name="description" content="نقل عفش وأجهزة وشحنات شخصية من الإمارات إلى مصر، من الباب للباب، بعناية واحتراف.">
 <link rel="preload" href="fonts/alexandria-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +24,7 @@
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* VOICE calm, assured, human · IDEA a relocation logbook: real homes, wrapped and labelled, travelling from one door to another · PICTURE the company's own photos, slowly moving, plus a single copper route line that follows the reader · COLOUR ivory and off-white grounds, midnight navy for cinematic bands, copper only for action and route · TYPE Alexandria display, IBM Plex Sans Arabic text */
-:root{--navy:#102A3A;--teal:#1C4658;--copper:#C58E55;--copper-ink:#8A5A2B;--ivory:#EDE9E1;--off:#FAFAF8;--ink:#14202A;--mut:#5E6A72;--line:#DCD6CB;--r:8px;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--navy:#0A2230;--teal:#0B5878;--copper:#42B0D5;--copper-ink:#0B5878;--sky-soft:#9FDCF0;--ivory:#EEF4F7;--off:#FFFFFF;--ink:#101820;--mut:#56656E;--line:#D8E2E8;--r:8px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--ink);background:var(--off);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -37,13 +37,13 @@ img{max-width:100%;display:block}
 .sec{padding:clamp(76px,9vw,120px) 0}
 .sec h2{font-size:clamp(28px,4vw,46px);margin:12px 0 14px}
 .lead{color:var(--mut);font-size:17px;max-width:600px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;border:1.5px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);font-family:inherit;min-height:50px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;border:1.5px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);font-family:inherit;min-height:50px}
 .btn:hover{transform:translateY(-2px)}
 .btn-cu{background:var(--copper);color:var(--navy)}
-.btn-cu:hover{background:#D49D64}
+.btn-cu:hover{background:#6BC5E4}
 .btn-line{color:#fff;border-color:rgba(255,255,255,.5)}
 .btn-line:hover{background:#fff;color:var(--navy)}
-.btn-navy{background:var(--navy);color:#fff}
+.btn-navy{background:#111;color:#fff}
 .btn-navy:hover{background:var(--teal)}
 svg.i{width:20px;height:20px;flex:none}
 :focus-visible{outline:2px solid var(--copper);outline-offset:3px}
@@ -57,37 +57,36 @@ svg.i{width:20px;height:20px;flex:none}
 <body>
 
 <style>
-header{position:fixed;inset:0 0 auto;z-index:50;padding:18px 0;transition:background .35s,padding .35s,box-shadow .35s}
-header.solid{background:rgba(250,250,248,.96);backdrop-filter:blur(10px);padding:10px 0;box-shadow:0 1px 0 var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff}
-header.solid .brand{color:var(--ink)}
-.brand .chip{background:#fff;border-radius:8px;padding:4px 7px;display:grid;place-items:center}
-.brand .chip img{height:38px;width:auto}
-.brand b{font-family:Alexandria;font-size:17px;display:block;line-height:1.2}
-.brand small{font-size:11px;opacity:.7;letter-spacing:.05em}
+header{position:fixed;inset:0 0 auto;z-index:50;padding:14px 0;transition:padding .35s}
+header.solid{padding:8px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;padding:8px 10px 8px 14px;box-shadow:0 10px 30px -14px rgba(10,34,48,.45);border:1px solid rgba(255,255,255,.6)}
+[dir=rtl] .nav{padding:8px 14px 8px 10px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.brand .chip{display:grid;place-items:center}
+.brand .chip img{height:40px;width:auto}
+.brand b{font-family:Alexandria;font-size:16px;display:block;line-height:1.2}
+.brand small{font-size:10.5px;color:var(--mut);letter-spacing:.05em}
 .menu{display:flex;align-items:center;gap:2px}
-.menu>a,.menu>.dd>button{color:#fff;padding:10px 13px;border-radius:999px;font-size:14.5px;background:none;border:0;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s}
-header.solid .menu>a,header.solid .menu>.dd>button{color:var(--ink)}
-.menu>a:hover,.menu>.dd>button:hover{background:rgba(255,255,255,.12)}
-header.solid .menu>a:hover,header.solid .menu>.dd>button:hover{background:var(--ivory)}
+.menu>a,.menu>.dd>button{color:var(--ink);padding:9px 12px;border-radius:10px;font-size:14.5px;background:none;border:0;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s,color .2s}
+.menu>a:hover,.menu>.dd>button:hover{background:var(--ivory);color:var(--teal)}
 .dd{position:relative}
-.dd-panel{position:absolute;top:calc(100% + 8px);inset-inline-start:0;width:330px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 28px 50px -28px rgba(16,42,58,.45);opacity:0;visibility:hidden;transform:translateY(6px);transition:.25s var(--ease)}
+.dd-panel{position:absolute;top:calc(100% + 14px);inset-inline-start:0;width:340px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 28px 50px -28px rgba(10,34,48,.5);opacity:0;visibility:hidden;transform:translateY(6px);transition:.25s var(--ease)}
 .dd:hover .dd-panel,.dd:focus-within .dd-panel{opacity:1;visibility:visible;transform:none}
 .dd-panel a{display:flex;gap:12px;padding:11px;border-radius:10px;align-items:center;transition:background .2s}
 .dd-panel a:hover{background:var(--ivory)}
 .dd-panel .th{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
 .dd-panel b{font-size:14.5px;display:block;color:var(--ink);line-height:1.4}
 .dd-panel span{font-size:12.5px;color:var(--mut);line-height:1.4}
-.actions{display:flex;gap:10px;align-items:center}
-.lang{color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 14px;font-size:13px;background:none;cursor:pointer;font-family:Alexandria;min-height:40px}
-header.solid .lang{color:var(--ink);border-color:var(--line)}
-.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:6px}
-header.solid .burger{color:var(--ink)}
-@media(max-width:980px){.menu{display:none}.burger{display:block}.actions .btn{display:none}
-.menu.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;inset-inline:4%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 20px 40px -10px rgba(0,0,0,.3)}
-.menu.open>a,.menu.open>.dd>button{color:var(--ink)}
-.menu.open .dd-panel{position:static;opacity:1;visibility:visible;transform:none;width:auto;box-shadow:none;border:0}}
+.actions{display:flex;gap:8px;align-items:center}
+.lang{color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;background:none;cursor:pointer;font-family:Alexandria;min-height:40px}
+.lang:hover{border-color:var(--teal)}
+.hcta{background:#111;color:#fff;min-height:42px;padding:9px 18px;border-radius:10px}
+.hcta:hover{background:var(--teal)}
+.burger{display:none;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px}
+@media(max-width:1060px){.menu{display:none}.burger{display:block}.actions .hcta{display:none}
+.menu.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:calc(100% + 8px);inset-inline:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 20px 40px -10px rgba(0,0,0,.3)}
+.menu.open .dd-panel{position:static;opacity:1;visibility:visible;transform:none;width:auto;box-shadow:none;border:0}
+.nav{position:relative}}
 @media(max-width:600px){.brand div{display:none}}
 </style>
 <header id="hdr">
@@ -113,53 +112,63 @@ header.solid .burger{color:var(--ink)}
   </nav>
   <div class="actions">
    <button class="lang" id="langBtn">EN</button>
-   <a class="btn btn-cu wa" href="#" data-msg="hello" style="min-height:42px;padding:9px 18px"><span data-t="ctaTop">كلمنا واتساب</span></a>
+   <a class="btn hcta wa" href="#" data-msg="hello"><span data-t="ctaTop">كلمنا واتساب</span></a>
    <button class="burger" id="burger" aria-label="menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
  </div>
 </header>
 
 <style>
-.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:clamp(108px,13vh,150px) 0 clamp(56px,8vh,90px);min-height:min(100svh,920px);display:flex;align-items:center}
-.hero .lines{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
-.hero .lines path{fill:none;stroke:rgba(232,201,164,.22);stroke-width:1;stroke-dasharray:2 9;animation:flow 40s linear infinite}
-.hero .lines path:nth-child(2){animation-duration:55s;stroke:rgba(255,255,255,.1)}
-.hero .lines path:nth-child(3){animation-duration:70s}
-@keyframes flow{to{stroke-dashoffset:-600}}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero .kick{color:#E8C9A4}.hero .kick::before{background:var(--copper)}
-.hero h1{font-size:clamp(36px,4.3vw,60px);font-weight:700;margin:16px 0 18px;line-height:1.12}
+.hero{position:relative;min-height:min(100svh,940px);color:#fff;overflow:hidden;background:var(--navy);display:flex;align-items:flex-end;padding:140px 0 56px}
+.hero .ph-bg{position:absolute;inset:0}
+.hero .ph-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease}
+.hero .ph-bg img.on{opacity:1;animation:kb 12s linear forwards}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.13)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,34,48,.92) 0%,rgba(10,34,48,.35) 45%,rgba(10,34,48,.15) 70%,rgba(10,34,48,.45) 100%)}
+[dir=rtl] .hero .shade::after,[dir=ltr] .hero .shade::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(10,34,48,.6),transparent 60%)}
+[dir=ltr] .hero .shade::after{background:linear-gradient(to right,rgba(10,34,48,.6),transparent 60%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end;width:min(1200px,92%)}
+.hero .kick{color:var(--sky-soft)}.hero .kick::before{background:var(--copper)}
+.hero h1{font-size:clamp(40px,6vw,84px);font-weight:700;margin:16px 0 18px;line-height:1.05;letter-spacing:0}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
-.hero h1 .ln>span{display:inline-block;white-space:nowrap;transform:translateY(105%);animation:up 1s var(--ease) forwards}
-.hero h1 .ln:nth-child(2)>span{animation-delay:.15s;color:#E8C9A4}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards;white-space:nowrap}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.15s;color:var(--sky-soft)}
 @keyframes up{to{transform:none}}
-.hero p.sub{font-size:clamp(16px,1.4vw,18px);color:rgba(255,255,255,.82);max-width:500px;opacity:0;animation:fade .9s .45s forwards}
+.hero p.sub{font-size:clamp(16px,1.4vw,19px);color:rgba(255,255,255,.86);max-width:540px;opacity:0;animation:fade .9s .45s forwards}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;opacity:0;animation:fade .9s .6s forwards}
-.facts-row{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.78);opacity:0;animation:fade .9s .75s forwards}
-.facts-row li{display:flex;align-items:center;gap:8px}
-.facts-row svg{width:16px;height:16px;color:var(--copper);flex:none}
 @keyframes fade{to{opacity:1}}
-.frame-wrap{position:relative;opacity:0;animation:fade 1.1s .2s forwards}
-.frame{position:relative;aspect-ratio:5/4;border-radius:14px;overflow:hidden;background:var(--teal);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
-.frame img.on{opacity:1;animation:kb 9s linear forwards}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
-.frame .cap{position:absolute;inset:auto 0 0;padding:44px 18px 14px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(16,42,58,.78));display:flex;justify-content:space-between;align-items:end;gap:12px}
-.dots{display:flex;gap:4px;flex:none}
-.dots button{width:34px;height:28px;background:none;border:0;cursor:pointer;position:relative;padding:0}
-.dots button::before,.dots button::after{content:"";position:absolute;inset-inline:4px;top:50%;height:2px;border-radius:2px;background:rgba(255,255,255,.35)}
-.dots button::after{background:#fff;inset-inline-end:auto;width:0}
-.dots button.on::after{animation:prog 7s linear forwards}
-@keyframes prog{to{width:calc(100% - 8px)}}
-.rcard{position:absolute;inset-inline-start:-22px;top:26px;background:var(--off);color:var(--ink);border-radius:12px;padding:12px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);min-width:230px}
-.rcard small{display:block;font-size:11.5px;color:var(--mut)}
-.rcard .rr{display:flex;align-items:center;gap:10px;font-family:Alexandria;font-weight:600;font-size:14px;margin-top:4px}
-.rcard svg{flex:1;height:12px;min-width:80px}
-@media(max-width:900px){.hero{min-height:0;padding-top:104px}.hero-grid{grid-template-columns:1fr}.rcard{inset-inline-start:12px;top:12px;min-width:0}}
-@media(max-width:600px){.hero h1 .ln>span{white-space:normal}.hero .ctas .btn{flex:1 1 100%;justify-content:center}.facts-row{font-size:13px}.frame{aspect-ratio:4/3.4}}
+.hero .btn-cu{border-radius:10px}.hero .btn-line{border-radius:10px}
+.label{position:relative;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);opacity:0;animation:fadeUp 1s .5s var(--ease) forwards;max-width:360px;justify-self:end}
+[dir=ltr] .label{justify-self:start}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.label .lt{display:flex;justify-content:space-between;align-items:center;background:var(--copper);color:var(--navy);padding:10px 16px;font-family:Alexandria;font-size:12.5px;font-weight:600}
+.label .lb{padding:16px}
+.label .rt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.label .rt b{font-family:Alexandria;font-size:26px;line-height:1;display:block}
+.label .rt small{font-size:12px;color:var(--mut)}
+.label .rt svg{flex:1;height:16px}
+.label dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:16px 0 14px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px}
+.label dt{color:var(--mut);font-size:11.5px}
+.label dd{font-weight:600}
+.label .bc{display:flex;align-items:flex-end;gap:12px}
+.label .bc i{flex:1;height:34px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 13px)}
+.label .bc span{font-family:Alexandria;font-size:11px;color:var(--mut);direction:ltr}
+.hdots{display:flex;gap:6px;margin-top:22px}
+.hdots button{width:40px;height:24px;background:none;border:0;cursor:pointer;position:relative;padding:0}
+.hdots button::before,.hdots button::after{content:"";position:absolute;inset-inline:0;top:50%;height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
+.hdots button::after{background:#fff;inset-inline-end:auto;width:0}
+.hdots button.on::after{animation:prog 7s linear forwards}
+@keyframes prog{to{width:100%}}
+@media(max-width:900px){.hero{padding-top:120px}.hero-grid{grid-template-columns:1fr;gap:28px}.label{justify-self:stretch;max-width:none}}
+@media(max-width:600px){.hero h1 .ln>span{white-space:normal}.hero .ctas .btn{flex:1 1 100%;justify-content:center}.label dl{grid-template-columns:1fr 1fr}}
 </style>
 <section class="hero" id="top">
- <svg class="lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M1500 140 C 1100 60, 900 420, 520 360 S 80 520, -80 760"/><path d="M1500 420 C 1180 300, 980 700, 620 640 S 140 820, -60 900"/><path d="M1500 20 C 1200 220, 760 120, 400 220 S 40 260, -80 420"/></svg>
+ <div class="ph-bg" aria-hidden="true">
+  <img class="slide on" src="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?auto=format&fit=crop&w=1400&q=70" srcset="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?auto=format&fit=crop&w=800&h=1200&q=65 800w, https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?auto=format&fit=crop&w=1400&q=70 1400w, https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?auto=format&fit=crop&w=2000&q=70 2000w" sizes="100vw" alt="" fetchpriority="high">
+  <img class="slide" data-srcset="https://images.unsplash.com/photo-1670121180583-39ab653a071c?auto=format&fit=crop&w=800&h=1200&q=65 800w, https://images.unsplash.com/photo-1670121180583-39ab653a071c?auto=format&fit=crop&w=1400&q=70 1400w, https://images.unsplash.com/photo-1670121180583-39ab653a071c?auto=format&fit=crop&w=2000&q=70 2000w" sizes="100vw" alt="">
+  <img class="slide" data-srcset="https://images.unsplash.com/photo-1785761607935-9640ac2ed483?auto=format&fit=crop&w=800&h=1200&q=65 800w, https://images.unsplash.com/photo-1785761607935-9640ac2ed483?auto=format&fit=crop&w=1400&q=70 1400w, https://images.unsplash.com/photo-1785761607935-9640ac2ed483?auto=format&fit=crop&w=2000&q=70 2000w" sizes="100vw" alt="">
+ </div>
+ <div class="shade"></div>
  <div class="wrap hero-grid">
   <div>
    <span class="kick" data-t="hKick">من الإمارات إلى مصر · من الباب للباب</span>
@@ -169,21 +178,21 @@ header.solid .burger{color:var(--ink)}
     <a class="btn btn-cu wa" href="#" data-msg="survey"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg><span data-t="hCta2">معاينة مجانية عبر واتساب</span></a>
     <a class="btn btn-line" href="#estimate"><span data-t="hCta1">احسب شحنتك</span><svg class="i flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6 6-6-6 6-6"/></svg></a>
    </div>
-   <ul class="facts-row">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5 9-10"/></svg><span data-t="hf1">استلام من أي إمارة</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5 9-10"/></svg><span data-t="hf2">تسليم لأي محافظة</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5 9-10"/></svg><span data-t="hf3">كل كرتونة باسم أوضتها</span></li>
-   </ul>
+   <div class="hdots"><button class="on" data-i="0" aria-label="1"></button><button data-i="1" aria-label="2"></button><button data-i="2" aria-label="3"></button></div>
   </div>
-  <div class="frame-wrap">
-   <div class="frame">
-    <img class="slide on" src="im/h1-s.webp" srcset="im/h1-s.webp 640w, im/h1.webp 1080w" sizes="(max-width:900px) 92vw, 600px" alt="فيلا مغلفة وجاهزة للتحميل" fetchpriority="high" decoding="async">
-    <img class="slide" data-srcset="im/h2-s.webp 640w, im/h2.webp 1080w" sizes="(max-width:900px) 92vw, 600px" alt="" decoding="async">
-    <img class="slide" data-srcset="im/h3-s.webp 640w, im/h3.webp 1080w" sizes="(max-width:900px) 92vw, 600px" alt="" decoding="async">
-    <div class="cap"><span id="hcap">صورة حقيقية · صالة فيلا في دبي جاهزة للتحميل</span><div class="dots"><button class="on" data-i="0" aria-label="1"></button><button data-i="1" aria-label="2"></button><button data-i="2" aria-label="3"></button></div></div>
+  <a class="label" href="#estimate" aria-label="احسب شحنتك">
+   <div class="lt"><span data-t="lbT">بوليصة شحن</span><span dir="ltr">AL DUHA · UAE → EG</span></div>
+   <div class="lb">
+    <div class="rt"><div><b>DXB</b><small data-t="uae">الإمارات</small></div><svg viewBox="0 0 120 16" preserveAspectRatio="none" aria-hidden="true"><line x1="4" y1="8" x2="116" y2="8" stroke="#D8E2E8" stroke-width="2" stroke-dasharray="4 5"/><circle r="4" cy="8" fill="#42B0D5"><animate attributeName="cx" values="116;4" dur="3.5s" repeatCount="indefinite"/></circle></svg><div style="text-align:end"><b>CAI</b><small data-t="egypt">مصر</small></div></div>
+    <dl>
+     <div><dt data-t="lb1">الاستلام</dt><dd data-t="lb1v">من باب بيتك</dd></div>
+     <div><dt data-t="lb2">التسليم</dt><dd data-t="lb2v">لأي محافظة</dd></div>
+     <div><dt data-t="lb3">التغليف</dt><dd data-t="lb3v">طبقات + تسجيل</dd></div>
+     <div><dt data-t="lb4">المعاينة</dt><dd data-t="lb4v">مجانية بالفيديو</dd></div>
+    </dl>
+    <div class="bc"><i></i><span>DT · 0555534742</span></div>
    </div>
-   <div class="rcard"><small data-t="rcT">خط سير الشحنة</small><div class="rr"><span data-t="uae">الإمارات</span><svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><line x1="4" y1="6" x2="116" y2="6" stroke="#DCD6CB" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="116" cy="6" r="3.5" fill="#102A3A"/><circle cx="4" cy="6" r="3.5" fill="#C58E55"/><circle r="3" cy="6" fill="#C58E55"><animate attributeName="cx" values="116;4" dur="4s" repeatCount="indefinite"/></circle></svg><span data-t="egypt">مصر</span></div></div>
-  </div>
+  </a>
  </div>
 </section>
 
@@ -199,7 +208,7 @@ header.solid .burger{color:var(--ink)}
 .wp.s,.wp.e,[dir=ltr] .wp.s,[dir=ltr] .wp.e{transform:none}.wp.s{text-align:start}.wp.e{text-align:end}.wp.s i{margin-inline-start:0}.wp.e i{margin-inline-end:0}
 .wp b{display:block;font-family:Alexandria;color:var(--ink);font-size:14px;font-weight:600}
 .wp i{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 10px;background:var(--off);border:2px solid var(--line);transition:.5s}
-.wp.on i{background:var(--copper);border-color:var(--copper);box-shadow:0 0 0 6px rgba(197,142,85,.18)}
+.wp.on i{background:var(--copper);border-color:var(--copper);box-shadow:0 0 0 6px rgba(66,176,213,.18)}
 @media(max-width:700px){.routebox{height:auto;margin-top:26px;display:grid;gap:0;border-inline-start:2px solid var(--line);padding-inline-start:20px}.routebox svg{display:none}.wp,.wp.s,.wp.e,[dir=ltr] .wp{position:relative;inset:auto!important;top:auto!important;transform:none;width:auto;text-align:start;padding:0 0 22px;display:block}.wp i{position:absolute;inset-inline-start:-29px;top:4px;margin:0}.wp span{display:block}}
 </style>
 <section class="start" aria-label="journey start">
@@ -225,7 +234,7 @@ header.solid .burger{color:var(--ink)}
 .ph{position:relative;overflow:hidden;border-radius:var(--r);cursor:zoom-in;background:var(--ivory)}
 .ph img{width:100%;height:118%;object-fit:cover;transform:translateY(var(--py,0));transition:scale 1s var(--ease);will-change:transform}
 .ph:hover img{scale:1.05}
-.ph figcaption{position:absolute;inset:auto 0 0;padding:40px 20px 16px;color:#fff;background:linear-gradient(transparent,rgba(16,42,58,.82));font-size:13.5px;line-height:1.5}
+.ph figcaption{position:absolute;inset:auto 0 0;padding:40px 20px 16px;color:#fff;background:linear-gradient(transparent,rgba(10,34,48,.82));font-size:13.5px;line-height:1.5}
 .ph figcaption b{display:block;font-family:Alexandria;font-size:16px;font-weight:600}
 .e1{grid-column:span 7;height:560px}.e2{grid-column:span 5;height:380px;align-self:end}
 .e3{grid-column:span 4;height:420px}.e4{grid-column:span 4;height:420px;margin-top:60px}.e5{grid-column:span 4;height:420px}
@@ -236,7 +245,7 @@ header.solid .burger{color:var(--ink)}
 .note .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .note .tags span{font-family:Alexandria;font-size:13px;background:#fff;border:1px dashed var(--copper);color:var(--copper-ink);padding:6px 12px;border-radius:4px}
 @media(max-width:900px){.work-head{grid-template-columns:1fr}.ed{grid-template-columns:1fr 1fr;gap:12px}.e1,.e7{grid-column:span 2;height:340px;margin:0}.e2,.e3,.e4,.e5,.e6{grid-column:span 1;height:240px;margin:0}.note{grid-column:span 2}}
-.lightbox{position:fixed;inset:0;z-index:100;background:rgba(16,42,58,.94);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,34,48,.94);display:none;place-items:center;padding:24px;cursor:zoom-out}
 .lightbox.on{display:grid}
 .lightbox img{max-height:88vh;border-radius:var(--r)}
 </style>
@@ -299,7 +308,7 @@ header.solid .burger{color:var(--ink)}
 .xbg.ld{opacity:.16}
 .journey .xbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--navy),transparent 40%,transparent 60%,var(--navy))}
 .journey .lead{color:rgba(255,255,255,.68)}
-.journey .kick{color:#E8C9A4}
+.journey .kick{color:#9FDCF0}
 .voyage{position:relative;margin-top:50px;height:170px}
 .voyage svg.sea{position:absolute;inset:auto 0 0;width:100%;height:60px}
 .ship{position:absolute;bottom:22px;width:300px;inset-inline-start:0;transition:transform .9s var(--ease)}
@@ -310,14 +319,14 @@ header.solid .burger{color:var(--ink)}
 .jsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:64px}
 .jstep{background:none;border:0;border-top:1px solid rgba(255,255,255,.18);color:#fff;text-align:start;font-family:inherit;padding:20px 0 0;cursor:pointer;opacity:.62;transition:opacity .5s,border-color .5s}
 .jstep.on{opacity:1;border-color:var(--copper)}
-.jstep small{font-family:Alexandria;color:#E8C9A4;font-size:12.5px}
+.jstep small{font-family:Alexandria;color:#9FDCF0;font-size:12.5px}
 .jstep h4{font-size:18px;margin:4px 0 6px}
 .jstep p{color:rgba(255,255,255,.68);font-size:14px;line-height:1.7}
 @media(max-width:800px){.jsteps{grid-template-columns:1fr 1fr;row-gap:28px}.ship{width:200px}.voyage{height:140px}}
 @media(max-width:480px){.ship{width:160px}}
 </style>
 <section class="sec journey" id="journey">
- <div class="xbg" data-bg="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?auto=format&fit=crop&w=1600&q=60" aria-hidden="true"></div>
+ <div class="xbg" data-bg="https://images.unsplash.com/photo-1597139416651-bf9a3b3e9014?auto=format&fit=crop&w=1600&q=60" aria-hidden="true"></div>
  <div class="wrap">
   <span class="kick rv" data-t="jKick">رحلة الشحنة</span>
   <h2 class="rv" data-t="jTitle">من لحظة الاستلام لحد التسليم</h2>
@@ -327,7 +336,7 @@ header.solid .burger{color:var(--ink)}
     <path d="M4 80H292L280 106H30Z"/><path d="M30 96H282" stroke-opacity=".4"/>
     <rect x="246" y="40" width="34" height="40"/><path d="M251 50h24M251 58h24" stroke-opacity=".6"/><rect x="258" y="26" width="12" height="14"/>
     <g stroke-opacity=".85"><rect x="30" y="62" width="40" height="18"/><rect x="72" y="62" width="40" height="18"/><rect x="114" y="62" width="40" height="18"/><rect x="156" y="62" width="40" height="18"/><rect x="198" y="62" width="40" height="18"/><rect x="51" y="44" width="40" height="18"/><rect x="135" y="44" width="40" height="18"/><rect x="177" y="44" width="40" height="18"/><rect x="156" y="26" width="40" height="18"/></g>
-    <rect x="93" y="44" width="40" height="18" fill="#C58E55" stroke="#E8C9A4"/></g><text id="shipTxt" x="113" y="56.5" text-anchor="middle" font-family="Alexandria" font-size="8" fill="#102A3A" stroke="none">AL DUHA</text>
+    <rect x="93" y="44" width="40" height="18" fill="#42B0D5" stroke="#9FDCF0"/></g><text id="shipTxt" x="113" y="56.5" text-anchor="middle" font-family="Alexandria" font-size="8" fill="#102A3A" stroke="none">AL DUHA</text>
    </svg></div>
    <svg class="sea" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 20 Q 30 12 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20 T 540 20 T 600 20 T 660 20 T 720 20 T 780 20 T 840 20 T 900 20 T 960 20 T 1020 20 T 1080 20 T 1140 20 T 1200 20 T 1260 20" stroke="rgba(255,255,255,.35)" fill="none" stroke-width="1.2"><animateTransform attributeName="transform" type="translate" values="0 0;-60 0" dur="3.5s" repeatCount="indefinite"/></path><path d="M0 40H1200" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 10"/></svg>
    <span class="port a" data-t="uae">الإمارات</span><span class="port b" data-t="egypt">مصر</span>
@@ -359,7 +368,7 @@ header.solid .burger{color:var(--ink)}
 .opt{border:1.5px solid var(--line);background:var(--off);border-radius:12px;padding:16px;text-align:start;font-family:inherit;font-size:15px;cursor:pointer;color:var(--ink);transition:.2s;min-height:56px}
 .opt small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .opt:hover{border-color:var(--teal)}
-.opt.act{border-color:var(--copper);background:#FBF5EE;box-shadow:inset 0 0 0 1px var(--copper)}
+.opt.act{border-color:var(--copper);background:#EEF8FC;box-shadow:inset 0 0 0 1px var(--copper)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
 .row2 label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
 select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:var(--off);color:var(--ink);cursor:pointer;min-height:50px}
@@ -367,7 +376,7 @@ select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius
 .navs .btn{min-height:46px;padding:10px 22px}
 .btn-soft{background:var(--ivory);color:var(--ink)}
 .sumc{background:var(--navy);color:#fff;border-radius:16px;padding:30px;position:sticky;top:100px}
-.sumc small{color:#E8C9A4;font-size:13px}
+.sumc small{color:#9FDCF0;font-size:13px}
 .cbm{font-family:Alexandria;font-size:clamp(54px,7vw,76px);font-weight:700;line-height:1;margin:10px 0 4px}
 .cbm span{font-size:20px;color:var(--copper)}
 .fill{height:8px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;margin:16px 0 6px}
@@ -458,9 +467,9 @@ select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius
     </g>
     <path d="M60 110 L170 100 L190 140 L178 250 L150 300 L92 300 L66 240Z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/>
     <path d="M350 250 L405 222 L452 250 L440 300 L392 312 L352 290Z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/>
-    <path id="arc" d="M405 268 C 360 120, 230 80, 128 190" fill="none" stroke="#C58E55" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="78" to="0" dur="3s" repeatCount="indefinite"/></path>
-    <circle r="6" fill="#E8C9A4"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#arc"/></animateMotion></circle>
-    <circle cx="405" cy="268" r="7" fill="#C58E55"/><circle cx="405" cy="268" r="7" fill="none" stroke="#C58E55"><animate attributeName="r" values="7;26" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.6s" repeatCount="indefinite"/></circle>
+    <path id="arc" d="M405 268 C 360 120, 230 80, 128 190" fill="none" stroke="#42B0D5" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="78" to="0" dur="3s" repeatCount="indefinite"/></path>
+    <circle r="6" fill="#9FDCF0"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#arc"/></animateMotion></circle>
+    <circle cx="405" cy="268" r="7" fill="#42B0D5"/><circle cx="405" cy="268" r="7" fill="none" stroke="#42B0D5"><animate attributeName="r" values="7;26" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.6s" repeatCount="indefinite"/></circle>
     <circle cx="128" cy="190" r="7" fill="#fff"/><circle cx="128" cy="190" r="7" fill="none" stroke="#fff"><animate attributeName="r" values="7;26" dur="2.6s" begin="1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></circle>
     <text x="400" y="345" text-anchor="middle" font-family="Alexandria" font-size="18" fill="#fff" id="mapUae">الإمارات</text>
     <text x="122" y="335" text-anchor="middle" font-family="Alexandria" font-size="18" fill="#fff" id="mapEg">مصر</text>
@@ -532,7 +541,7 @@ details p{padding:0 0 22px;color:var(--mut);max-width:620px}
 .final .wrap{position:relative}
 .final h2{font-size:clamp(32px,5vw,58px)}
 .final .lead{margin:0 auto;color:rgba(255,255,255,.75)}
-.final .kick{color:#E8C9A4}
+.final .kick{color:#9FDCF0}
 .final .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 .phone{font-family:Alexandria;margin-top:22px;color:rgba(255,255,255,.7);font-size:14px}
 footer{background:#0B1E2A;color:rgba(255,255,255,.6);padding:44px 0 26px;font-size:14px}
@@ -585,7 +594,7 @@ const SV=[
  {img:'im/warehouse',type:'storage',ar:['التخزين الآمن','لو محتاج تستنى قبل الشحن أو بعد الوصول، يومي أو أسبوعي أو شهري.','اسأل على الواتساب'],en:['Secure storage','If you need to wait before shipping or after arrival: daily, weekly or monthly.','Ask on WhatsApp']},
  {img:'im/boxes',type:'business',ar:['الشحنات التجارية','بضائع ومعدات للشركات والمحلات بتنظيم دقيق.','اطلب عرض سعر'],en:['Commercial cargo','Goods and equipment for businesses, carefully organised.','Request a quote']}];
 const CAPS={ar:['صورة حقيقية · صالة فيلا في دبي جاهزة للتحميل','صورة حقيقية · كل قطعة متسجّل عليها أوضتها','صورة حقيقية · من باب البيت للعربية'],en:['Real photo · a Dubai villa hall ready to load','Real photo · every piece labeled by room','Real photo · from the front door to the truck']};
-const EN={brand:'Al Duha Transport',nServices:'Services',nWork:'Our work',nJourney:'The journey',nEst:'Estimate',nCov:'Coverage',nFaq:'FAQ',ctaTop:'WhatsApp us',hf1:'Pickup from any emirate',hf2:'Delivery to any governorate',hf3:'Every box labelled by room',rcT:'Shipment route',
+const EN={brand:'Al Duha Transport',nServices:'Services',nWork:'Our work',nJourney:'The journey',nEst:'Estimate',nCov:'Coverage',nFaq:'FAQ',ctaTop:'WhatsApp us',lbT:'Shipping label',lb1:'Pickup',lb1v:'From your door',lb2:'Delivery',lb2v:'Any governorate',lb3:'Packing',lb3v:'Layers + labels',lb4:'Survey',lb4v:'Free by video',hf1:'Pickup from any emirate',hf2:'Delivery to any governorate',hf3:'Every box labelled by room',rcT:'Shipment route',
 s1:'Household furniture',s1s:'Full apartments and villas',s2:'Home appliances',s2s:'Custom packing per appliance',s3:'Boxes and small parcels',s3s:'From a single box',s4:'Land and sea freight',s4s:'On clear schedules',s5:'Secure storage',s5s:'Daily, weekly or monthly',s6:'Commercial cargo',s6s:'For businesses and shops',
 hKick:'UAE to Egypt · door to door',hTitle:'<span class="ln"><span>Your whole home,</span></span><span class="ln"><span>in Egypt before you</span></span>',hSub:'From your door in the UAE to your door in Egypt. Furniture, appliances and personal shipments, moved with care and expertise.',hCta1:'Estimate your shipment',hCta2:'Free survey on WhatsApp',uae:'UAE',egypt:'Egypt',
 stTitle:'The journey starts at your door',stLead:'One team collects, packs, ships and delivers. You follow along on WhatsApp, we handle the rest.',w1:'Your door in the UAE',w1d:'Pickup from any emirate',w2:'Packing and labelling',w2d:'Every box named by room',w3:'Land or sea freight',w3d:'On clear schedules',w4:'Your door in Egypt',w4d:'Delivery and setup',
@@ -646,7 +655,7 @@ function fillSel(){const f=$('#sFrom'),t=$('#sTo'),fi=f.selectedIndex,ti=t.selec
  $('#mapUae').textContent=T('uae');$('#mapEg').textContent=T('egypt')}
 function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
  $$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));$$('[data-t-html]').forEach(e=>e.innerHTML=T(e.dataset.tHtml));
- $('#langBtn').textContent=l==='ar'?'EN':'عربي';$('#hcap').textContent=CAPS[L][si];
+ $('#langBtn').textContent=l==='ar'?'EN':'عربي';
  const en=l==='en';$('#hull').setAttribute('transform',en?'translate(300 0) scale(-1 1)':'');$('#shipTxt').setAttribute('x',en?187:113);
  fillSel();bindWA();renderSvc();calc();goStep(step);sail()}
 $('#langBtn').addEventListener('click',()=>setLang(L==='ar'?'en':'ar'));
@@ -657,9 +666,9 @@ $('#burger').addEventListener('click',()=>$('#menu').classList.toggle('open'));
 $$('#menu>a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
 
 /* hero slideshow */
-const slides=$$('.slide'),dots=$$('.dots button');let si=0,stimer;
+const slides=$$('.slide'),dots=$$('.hdots button');let si=0,stimer;
 addEventListener('load',()=>setTimeout(()=>slides.forEach(s=>{if(s.dataset.srcset){s.srcset=s.dataset.srcset;s.src=s.dataset.srcset.split(' ')[0]}}),300));
-function go(i){slides[si].classList.remove('on');dots[si].classList.remove('on');si=i;void slides[si].offsetWidth;slides[si].classList.add('on');void dots[si].offsetWidth;dots[si].classList.add('on');$('#hcap').textContent=CAPS[L][si];clearTimeout(stimer);stimer=setTimeout(()=>go((si+1)%slides.length),7000)}
+function go(i){slides[si].classList.remove('on');dots[si].classList.remove('on');si=i;void slides[si].offsetWidth;slides[si].classList.add('on');void dots[si].offsetWidth;dots[si].classList.add('on');clearTimeout(stimer);stimer=setTimeout(()=>go((si+1)%slides.length),7000)}
 dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i)));stimer=setTimeout(()=>go(1),7000);
 
 /* route band draws with scroll */
