@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-etTMU/UyBKEVGYU4hvyvxVzC7Wz8+1maNl40ciyG2pc='; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-etTMU/UyBKEVGYU4hvyvxVzC7Wz8+1maNl40ciyG2pc='; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com https://images.pexels.com data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>مشتل روض: نباتات داخلية وأشجار ونخيل وشتلات</title>
 <meta name="description" content="مشتل روض: نباتات داخلية وخارجية، أشجار ونخيل، صبار وشتلات للمزارع. اختر نبتتك حسب مكانها وأرسل طلبك على واتساب.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="مشتل روض | نبتة تعيش في بيتك">
 <meta property="og:description" content="اختر نبتتك حسب مكانها، وأرسل طلبك على واتساب برسالة جاهزة.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1641816482139-c04a5fe29b90?auto=format&fit=crop&w=1200&h=630&q=70">
+<meta property="og:image" content="https://images.pexels.com/photos/33086294/pexels-photo-33086294.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
 <meta name="theme-color" content="#16301F">
 <link rel="preload" href="fonts/readex-pro-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -18,7 +18,7 @@
 @font-face{font-family:Readex;src:url(fonts/readex-pro-arabic-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
 @font-face{font-family:Readex;src:url(fonts/readex-pro-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Readex;src:url(fonts/readex-pro-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-:root{--deep:#16301F;--deep2:#0F2216;--soft:#EEF1E7;--paper:#FAFBF6;--ink:#18251B;--ink2:#4A584D;--act:#C2356B;--act-d:#A3295A;--tag:#F3EAD2;--wa:#25D366;--edge:clamp(1.25rem,5vw,5rem);--r:1.25rem}
+:root{--deep:#16301F;--deep2:#0F2216;--soft:#EEF1E7;--paper:#FAFBF6;--ink:#18251B;--ink2:#4A584D;--act:#B5532A;--act-d:#9A4522;--tag:#F3EAD2;--wa:#25D366;--edge:clamp(1.25rem,5vw,5rem);--r:1.25rem}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}html,body{margin:0;overflow-x:clip}
 body{font:400 1.0625rem/1.85 Readex,Tahoma,sans-serif;color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased}
@@ -55,9 +55,12 @@ svg{width:1.25em;height:1.25em;flex:none}
 .side a small{display:block;font-weight:400;font-size:.8rem;opacity:.75;line-height:1.4}
 .side .wa-line{margin-block-start:1.2rem;justify-content:center;border:0;border-radius:1.7rem;background:var(--wa);color:#08311a}
 .hero{--p:0;position:relative;isolation:isolate;overflow:clip;height:calc(100svh - 2rem);min-height:34rem;background:var(--deep2);color:#fff}
-.film{position:absolute;inset:0;z-index:-1}
+.film{position:absolute;inset:0;z-index:-1;animation:reveal 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{clip-path:circle(9% at 50% 62%)}to{clip-path:circle(150% at 50% 62%)}}
+.film img{animation:drift 16s ease-in-out 1.4s infinite alternate}@keyframes drift{to{scale:1.07}}
+.hero__say{animation:rise .8s .7s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;translate:0 1.2rem}}
 .film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.04 + var(--p)*.1));transform-origin:50% 60%}
-.leaves{position:absolute;inset:-15%;width:130%;height:130%;mix-blend-mode:multiply;opacity:.42;filter:blur(6px);transform:translate3d(calc(var(--p)*-9%),calc(var(--p)*6%),0) rotate(calc(var(--p)*4deg))}
+.leaves{position:absolute;inset:-15%;width:130%;height:130%;mix-blend-mode:multiply;opacity:.5;filter:blur(5px);transform:translate3d(calc(var(--p)*-9%),calc(var(--p)*6%),0) rotate(calc(var(--p)*4deg))}
 .leaves g{animation:sway 9s ease-in-out infinite alternate;transform-origin:30% 0}
 @keyframes sway{to{transform:rotate(2.2deg) translate(-14px,10px)}}
 .sun{position:absolute;inset:0;background:radial-gradient(45% 40% at calc(70% - var(--p)*40%) 18%,#ffe9a855,#0000 70%);mix-blend-mode:screen}
@@ -106,13 +109,14 @@ svg{width:1.25em;height:1.25em;flex:none}
 .promise li b{color:var(--ink);display:block}
 .promise svg{width:1.6rem;height:1.6rem;color:var(--act);margin-top:.2rem}
 .door .btn{margin-block-start:1.2rem}
-.dock{position:fixed;left:var(--edge);bottom:calc(1rem + env(safe-area-inset-bottom));z-index:9;display:flex;gap:.6rem;width:calc(100% - 2*var(--edge));border-radius:2rem;transition:width .42s cubic-bezier(.2,.8,.2,1),gap .42s,padding .42s,background-color .3s,box-shadow .3s}
+.dock{position:fixed;inset-inline-end:var(--edge);bottom:calc(1rem + env(safe-area-inset-bottom));z-index:9;display:flex;gap:.6rem;width:calc(100% - 2*var(--edge));border-radius:2rem;transition:width .42s cubic-bezier(.2,.8,.2,1),gap .42s,padding .42s,background-color .3s,box-shadow .3s}
 .dock .btn{flex:1;padding:0 1rem;min-height:3.5rem;white-space:nowrap;box-shadow:0 .5rem 1.4rem #0004}
 .dock .btn b{display:grid;place-items:center;min-width:1.5rem;height:1.5rem;border-radius:.75rem;background:#fff;color:var(--act);font-size:.85rem;padding:0 .35rem}
 .wa{display:grid;place-items:center;flex:none;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--wa);color:#063a1b;box-shadow:0 .5rem 1.4rem #0004;transition:width .42s,height .42s}
 .wa svg{width:1.7rem;height:1.7rem}
-.dock.mini{width:11.8rem;gap:0;padding:.3rem;background:#fff;box-shadow:0 .4rem 1.3rem #0003}
-.mini .btn{min-height:3rem;background:#fff0;color:var(--deep);box-shadow:none}
+.dock.mini{width:auto;gap:.2rem;padding:.3rem;background:#fff;box-shadow:0 .4rem 1.3rem #0003}
+.dock .sh{display:none}.mini .lg{display:none}.mini .sh{display:inline}
+.mini .btn{flex:none;padding:0 .9rem;min-height:3rem;background:#fff0;color:var(--deep);box-shadow:none}
 .mini .btn b{background:var(--act);color:#fff}
 .mini .wa{width:3rem;height:3rem;box-shadow:none}
 .sheet{position:fixed;inset:auto 0 0;width:100%;max-height:92dvh;overflow-y:auto;padding:1rem var(--edge) 1.5rem;background:var(--paper);color:var(--ink);border-radius:2rem 2rem 0 0;transform:translateY(100%)}
@@ -139,7 +143,7 @@ svg{width:1.25em;height:1.25em;flex:none}
 .visit{background:var(--deep);color:#fff}
 .visit .txt p{color:#d6dfd2}
 .visit .btn{margin-block-start:1.3rem}
-footer{background:var(--deep);color:#cdd8c9;padding:1.5rem var(--edge) 6rem;font-size:.75rem;line-height:1.8;border-top:1px solid #ffffff1a}
+footer{background:var(--deep);color:#cdd8c9;padding:1.2rem var(--edge) 6rem;font-size:.75rem;line-height:1.7;border-top:1px solid #ffffff1a}
 footer a{color:#fff}
 @media(min-width:56rem){
  .navd{display:flex}
@@ -157,6 +161,7 @@ footer a{color:#fff}
  .duo.flip .melt{order:2;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent),linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent),linear-gradient(90deg,#000 70%,transparent)}
  .sheet{inset:0;margin:auto;width:min(34rem,92vw);height:fit-content;border-radius:2rem;padding:1.5rem 2rem 2rem}
 }
+@media(max-width:55.99rem){.grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(12.5rem,70%);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(-1*var(--edge));padding:0 var(--edge) .6rem;scroll-padding-inline:var(--edge);scrollbar-width:none}.grid::-webkit-scrollbar{display:none}.plant{scroll-snap-align:start}}
 @media(max-width:26rem){.open .ml{display:none}.open{padding:0 .75rem}}
 @media(max-width:22rem){.hero__say{padding-block-end:7.6rem}.place{flex-basis:84%}.logo{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.hero{--p:0!important}}
@@ -201,7 +206,7 @@ footer a{color:#fff}
 <main id="top">
 <section class="hero" id="hero">
  <div class="film" aria-hidden="true">
-  <img src="https://images.unsplash.com/photo-1641816482139-c04a5fe29b90?auto=format&fit=crop&w=1200&q=62" srcset="https://images.unsplash.com/photo-1641816482139-c04a5fe29b90?auto=format&fit=crop&w=700&h=1100&q=60 700w, https://images.unsplash.com/photo-1641816482139-c04a5fe29b90?auto=format&fit=crop&w=1200&q=62 1200w, https://images.unsplash.com/photo-1641816482139-c04a5fe29b90?auto=format&fit=crop&w=1900&q=62 1900w" sizes="100vw" width="1900" height="1267" alt="" fetchpriority="high">
+  <img src="https://images.pexels.com/photos/33086294/pexels-photo-33086294.jpeg?auto=compress&cs=tinysrgb&w=1200" srcset="https://images.pexels.com/photos/33086294/pexels-photo-33086294.jpeg?auto=compress&cs=tinysrgb&w=700 700w, https://images.pexels.com/photos/33086294/pexels-photo-33086294.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w, https://images.pexels.com/photos/33086294/pexels-photo-33086294.jpeg?auto=compress&cs=tinysrgb&w=1900 1900w" sizes="100vw" width="1900" height="1267" alt="" fetchpriority="high">
   <svg class="leaves" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><g fill="#0b1a10"><path d="M120-20c60 120 40 240-30 330 90-40 170-150 160-290Z"/><path d="M260 40c-10 110 40 200 130 240-20-100-60-190-130-240Z"/><path d="M40 120c40 90 120 140 210 140-40-70-110-130-210-140Z"/><path d="M330-10c40 80 110 120 190 120-30-60-100-110-190-120Z"/><path d="M980-30c-60 130-30 250 50 330-80-20-150-140-140-300Z"/><path d="M1120 60c-30 120-110 190-210 210 40-100 110-180 210-210Z"/><path d="M860 80c20 90-10 170-80 220 0-90 30-170 80-220Z"/></g></svg>
   <div class="sun"></div>
  </div>
@@ -281,11 +286,11 @@ footer a{color:#fff}
 </main>
 
 <footer>
- <p>مشتل روض: اسم مؤقت لهذا النموذج. الصور التوضيحية من <a href="https://unsplash.com/?utm_source=mashtal_demo&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a> (Phil Hearing, Febri Adiawarja, Kara Eads, Jake Goossen, Denis Vdovin, Alka Jha, ruha zaitoun, Sidney Pearce, Annie Spratt, Margarita Terekhova, Markus Spiske, Zoe Richardson, VJ Von Art, Christian Lue) وليست صور المشتل. تصميم فريق واجهة.</p>
+ <p>مشتل روض اسم مؤقت لهذا النموذج، والصور توضيحية وليست صور المشتل. تصميم فريق واجهة.</p>
 </footer>
 
 <nav class="dock" id="dock" aria-label="تواصل معنا">
- <a class="btn" href="#visit" data-ask><svg><use href="#i-bag"/></svg><span>اطلب نباتاتك</span><b data-count hidden>0</b></a>
+ <a class="btn" href="#visit" data-ask><svg><use href="#i-bag"/></svg><span class="lg">اطلب نباتاتك</span><span class="sh">طلبك</span><b data-count hidden>0</b></a>
  <a class="wa" href="https://wa.me/201158860006" target="_blank" rel="noopener" data-ask><span class="vh">واتساب</span><svg><use href="#i-wa"/></svg></a>
 </nav>
 
