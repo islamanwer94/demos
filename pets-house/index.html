@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EKgOeTa0blFzvsriNMeXEwz+62puDDcIIEA9uAJDrEI='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Siqa6AOdEM/8zJqVDisy5uY6J0fDsW/AVPdQn1WO124='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عيادة بيت الحيوان البيطرية في الملز (نموذج تصميم)</title>
@@ -341,7 +341,7 @@ footer p{max-width:46rem}footer p+p{margin-block-start:.75rem}
 
   // open now, on Riyadh time
   var r=new Date(Date.now()+108e5),day=r.getUTCDay(),mins=r.getUTCHours()*60+r.getUTCMinutes(),from=day===5?870:600;
-  $('open').textContent=mins>=from&&mins<1435?'فاتحين الحين لين 11:55 بالليل.':mins<from?(day===5?'نفتح اليوم 2:30 العصر.':'نفتح اليوم 10:00 الصبح.'):'نفتح بكرة '+(day===4?'2:30 العصر.':'10:00 الصبح.');
+  $('open').textContent=mins>=from&&mins<1435?'فاتحين الحين لين 11:55 بالليل.':'مقفلين الحين، '+(mins<from?(day===5?'نفتح اليوم 2:30 العصر.':'نفتح اليوم 10:00 الصبح.'):'نفتح بكرة '+(day===4?'2:30 العصر.':'10:00 الصبح.'));
   d.querySelectorAll('.hours tr').forEach(function(t){t.classList.toggle('now',t.dataset.d.split(' ').indexOf(''+day)>-1)});
 
   // one short form for the whole page: it opens on a tap, nothing in it is required
