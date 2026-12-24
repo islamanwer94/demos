@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Siqa6AOdEM/8zJqVDisy5uY6J0fDsW/AVPdQn1WO124='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FYhOdNFYTgIMjYNp/ji3pSbd9LNAlajkDf/6EFpO5vg='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عيادة بيت الحيوان البيطرية في الملز (نموذج تصميم)</title>
@@ -295,8 +295,8 @@ footer p{max-width:46rem}footer p+p{margin-block-start:.75rem}
   <div class="visit__do"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=24.6805625,46.7343125" target="_blank" rel="noopener">موقع العيادة على الخرائط</a><a class="btn btn--line" href="tel:+966531510785">اتصل</a></div>
   <div class="visit__grid">
     <table class="hours" id="hours"><caption>مواعيد العمل</caption><tbody>
-      <tr data-d="6 0 1 2 3 4"><th scope="row">السبت إلى الخميس</th><td>10:00 ص إلى 11:55 م</td></tr>
-      <tr data-d="5"><th scope="row">الجمعة</th><td>2:30 م إلى 11:55 م</td></tr></tbody></table>
+      <tr data-d="6 0 1 2 3 4"><th scope="row">السبت إلى الخميس</th><td>10:00 صباحًا إلى 11:55 مساءً</td></tr>
+      <tr data-d="5"><th scope="row">الجمعة</th><td>2:30 مساءً إلى 11:55 مساءً</td></tr></tbody></table>
     <div id="rate"><p class="rate">4.7 من 5 على قوقل، من 404 تقييم.</p>
       <div class="go"><a href="https://maps.google.com/?cid=1456625725971256911" target="_blank" rel="noopener">اقرأ التقييمات بنفسك</a>
       <a href="tel:+966531510785">اتصل على&nbsp;<bdi dir="ltr">053 151 0785</bdi></a></div></div>
@@ -341,7 +341,7 @@ footer p{max-width:46rem}footer p+p{margin-block-start:.75rem}
 
   // open now, on Riyadh time
   var r=new Date(Date.now()+108e5),day=r.getUTCDay(),mins=r.getUTCHours()*60+r.getUTCMinutes(),from=day===5?870:600;
-  $('open').textContent=mins>=from&&mins<1435?'فاتحين الحين لين 11:55 بالليل.':'مقفلين الحين، '+(mins<from?(day===5?'نفتح اليوم 2:30 العصر.':'نفتح اليوم 10:00 الصبح.'):'نفتح بكرة '+(day===4?'2:30 العصر.':'10:00 الصبح.'));
+  $('open').textContent=mins>=from&&mins<1435?'فاتحين الحين لين 11:55 مساءً.':'مقفلين الحين، '+(mins<from?(day===5?'نفتح اليوم 2:30 مساءً.':'نفتح اليوم 10:00 صباحًا.'):'نفتح بكرة '+(day===4?'2:30 مساءً.':'10:00 صباحًا.'));
   d.querySelectorAll('.hours tr').forEach(function(t){t.classList.toggle('now',t.dataset.d.split(' ').indexOf(''+day)>-1)});
 
   // one short form for the whole page: it opens on a tap, nothing in it is required
