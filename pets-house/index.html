@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Kz8AauLKhdtfIYxqNiKIukDE+yTLNKC21oCuHlSA1YI='; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عيادة بيت الحيوان البيطرية في الملز (نموذج تصميم)</title>
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:url" content="https://islamanwer94.github.io/demos/pets-house/">
@@ -44,15 +46,18 @@ button,select,input{font:inherit;color:inherit}
 .big{position:relative;overflow:clip;isolation:isolate;color:#fff;background:#005a6c}
 .big>img{position:absolute;z-index:-2;inset-inline:0;inset-block-start:0;width:100%;height:100%;object-fit:cover}
 .big::before{content:"";position:absolute;inset:0;z-index:-1}
-.hero{height:calc(100svh - 10rem);min-height:33rem;max-height:58rem}
+.hero{height:calc(100svh - 11.2rem);min-height:33rem;max-height:58rem}
 .film{position:absolute;z-index:-2;inset:0;overflow:hidden}
 .film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film video{opacity:0}.film.on video{opacity:1}
 .hero .film{bottom:18%}.hero .film img,.hero .film video{object-position:56% 50%}
 .hero::before{background:linear-gradient(#005a6c00 38%,#005a6cd9 68%,#005a6c 82%)}
-.hero__say{position:absolute;inset-inline:0;bottom:0;padding:0 var(--edge) 1.4rem}
+.hero__say{position:absolute;inset-inline:0;bottom:0;padding:0 var(--edge) .35rem}
 .hero h1{font-size:clamp(1.6rem,6.6vw,2.6rem);line-height:1.35}
 .hero h1 b{display:block;font-size:2.15em;line-height:1.14;font-weight:800}
+.serv{display:flex;margin-block-start:.9rem;border-block-start:1px solid #ffffff59}
+.serv a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:3rem;padding:0 .3rem;font-weight:800;font-size:1.0625rem;color:#fff;text-decoration:none;white-space:nowrap}
+.serv a+a{border-inline-start:1px solid #ffffff59}.serv a:hover{color:#ffd27a}
 .hero__do p{max-width:25rem;line-height:1.65;margin-block-start:.35rem}
 .vet{min-height:min(44rem,96svh);display:flex;align-items:flex-end;padding:2rem var(--edge) 2.5rem;background:var(--petrol)}
 .vet>img{height:80%;object-position:36% 30%}
@@ -191,7 +196,7 @@ footer p{max-width:46rem}footer p+p{margin-block-start:.75rem}
   .hero__say{inset-inline:0 auto;width:46%;bottom:auto;top:50%;transform:translateY(-50%);padding-block:0}
   .hero h1{font-size:clamp(2rem,3.4vw,3.8rem)}.hero h1 b{font-size:2.3em}
   .hero__do p{font-size:1.2rem;margin-block-start:1rem}
-  .hero .btn{display:inline-flex}
+  .hero .btn{display:inline-flex}.serv{max-width:30rem;border-block-end:1px solid #ffffff59;margin-block-start:1.4rem}
   .vet{min-height:46rem;align-items:center}.vet>img{height:100%;width:64%;inset-inline:auto 0;left:0;object-position:20% 30%}.vet::before{background:linear-gradient(270deg,#006577 36%,#00657700 60%)}.vet>div{width:32%}
   .bye{display:grid;grid-template-columns:3fr 7fr;align-items:center}.bye__pic{aspect-ratio:16/9;order:2}
   .ask__in{max-width:44rem;text-align:center;align-content:center;min-height:27rem}.pick{justify-content:center}.ask__m{justify-items:center}.msg{max-width:34rem;font-size:1.25rem}.tile{max-width:17rem}
@@ -224,7 +229,7 @@ footer p{max-width:46rem}footer p+p{margin-block-start:.75rem}
 <section class="hero big" id="hero">
   <div class="film"><img src="hero.webp" width="1280" height="720" alt="كلب ذهبي يركض على الشاطئ وهو مبسوط" fetchpriority="high"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="run.mp4"></video></div>
   <div class="hero__say"><h1>لأنهم جزء من <b>العائلة</b></h1>
-  <div class="hero__do"><p>كشف وتطعيم وعناية وإقامة في الملز، كل يوم لين 11:55 مساءً.</p><a class="btn" href="#ask">قل لنا وش يحتاج</a></div></div>
+  <div class="hero__do"><p>عيادة بيطرية في الملز، كل يوم لين 11:55 مساءً.</p><nav class="serv" aria-label="خدماتنا"><a href="#vet">كشف</a><a href="#book">تطعيم</a><a href="#care">شور وعناية</a><a href="#stay">إقامة</a></nav><a class="btn" href="#ask">قل لنا وش يحتاج</a></div></div>
 </section>
 
 <section class="ask" id="ask" aria-labelledby="step">
